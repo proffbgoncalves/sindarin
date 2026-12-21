@@ -1,0 +1,1 @@
+tests/1-lexer/invalidos/14-ponto-final.sind:7:17: erro léxico: numeral inválido '5.': o ponto decimal exige dígitos dos dois lados (1.0 é válido; 5. e .5 não)

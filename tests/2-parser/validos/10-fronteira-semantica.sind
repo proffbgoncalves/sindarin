@@ -1,0 +1,10 @@
+// @objetivo: fronteira semantica
+// @etapa: parser
+// @esperado: OK
+gwaith mi {}
+minui mi {}
+cor mi {
+    nedia_min<7> x = 256;
+    [nedia; 1] itens = [];
+    methed;
+}

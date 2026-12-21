@@ -1,0 +1,1 @@
+tests/2-parser/invalidos/05-methed-com-parenteses.sind:7:11: erro sintático: token inesperado '('; esperado: ';'

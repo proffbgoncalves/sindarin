@@ -1,0 +1,1 @@
+tests/2-parser/invalidos/16-chamada-sem-caro.sind:7:12: erro sintático: token inesperado '('; esperado: '=', '['

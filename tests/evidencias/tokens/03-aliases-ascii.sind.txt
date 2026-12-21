@@ -1,0 +1,9 @@
+LIN:COL   TOKEN                  TEXTO
+5:1       ID                     u
+5:3       ID                     hi
+5:6       ID                     aur_din
+5:14      ID                     dun_min
+5:22      ID                     rhun_min
+5:31      ID                     vi
+5:34      ID                     garo
+6:1       EOF                    

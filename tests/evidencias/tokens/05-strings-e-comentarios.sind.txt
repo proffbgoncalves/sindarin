@@ -1,0 +1,7 @@
+LIN:COL   TOKEN                  TEXTO
+5:1       STRING_LITERAL         "Ola\n"
+5:9       STRING_LITERAL         "// nao e comentario"
+5:31      STRING_LITERAL         "/* nem isto */"
+5:48      STRING_LITERAL         "aspas \" e barra \\"
+8:22      STRING_LITERAL         "fim"
+9:1       EOF                    

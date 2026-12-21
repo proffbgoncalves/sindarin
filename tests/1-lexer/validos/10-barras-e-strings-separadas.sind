@@ -1,0 +1,5 @@
+// @objetivo: barras e strings separadas
+// @etapa: lexer
+// @esperado: OK
+// @tokens: STRING_LITERAL STRING_LITERAL STRING_LITERAL STRING_LITERAL
+"fim\\" "outro" "a\"b" "hí"

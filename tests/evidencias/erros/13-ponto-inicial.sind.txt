@@ -1,0 +1,1 @@
+tests/1-lexer/invalidos/13-ponto-inicial.sind:7:17: erro léxico: caractere inválido '.' (U+002E): não pertence a nenhum token da linguagem

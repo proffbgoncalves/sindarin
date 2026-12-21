@@ -1,0 +1,5 @@
+// @objetivo: vi nao e mi
+// @etapa: parser
+// @esperado: ERRO-SINTATICO 5:7
+gwaith mi {}
+minui vi {} cor mi {}

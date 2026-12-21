@@ -1,0 +1,1 @@
+tests/2-parser/invalidos/38-qualificador-real.sind:5:7: erro sintático: token inesperado '1.0'; esperado: numeral inteiro

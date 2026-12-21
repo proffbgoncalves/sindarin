@@ -1,0 +1,10 @@
+// @objetivo: lista e controle
+// @etapa: parser
+// @esperado: OK
+gwaith mi {}
+curu [nedia; 2] copia([nedia; 2] itens) mi { dandol itens; }
+minui mi {}
+cor mi {
+    [nedia; 2] vi = copia([10, 20]);
+    cor_pad (;;) mi { methed; }
+}

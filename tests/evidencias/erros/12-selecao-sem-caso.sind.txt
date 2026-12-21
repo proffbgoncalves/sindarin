@@ -1,0 +1,2 @@
+tests/2-parser/invalidos/12-selecao-sem-caso.sind:7:21: erro sintático: token inesperado '}'; esperado: 'curu_min'
+tests/2-parser/invalidos/12-selecao-sem-caso.sind:8:1: erro sintático: token inesperado '}'; esperado: fim do arquivo

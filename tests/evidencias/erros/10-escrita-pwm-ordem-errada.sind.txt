@@ -1,0 +1,3 @@
+tests/2-parser/invalidos/10-escrita-pwm-ordem-errada.sind:7:10: erro sintático: token inesperado 'caro_nen'; esperado: 'an', 'aur_dîn', 'pedo', 'pedo_meth', 'pedo_min', identificador
+tests/2-parser/invalidos/10-escrita-pwm-ordem-errada.sind:7:25: erro sintático: token inesperado '128'; esperado: '('
+tests/2-parser/invalidos/10-escrita-pwm-ordem-errada.sind:7:28: erro sintático: token inesperado ';'; esperado: ')'

@@ -1,0 +1,1 @@
+tests/2-parser/invalidos/02-condicao-sem-bloco.sind:7:18: erro sintático: token inesperado 'caro'; esperado: 'mi', 'an'

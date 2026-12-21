@@ -1,0 +1,1 @@
+tests/2-parser/invalidos/13-comparacao-encadeada.sind:7:25: erro sintático: token inesperado '<'; esperado: ';'

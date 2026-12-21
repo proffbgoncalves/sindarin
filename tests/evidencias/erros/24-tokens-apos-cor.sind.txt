@@ -1,0 +1,1 @@
+tests/2-parser/invalidos/24-tokens-apos-cor.sind:5:1: erro sintático: token inesperado 'nedia_min'; esperado: fim do arquivo

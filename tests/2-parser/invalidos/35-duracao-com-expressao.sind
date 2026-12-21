@@ -1,0 +1,6 @@
+// @objetivo: duracao com expressao
+// @etapa: parser
+// @esperado: ERRO-SINTATICO 5:10
+gwaith mi {} minui mi {} cor mi {
+x = aur(1+2, 2);
+}

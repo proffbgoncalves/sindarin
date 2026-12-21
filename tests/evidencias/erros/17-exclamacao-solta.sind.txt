@@ -1,0 +1,1 @@
+tests/1-lexer/invalidos/17-exclamacao-solta.sind:7:19: erro léxico: caractere inválido '!' (U+0021): não pertence a nenhum token da linguagem

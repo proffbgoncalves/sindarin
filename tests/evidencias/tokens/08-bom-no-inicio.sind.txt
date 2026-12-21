@@ -1,0 +1,6 @@
+LIN:COL   TOKEN                  TEXTO
+5:1       HARDWARE               gwaith
+5:8       IN                     mi
+5:11      LBRACE                 {
+5:12      RBRACE                 }
+6:1       EOF                    

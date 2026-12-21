@@ -1,0 +1,6 @@
+// @objetivo: qualificador real
+// @etapa: parser
+// @esperado: ERRO-SINTATICO 5:7
+gwaith mi {} minui mi {} cor mi {
+nedia<1.0> x = 0;
+}

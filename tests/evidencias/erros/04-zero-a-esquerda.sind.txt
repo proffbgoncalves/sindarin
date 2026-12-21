@@ -1,0 +1,1 @@
+tests/1-lexer/invalidos/04-zero-a-esquerda.sind:7:23: erro léxico: numeral inválido '007': inteiros e parte inteira de reais não aceitam zeros à esquerda (escreva 7, não 007)

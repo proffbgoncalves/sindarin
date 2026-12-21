@@ -1,0 +1,9 @@
+LIN:COL   TOKEN                  TEXTO
+5:1       FALSE                  û_maer
+5:8       MILLIS                 hí
+5:11      DELAY                  aur_dîn
+5:19      SHIFT_LEFT             dûn_min
+5:27      SHIFT_RIGHT            rhûn_min
+5:36      NOT                    û
+5:38      BIT_NOT                û_min
+6:1       EOF                    

@@ -1,0 +1,1 @@
+tests/1-lexer/invalidos/07-string-sem-fechar.sind:7:15: erro léxico: string sem aspas de fechamento (strings não podem ter quebra de linha)

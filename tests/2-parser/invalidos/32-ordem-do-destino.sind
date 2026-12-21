@@ -1,0 +1,6 @@
+// @objetivo: ordem do destino
+// @etapa: parser
+// @esperado: ERRO-SINTATICO 5:9
+gwaith mi {} minui mi {} cor mi {
+caro an caro_nen motor 1;
+}

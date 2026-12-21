@@ -1,0 +1,6 @@
+// @objetivo: acao no for
+// @etapa: parser
+// @esperado: ERRO-SINTATICO 5:15
+gwaith mi {} minui mi {} cor mi {
+cor_pad (caro pedo 1;;) mi {}
+}

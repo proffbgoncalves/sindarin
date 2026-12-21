@@ -1,0 +1,97 @@
+SINDARIN • COMPILADORES • IFF
+Amanda e Arthur | Etapas 1 a 2
+
+Base de revisão
+https://github.com/proffbgoncalves/sindarin/tree/441544a78baf48919d3a3e0eafacb5a9123363c7
+Branch etapa1-lexico. A versão consultada já incluía as gramáticas, os scripts e 65 testes.
+O pacote usa a implementação em grammar e src/sindarin. Foram retirados a cópia parcial
+do lexer, o programa de treino, os metadados antigos da IDE e os artefatos obsoletos.
+O Maven usa a mesma versão de ANTLR na geração e na execução. A opção --release 17
+mantém a compatibilidade com Java 17. Validação em Linux com OpenJDK 21, Maven 3.9.9 e ANTLR 4.13.2.
+Consulte LEIA-ME.txt para reproduzir os comandos.
+
+1. ANÁLISE LÉXICA • seções 5, 6.1, 21 e 23.1
+
+O lexer escolhe a correspondência mais longa. Em empate as 59 reservadas têm
+prioridade sobre ID. Assim cor2 é um identificador, û_maer é FALSE e û maer produz
+NOT e TRUE. As classes Unicode de início são letra ou sublinhado. Na sequência
+também entram marcas combinantes e dígitos decimais. O prefixo __ foi tratado como
+erro léxico por ser reservado à implementação. Não há aliases ASCII.
+
+LeitorFonte valida UTF-8 estritamente e remove um único BOM inicial. SindarinLexerNfc
+consulta as reservadas em NFC sem alterar os lexemas originais. A listagem não sugere
+uma normalização para strings. Posicoes conta pontos de código desde 1, inclusive
+tabulações, trata CRLF como uma quebra e reconhece CR e LF isolados.
+
+Numerais inteiros usam decimal sem zeros à esquerda, 0b ou 0x. Reais têm parte
+decimal com dígitos dos dois lados ou expoente com sinal opcional. O candidato
+inválido ganha por comprimento de uma parte válida. O teste 23 verifica 1e+2e-3
+como um só erro. Em 0xE+1 o sinal permanece separado. O sinal inicial é operador.
+Strings aceitam escapes de aspas, barra invertida, n, r e t. CR, LF e NUL físicos
+são proibidos. A correção de INVALID_STRING impede que uma barra final escapada
+faça o lexer absorver a string seguinte. Ver teste válido 10.
+Espaço ASCII, tabulação, CR, LF e comentários // ou /* ... */ são ignorados fora
+das strings. Comentários de bloco terminam no primeiro fechamento.
+Operadores de dois caracteres têm prioridade por comprimento. Os delimitadores
+são parênteses, colchetes, chaves, vírgula, ponto e vírgula e dois-pontos.
+
+2. ANÁLISE SINTÁTICA • seções 9, 22 e 23.2
+
+programa reconhece blocoRecursos, zero ou mais globais, zero ou mais funções,
+blocoSetup, blocoLoop e EOF. Um segundo programa no mesmo arquivo falha. Cada
+cabeçalho com corpo exige mi antes das chaves. A seleção requer pelo menos um
+curu_min e permite só um egor_mi final. O teste final de cor_caro termina com
+ponto e vírgula. O laço cor_pad preserva dois separadores e identifica início,
+condição e passo mesmo quando algum deles falta.
+
+Recursos recebem capacidade, nome, construtor de pino e valor inicial opcional.
+Tipos admitem largura inteira, aur<hí> e vetor simples. Declarações locais
+exigem valor. Procedimentos usam retorno pen. Parâmetros podem ser capacidades.
+A atribuição admite nome ou posição de vetor. Só um nome recebe índice diretamente.
+Uma chamada em expressão não leva caro. Como comando, exige caro. Operações de
+bits exigem largura e dois argumentos, salvo o complemento, que recebe um.
+A escrita é caro an destino operação expressão. A presença em maer_an liga
+o nome após an. Uma falha léxica impede a análise sintática.
+
+Precedência decrescente
+  1. Primários, chamadas, índice e agrupamento.
+  2. Negação lógica e menos unário, da direita para a esquerda.
+  3. Multiplicação, divisão e resto.
+  4. Soma e subtração.
+  5. Comparações e igualdade, sem encadeamento.
+  6. Conjunção a.
+  7. Disjunção egor.
+As regras binárias de repetição associam à esquerda. A regra relacional aceita
+no máximo uma comparação. Cada nível usa o nível mais forte como operando.
+Atribuição não faz parte das expressões.
+
+Mapa de verificação
+  1-lexer   11 válidos e 25 inválidos. Tokens com posição em evidencias/tokens.
+  2-parser  11 aceitos e 40 rejeitados. O inválido 26 falha no lexer. Os outros
+            39 falham na sintaxe. A posição esperada é a do primeiro diagnóstico.
+  01 e 02   Estrutura mínima, serial e espera.
+  03        Seção 25. declaracaoRecurso reconhece led, declaracaoFuncao trata
+            somar e mostrar, lacoPara percorre o vetor, selecao escolhe o caso.
+            lacoFacaEnquanto, lacoEnquanto e repeticaoContada completam o ciclo.
+  04 e 05   Capacidades, presença, PWM, nen e conversões.
+  06 a 09   Bits, vetores, precedência, laços, procedimentos e listas.
+  10 e 11   Fronteira semântica. A seção 22.8 reserva à etapa 4 a proibição de
+            minui_peth após uma declaração. Também ficam para ela a lista vazia,
+            a largura 7, valores fora da faixa e methed fora de laço.
+Os caminhos do mapa são relativos a tests. Consulte resultados.txt para comparar
+cada previsão com o resultado real e evidencias/erros para os diagnósticos.
+
+Inspeção das árvores
+As capturas PNG em evidencias/ANTLR-Lab mostram o trecho visível de cada árvore.
+O SVG contém a árvore inteira e evidencias/parser contém a versão textual Java.
+Foi usada a distribuição local de https://github.com/antlr/antlr4-lab (master),
+com GrammarProcessor.interp e interface do Lab em Chromium. A entrada local usa
+CharStreams.fromString no lugar de StringBufferInputStream para preservar Unicode.
+A execução local carregou a resposta JSON do interpretador na interface, sem
+servidor público. A conversão de PDF para SVG usou pdftocairo. As duas gramáticas
+são as mesmas do projeto. O Lab não aplica a reclassificação NFC feita em Java.
+Para conferir no Lab, coloque SindarinParser.g4 em Parser e SindarinLexer.g4 em
+Lexer, defina programa em Start rule, cole o exemplo em Input e escolha Run e Tree.
+Se a interface remota corromper acentos, confira localmente com parse.
+
+Resultado da suíte local: 87 de 87 testes passaram.

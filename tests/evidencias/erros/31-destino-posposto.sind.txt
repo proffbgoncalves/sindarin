@@ -1,0 +1,1 @@
+tests/2-parser/invalidos/31-destino-posposto.sind:5:6: erro sintático: token inesperado 'caro_calad'; esperado: 'an', 'aur_dîn', 'pedo', 'pedo_meth', 'pedo_min', identificador

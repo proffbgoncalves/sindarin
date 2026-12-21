@@ -1,0 +1,2 @@
+tests/1-lexer/invalidos/18-aspas-simples.sind:7:15: erro léxico: caractere inválido ''' (U+0027): não pertence a nenhum token da linguagem
+tests/1-lexer/invalidos/18-aspas-simples.sind:7:17: erro léxico: caractere inválido ''' (U+0027): não pertence a nenhum token da linguagem

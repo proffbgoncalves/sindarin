@@ -1,23 +1,66 @@
-# Compilador Sindarin → Arduino Mega 2560
+# Sindarin para Arduino Mega 2560 • Etapa 2
 
-Trabalho prático de Compiladores, IFF, prof. Fabrício.
-Dupla: **Amanda** (`amandamoraes19`) e **Arthur** (`potentus-pixel`).
+Amanda e Arthur • Compiladores • IFF
 
-O compilador lê programas escritos em Sindarin e gera código Arduino C++ para o Arduino Mega 2560.
-Ele usa Java, Maven e ANTLR 4.
+Entrega cumulativa das etapas 1 a 2. O programa lê fontes Sindarin em UTF-8 e mostra tokens, árvore concreta. Não verifica os tipos, não gera Arduino C++ e não exige placa.
 
-## Etapas
+## Execução rápida no Windows, Linux ou macOS
 
-| Etapa | Situação |
-| :--- | :--- |
-| 1. Especificação léxica e analisador léxico | 🔨 em andamento |
-| 2. Especificação sintática e analisador sintático | ⏳ |
-| 3. Árvore sintática abstrata | ⏳ |
-| 4. Análise semântica e tabela de símbolos | ⏳ |
-| 5. Representação para geração de código | ⏳ |
-| 6. Geração de código Arduino C++ | ⏳ |
-| 7. Integração e validação para Arduino Mega | ⏳ |
+Extraia todo o ZIP e abra o terminal na pasta que contém sindarin.jar. É suficiente ter Java 17 ou superior no PATH. No PowerShell, use `chcp 65001` se o terminal exibir acentos incorretamente.
 
-## Como trabalhamos
+```text
+java -version
+java -jar sindarin.jar check exemplos/completo-secao25.sind
+java -jar sindarin.jar tokens exemplos/ola.sind
+java -jar sindarin.jar parse exemplos/completo-secao25.sind --lisp
+java -jar sindarin.jar parse exemplos/completo-secao25.sind
+java -cp sindarin.jar sindarin.TesteRunner tests
+```
 
-Cada etapa tem uma Issue e é feita numa branch própria. A branch entra na `main` por Pull Request, depois da revisão do outro integrante.
+O primeiro check deve informar OK. O último comando deve terminar em `RESUMO: 87 de 87 testes passaram.` A execução pelo JAR não requer internet. Para salvar a árvore em UTF-8 no Prompt de Comando (cmd) ou Bash, use `java -jar sindarin.jar parse exemplos/completo-secao25.sind > arvore.txt`.
+
+## Conferir dois erros intencionais
+
+```text
+java -jar sindarin.jar check tests/1-lexer/invalidos/01-binario-invalido.sind
+java -jar sindarin.jar check tests/2-parser/invalidos/01-falta-ponto-e-virgula.sind
+```
+
+O primeiro arquivo contém 0b102. No segundo, o parser encontra a chave de fechamento em 8:1 quando esperava o ponto e vírgula. O código de saída é 0 para sucesso, 1 para erro léxico ou sintático e 2 para uso ou leitura inválida. Confira com `$LASTEXITCODE` no PowerShell ou `echo $?` no Bash.
+
+## Recompilar pelo código-fonte
+
+Use JDK 17 ou superior. Confira `javac -version`. Os scripts usam o ANTLR 4.13.2 incluído em lib e geram os arquivos em build. Eles substituem o conteúdo de build a cada compilação.
+
+No PowerShell, na raiz do projeto
+
+```powershell
+.\scripts\build.bat
+.\scripts\test.bat
+.\scripts\run.bat parse exemplos\completo-secao25.sind
+```
+
+No Bash
+
+```bash
+bash scripts/build.sh
+bash scripts/test.sh
+bash scripts/run.sh parse exemplos/completo-secao25.sind
+```
+
+Com Maven 3.9 e acesso ao Maven Central na primeira execução
+
+```text
+mvn clean package
+java -jar target/sindarin-1.0.jar parse exemplos/completo-secao25.sind
+```
+
+A compilação Maven usa grammar e src, gera os visitantes, executa a suíte na fase test e empacota as dependências. Após editar fontes, use o JAR de target ou os scripts recompilados. O sindarin.jar da raiz é a versão pré-compilada da entrega.
+
+## Arquivos para a apresentação
+
+- RELATORIO.txt explica as regras e relaciona os testes às seções do PDF.
+- tests/resultados.txt registra objetivo, expectativa e observação por arquivo.
+- tests/evidencias contém tokens, erros, árvores textuais e capturas locais do ANTLR Lab. Abra o SVG no navegador e amplie os ramos extensos.
+- grammar contém as duas gramáticas. src/sindarin contém a implementação Java.
+- Os arquivos .sind incluem casos com CR, BOM, NUL e acentos decompostos. Preserve os bytes dos testes.

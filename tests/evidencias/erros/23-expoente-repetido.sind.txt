@@ -1,0 +1,1 @@
+tests/1-lexer/invalidos/23-expoente-repetido.sind:4:1: erro léxico: numeral inválido '1e+2e-3': um literal real admite apenas um expoente

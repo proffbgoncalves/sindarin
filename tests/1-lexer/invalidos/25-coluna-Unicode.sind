@@ -1,0 +1,4 @@
+// @objetivo: coluna Unicode
+// @etapa: lexer
+// @esperado: ERRO-LEXICO 4:3
+𐐀	@

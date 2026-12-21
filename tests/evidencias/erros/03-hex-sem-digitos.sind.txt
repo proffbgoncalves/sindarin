@@ -1,0 +1,1 @@
+tests/1-lexer/invalidos/03-hex-sem-digitos.sind:7:23: erro léxico: numeral inválido '0x': prefixo hexadecimal '0x' sem dígitos

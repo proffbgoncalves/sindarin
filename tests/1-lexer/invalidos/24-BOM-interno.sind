@@ -1,0 +1,4 @@
+// @objetivo: BOM interno
+// @etapa: lexer
+// @esperado: ERRO-LEXICO 4:2
+x﻿

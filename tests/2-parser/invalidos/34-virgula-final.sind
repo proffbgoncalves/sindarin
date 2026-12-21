@@ -1,0 +1,6 @@
+// @objetivo: virgula final
+// @etapa: parser
+// @esperado: ERRO-SINTATICO 5:10
+gwaith mi {} minui mi {} cor mi {
+caro f(1,);
+}

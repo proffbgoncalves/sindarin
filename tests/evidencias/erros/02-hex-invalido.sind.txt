@@ -1,0 +1,1 @@
+tests/1-lexer/invalidos/02-hex-invalido.sind:7:23: erro léxico: numeral inválido '0xFG': 'G' não é dígito hexadecimal (use 0-9 e A-F)
