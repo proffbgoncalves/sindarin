@@ -1,0 +1,5 @@
+// @objetivo: separar negacao e literal
+// @etapa: lexer
+// @esperado: OK
+// @tokens: FALSE NOT TRUE ID ID INT_LITERAL MINUS INT_LITERAL
+û_maer û maer vi cor2 0xE-1

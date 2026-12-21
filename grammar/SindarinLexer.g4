@@ -1,7 +1,7 @@
 lexer grammar SindarinLexer;
 
 // Analisador léxico da linguagem Sindarin 1.0 (Arduino Mega 2560)
-// Trabalho prático de Compiladores - IFF - Artur e Amanda
+// Trabalho prático de Compiladores - IFF - Arthur e Amanda
 // Etapa 1: especificação léxica (completada: literais, ID, comentários, espaços e erros)
 
 
@@ -161,19 +161,20 @@ fragment EXPOENTE : [eE] [+-]? [0-9]+ ;
 fragment NUMCH    : [\p{L}\p{M}\p{Nd}_.] ;
 
 // ----- Candidatos inválidos (erros léxicos que preservam o candidato inteiro) -----
-// 1a alternativa: candidato decimal com sinal de expoente logo após e/E (1e+, 2.5e-x...).
-//                 O sinal NUNCA é absorvido por candidatos iniciados em 0x/0b, pois
-//                 'x' e 'b' não pertencem a [0-9.] antes do e/E (0xE+1 = 3 tokens).
-// 2a alternativa: qualquer sequência contígua iniciada por dígito ASCII.
+// Após 0x e 0b, um sinal inicia outro token, inclusive após um E hexadecimal.
+// Fora dessas bases, absorve também expoentes repetidos em candidatos inválidos.
+fragment RESTO : (NUMCH | [eE] [+-])* ;
 INVALID_NUMBER
-    : [0-9] [0-9.]* [eE] [+-] NUMCH*
-    | [0-9] NUMCH*
+    : '0' [xb] NUMCH*
+    | '0' ([eE] [+-] | [0-9.] ) RESTO
+    | '0' NUMCH*
+    | [1-9] RESTO
     ;
 
 // String inválida: casa até o fim da linha. O motivo (sem aspas finais, escape
 // inexistente, U+0000) é explicado pelo código Java que gera a mensagem.
 INVALID_STRING
-    : '"' ( ~["\\\r\n] | '\\' ~[\r\n] | '\\' )* '"'?
+    : '"' ( ~["\\\r\n] | '\\' ~[\r\n] )* ('"' | '\\')?
     ;
 
 // =====================================================================

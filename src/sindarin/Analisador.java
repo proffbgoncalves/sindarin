@@ -134,6 +134,9 @@ public final class Analisador {
         if (s.chars().filter(c -> c == '.').count() > 1) {
             return "contém mais de um ponto decimal";
         }
+        if (s.matches("[0-9.]+[eE][+-]?[0-9]*[eE].*")) {
+            return "um literal real admite apenas um expoente";
+        }
         if (s.matches("[0-9.]+[eE][+-]?")) {
             return "o expoente precisa de pelo menos um dígito (ex.: 1e3 ou 2.5e-2)";
         }

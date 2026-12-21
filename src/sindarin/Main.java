@@ -39,7 +39,7 @@ public final class Main {
         String comando = args[0];
         String arquivo = args[1];
         boolean lisp = List.of(args).contains("--lisp");
-        if (!List.of("tokens", "parse", "check").contains(comando)) {
+        if (args.length > 3 || (args.length == 3 && !(comando.equals("parse") && args[2].equals("--lisp"))) || !List.of("tokens", "parse", "check").contains(comando)) {
             uso(err);
             return 2;
         }
@@ -69,7 +69,7 @@ public final class Main {
             String pos = r.posicoes().linha(i) + ":" + r.posicoes().coluna(i);
             String nome = nomeDoToken(t.getType());
             String txt = t.getType() == Token.EOF ? "" : t.getText();
-            String nfc = SindarinLexerNfc.nfc(txt);
+            String nfc = t.getType() == SindarinLexer.STRING_LITERAL ? txt : SindarinLexerNfc.nfc(txt);
             String extra = (t.getType() != Token.EOF && !nfc.equals(txt)) ? "   [NFC: " + nfc + "]" : "";
             out.printf("%-9s %-22s %s%s%n", pos, nome, mostrar(txt), extra);
         }
