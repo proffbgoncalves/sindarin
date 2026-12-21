@@ -1,0 +1,4 @@
+// @objetivo: expoente repetido
+// @etapa: lexer
+// @esperado: ERRO-LEXICO 4:1
+1e+2e-3
