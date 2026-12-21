@@ -11,5 +11,5 @@ if exist build rmdir /s /q build
 mkdir build\gen\sindarin\gen
 mkdir build\classes
 java -jar "%ANTLR_JAR%" -Dlanguage=Java -encoding UTF-8 -package sindarin.gen -visitor -no-listener -Xexact-output-dir -o build\gen\sindarin\gen grammar\SindarinLexer.g4 grammar\SindarinParser.g4 || exit /b 1
-javac -encoding UTF-8 -cp "%ANTLR_JAR%" -d build\classes build\gen\sindarin\gen\*.java src\sindarin\*.java || exit /b 1
+javac --release 17 -encoding UTF-8 -cp "%ANTLR_JAR%" -d build\classes build\gen\sindarin\gen\*.java src\sindarin\*.java || exit /b 1
 echo Build OK

@@ -15,5 +15,5 @@ rm -rf build
 mkdir -p build/gen/sindarin/gen build/classes
 java -jar "$JAR" -Dlanguage=Java -encoding UTF-8 -package sindarin.gen -visitor -no-listener \
      -Xexact-output-dir -o build/gen/sindarin/gen grammar/SindarinLexer.g4 grammar/SindarinParser.g4
-javac -encoding UTF-8 -cp "$JAR" -d build/classes build/gen/sindarin/gen/*.java src/sindarin/*.java
+javac --release 17 -encoding UTF-8 -cp "$JAR" -d build/classes build/gen/sindarin/gen/*.java src/sindarin/*.java
 echo "Build OK -> build/classes"

@@ -1,0 +1,1 @@
+tests/2-parser/invalidos/27-segunda-unidade.sind:5:1: erro sintático: token inesperado 'gwaith'; esperado: fim do arquivo

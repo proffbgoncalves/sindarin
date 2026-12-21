@@ -1,0 +1,1 @@
+tests/2-parser/invalidos/36-bits-sem-largura.sind:5:10: erro sintático: token inesperado '('; esperado: um operador

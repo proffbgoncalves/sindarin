@@ -1,0 +1,1 @@
+tests/2-parser/invalidos/26-erro-lexico-antes-do-parser.sind:7:23: erro léxico: numeral inválido '0b102': '2' não é dígito binário (use apenas 0 e 1)

@@ -1,0 +1,1 @@
+tests/2-parser/invalidos/29-taxa-real.sind:5:12: erro sintático: token inesperado '9600.0'; esperado: numeral inteiro

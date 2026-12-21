@@ -1,0 +1,1 @@
+tests/1-lexer/invalidos/24-BOM-interno.sind:4:2: erro léxico: caractere inválido U+FEFF ZERO WIDTH NO-BREAK SPACE: não pertence a nenhum token da linguagem

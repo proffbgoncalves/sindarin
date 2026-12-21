@@ -1,0 +1,1 @@
+tests/2-parser/invalidos/03-cor-pad-falta-separador.sind:7:20: erro sintático: token inesperado ')'; esperado: ';'

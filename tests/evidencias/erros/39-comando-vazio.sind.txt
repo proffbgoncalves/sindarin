@@ -1,0 +1,1 @@
+tests/2-parser/invalidos/39-comando-vazio.sind:5:1: erro sintático: token inesperado ';'; esperado: 'caro', 'sador', 'dandol', 'nedia', 'nedia_min', 'maer_peth', 'calad_gwath', 'aur', ... (24 possibilidades)

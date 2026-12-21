@@ -1,0 +1,1 @@
+tests/1-lexer/invalidos/19-nul-em-string.sind:7:17: erro léxico: string contém o caractere U+0000, que é proibido em literais

@@ -135,7 +135,7 @@ comando
 atribuicao : ID indiceVetor? ASSIGN expressao ;
 indiceVetor : LBRACK expressao RBRACK ;
 
-// minui_peth 9600;  (sem 'caro'). Posição exigida (1º item de minui) = semântica.
+// minui_peth 9600;  (sem 'caro'). A seção 22.8 reserva a posição da inicialização à etapa semântica.
 inicializacaoSerial : SERIAL_BEGIN INT_LITERAL SEMI ;
 
 // ---------------------------------------------------------------------
@@ -194,7 +194,7 @@ lacoFacaEnquanto  : DO IN bloco WHILE expressao SEMI ;                  // cor_c
 // cor_pad (init; cond; atualização) mi { }  - qualquer das três partes pode ser vazia.
 // Dentro do cabeçalho, declaração/atribuição/chamada OMITEM o ';' final.
 lacoPara
-    : FOR LPAREN inicializacaoPara? SEMI expressao? SEMI atualizacaoPara? RPAREN IN bloco
+    : FOR LPAREN inicio=inicializacaoPara? SEMI condicao=expressao? SEMI passo=atualizacaoPara? RPAREN IN bloco
     ;
 
 inicializacaoPara

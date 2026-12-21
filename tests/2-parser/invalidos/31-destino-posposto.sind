@@ -1,0 +1,6 @@
+// @objetivo: destino posposto
+// @etapa: parser
+// @esperado: ERRO-SINTATICO 5:6
+gwaith mi {} minui mi {} cor mi {
+caro caro_calad calad an led;
+}

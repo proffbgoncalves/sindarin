@@ -1,0 +1,16 @@
+LIN:COL   TOKEN                  TEXTO
+5:1       INT_LITERAL            0
+5:3       INT_LITERAL            25
+5:6       INT_LITERAL            0b1010
+5:13      INT_LITERAL            0x0A
+5:18      INT_LITERAL            0xAC
+5:23      FLOAT_LITERAL          1.5
+5:27      FLOAT_LITERAL          1e3
+5:31      FLOAT_LITERAL          2.5e-2
+5:38      FLOAT_LITERAL          1e+2
+5:43      INT_LITERAL            0xE
+5:46      PLUS                   +
+5:47      INT_LITERAL            1
+5:49      MINUS                  -
+5:50      FLOAT_LITERAL          2.5
+6:1       EOF                    

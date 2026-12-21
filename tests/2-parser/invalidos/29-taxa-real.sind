@@ -1,0 +1,6 @@
+// @objetivo: taxa real
+// @etapa: parser
+// @esperado: ERRO-SINTATICO 5:12
+gwaith mi {} minui mi {
+minui_peth 9600.0;
+} cor mi {}

@@ -1,0 +1,19 @@
+programa
+  blocoRecursos
+    HARDWARE 'gwaith'
+    IN 'mi'
+    LBRACE '{'
+    RBRACE '}'
+  blocoSetup
+    SETUP 'minui'
+    IN 'mi'
+    bloco
+      LBRACE '{'
+      RBRACE '}'
+  blocoLoop
+    LOOP 'cor'
+    IN 'mi'
+    bloco
+      LBRACE '{'
+      RBRACE '}'
+  EOF '<EOF>'

@@ -1,0 +1,5 @@
+// @objetivo: segunda unidade
+// @etapa: parser
+// @esperado: ERRO-SINTATICO 5:1
+gwaith mi {} minui mi {} cor mi {}
+gwaith mi {} minui mi {} cor mi {}

@@ -1,0 +1,1 @@
+tests/1-lexer/invalidos/01-binario-invalido.sind:7:23: erro léxico: numeral inválido '0b102': '2' não é dígito binário (use apenas 0 e 1)

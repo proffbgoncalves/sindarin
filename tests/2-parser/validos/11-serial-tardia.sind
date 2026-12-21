@@ -1,0 +1,6 @@
+// @objetivo: A posição da inicialização serial será rejeitada na etapa semântica (22.8).
+// @etapa: parser
+// @esperado: OK
+gwaith mi {}
+minui mi { nedia x = 1; minui_peth 9600; }
+cor mi {}

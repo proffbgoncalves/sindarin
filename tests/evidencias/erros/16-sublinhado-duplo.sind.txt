@@ -1,0 +1,1 @@
+tests/1-lexer/invalidos/16-sublinhado-duplo.sind:7:15: erro léxico: identificador '__x' inválido: nomes iniciados por dois sublinhados são reservados para a implementação

@@ -1,0 +1,64 @@
+programa
+  blocoRecursos
+    HARDWARE 'gwaith'
+    IN 'mi'
+    LBRACE '{'
+    RBRACE '}'
+  blocoSetup
+    SETUP 'minui'
+    IN 'mi'
+    bloco
+      LBRACE '{'
+      itemBloco
+        comando  #ComandoSerialBegin
+          inicializacaoSerial
+            SERIAL_BEGIN 'minui_peth'
+            INT_LITERAL '9600'
+            SEMI ';'
+      RBRACE '}'
+  blocoLoop
+    LOOP 'cor'
+    IN 'mi'
+    bloco
+      LBRACE '{'
+      itemBloco
+        comando  #ComandoAcao
+          acao
+            ACTION 'caro'
+            corpoAcao  #AcaoImprimirLinha
+              SERIAL_PRINTLN 'pedo_meth'
+              expressao
+                expressaoOu
+                  expressaoE
+                    expressaoRelacional
+                      expressaoAditiva
+                        expressaoMultiplicativa
+                          expressaoUnaria
+                            primario  #PrimarioLiteral
+                              literal
+                                STRING_LITERAL '"Ola"'
+            SEMI ';'
+      itemBloco
+        comando  #ComandoAcao
+          acao
+            ACTION 'caro'
+            corpoAcao  #AcaoEsperar
+              DELAY 'aur_dîn'
+              expressao
+                expressaoOu
+                  expressaoE
+                    expressaoRelacional
+                      expressaoAditiva
+                        expressaoMultiplicativa
+                          expressaoUnaria
+                            primario  #PrimarioDuracao
+                              construtorDuracao
+                                TIME_TYPE 'aur'
+                                LPAREN '('
+                                INT_LITERAL '1'
+                                COMMA ','
+                                INT_LITERAL '1'
+                                RPAREN ')'
+            SEMI ';'
+      RBRACE '}'
+  EOF '<EOF>'

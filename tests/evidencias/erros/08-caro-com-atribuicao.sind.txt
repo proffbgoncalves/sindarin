@@ -1,0 +1,1 @@
+tests/2-parser/invalidos/08-caro-com-atribuicao.sind:7:16: erro sintático: token inesperado '='; esperado: '('

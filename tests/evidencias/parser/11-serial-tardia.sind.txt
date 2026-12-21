@@ -1,0 +1,43 @@
+programa
+  blocoRecursos
+    HARDWARE 'gwaith'
+    IN 'mi'
+    LBRACE '{'
+    RBRACE '}'
+  blocoSetup
+    SETUP 'minui'
+    IN 'mi'
+    bloco
+      LBRACE '{'
+      itemBloco
+        declaracaoVariavelLocal
+          tipo
+            tipoEscalar
+              INT_TYPE 'nedia'
+          ID 'x'
+          ASSIGN '='
+          expressao
+            expressaoOu
+              expressaoE
+                expressaoRelacional
+                  expressaoAditiva
+                    expressaoMultiplicativa
+                      expressaoUnaria
+                        primario  #PrimarioLiteral
+                          literal
+                            INT_LITERAL '1'
+          SEMI ';'
+      itemBloco
+        comando  #ComandoSerialBegin
+          inicializacaoSerial
+            SERIAL_BEGIN 'minui_peth'
+            INT_LITERAL '9600'
+            SEMI ';'
+      RBRACE '}'
+  blocoLoop
+    LOOP 'cor'
+    IN 'mi'
+    bloco
+      LBRACE '{'
+      RBRACE '}'
+  EOF '<EOF>'

@@ -1,0 +1,1 @@
+tests/1-lexer/invalidos/05-dois-pontos-decimais.sind:7:17: erro léxico: numeral inválido '1.2.3': contém mais de um ponto decimal

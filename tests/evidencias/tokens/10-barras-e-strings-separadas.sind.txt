@@ -1,0 +1,6 @@
+LIN:COL   TOKEN                  TEXTO
+5:1       STRING_LITERAL         "fim\\"
+5:9       STRING_LITERAL         "outro"
+5:17      STRING_LITERAL         "a\"b"
+5:24      STRING_LITERAL         "hí"
+6:1       EOF                    

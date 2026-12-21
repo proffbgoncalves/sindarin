@@ -1,0 +1,1 @@
+tests/1-lexer/invalidos/15-espaco-nao-ascii.sind:7:14: erro léxico: caractere inválido U+00A0 NO-BREAK SPACE: não pertence a nenhum token da linguagem

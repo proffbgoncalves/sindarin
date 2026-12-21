@@ -1,0 +1,1 @@
+tests/1-lexer/invalidos/06-comeca-com-digito.sind:7:15: erro léxico: numeral inválido '2contador': sequência iniciada por dígito não é numeral nem identificador (identificadores não começam por dígito)

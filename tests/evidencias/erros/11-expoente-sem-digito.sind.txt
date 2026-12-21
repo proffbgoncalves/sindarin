@@ -1,0 +1,1 @@
+tests/1-lexer/invalidos/11-expoente-sem-digito.sind:7:17: erro léxico: numeral inválido '1e+': o expoente precisa de pelo menos um dígito (ex.: 1e3 ou 2.5e-2)

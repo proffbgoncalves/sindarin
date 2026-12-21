@@ -1,0 +1,317 @@
+programa
+  blocoRecursos
+    HARDWARE 'gwaith'
+    IN 'mi'
+    LBRACE '{'
+    declaracaoRecurso
+      tipoRecurso
+        INPUT_PULLUP 'ceber_calad'
+      ID 'botao'
+      ASSIGN '='
+      construtorPino
+        DIGITAL_PIN 'ceber'
+        LPAREN '('
+        INT_LITERAL '2'
+        RPAREN ')'
+      SEMI ';'
+    declaracaoRecurso
+      tipoRecurso
+        ANALOG_INPUT 'nen_cen'
+      ID 'sensor'
+      ASSIGN '='
+      construtorPino
+        ANALOG_PIN 'ceber_nen'
+        LPAREN '('
+        INT_LITERAL '0'
+        RPAREN ')'
+      SEMI ';'
+    declaracaoRecurso
+      tipoRecurso
+        PWM_OUTPUT 'nen_caro'
+      ID 'motor'
+      ASSIGN '='
+      construtorPino
+        DIGITAL_PIN 'ceber'
+        LPAREN '('
+        INT_LITERAL '3'
+        RPAREN ')'
+      COLON ':'
+      expressao
+        expressaoOu
+          expressaoE
+            expressaoRelacional
+              expressaoAditiva
+                expressaoMultiplicativa
+                  expressaoUnaria
+                    primario  #PrimarioLiteral
+                      literal
+                        INT_LITERAL '0'
+      SEMI ';'
+    RBRACE '}'
+  declaracaoFuncao
+    FUNCTION 'curu'
+    tipo
+      tipoEscalar
+        VOID 'pen'
+    ID 'ajustar'
+    LPAREN '('
+    parametros
+      parametro
+        tipoRecurso
+          PWM_OUTPUT 'nen_caro'
+        ID 'saida'
+      COMMA ','
+      parametro
+        tipo
+          tipoEscalar
+            BYTE_TYPE 'nedia_min'
+        ID 'intensidade'
+    RPAREN ')'
+    IN 'mi'
+    bloco
+      LBRACE '{'
+      itemBloco
+        comando  #ComandoAcao
+          acao
+            ACTION 'caro'
+            corpoAcao  #AcaoEscreverPlaca
+              TO 'an'
+              ID 'saida'
+              ANALOG_WRITE 'caro_nen'
+              expressao
+                expressaoOu
+                  expressaoE
+                    expressaoRelacional
+                      expressaoAditiva
+                        expressaoMultiplicativa
+                          expressaoUnaria
+                            primario  #PrimarioIdentificador
+                              ID 'intensidade'
+            SEMI ';'
+      RBRACE '}'
+  blocoSetup
+    SETUP 'minui'
+    IN 'mi'
+    bloco
+      LBRACE '{'
+      itemBloco
+        comando  #ComandoSerialBegin
+          inicializacaoSerial
+            SERIAL_BEGIN 'minui_peth'
+            INT_LITERAL '9600'
+            SEMI ';'
+      RBRACE '}'
+  blocoLoop
+    LOOP 'cor'
+    IN 'mi'
+    bloco
+      LBRACE '{'
+      itemBloco
+        declaracaoVariavelLocal
+          tipo
+            tipoEscalar
+              BYTE_TYPE 'nedia_min'
+              larguraInteira
+                LT '<'
+                INT_LITERAL '16'
+                GT '>'
+          ID 'leitura'
+          ASSIGN '='
+          expressao
+            expressaoOu
+              expressaoE
+                expressaoRelacional
+                  expressaoAditiva
+                    expressaoMultiplicativa
+                      expressaoUnaria
+                        primario  #PrimarioLeituraAnalogica
+                          ANALOG_READ 'cen_nen'
+                          ID 'sensor'
+          SEMI ';'
+      itemBloco
+        declaracaoVariavelLocal
+          tipo
+            tipoEscalar
+              BYTE_TYPE 'nedia_min'
+          ID 'potencia'
+          ASSIGN '='
+          expressao
+            expressaoOu
+              expressaoE
+                expressaoRelacional
+                  expressaoAditiva
+                    expressaoMultiplicativa
+                      expressaoUnaria
+                        primario  #PrimarioConversao
+                          conversao
+                            BYTE_TYPE 'nedia_min'
+                            LPAREN '('
+                            expressao
+                              expressaoOu
+                                expressaoE
+                                  expressaoRelacional
+                                    expressaoAditiva
+                                      expressaoMultiplicativa
+                                        expressaoUnaria
+                                          primario  #PrimarioIdentificador
+                                            ID 'leitura'
+                                        SLASH '/'
+                                        expressaoUnaria
+                                          primario  #PrimarioLiteral
+                                            literal
+                                              INT_LITERAL '4'
+                            RPAREN ')'
+          SEMI ';'
+      itemBloco
+        comando  #ComandoCondicional
+          condicional
+            IF 'maer_an'
+            expressao
+              expressaoOu
+                expressaoE
+                  expressaoRelacional
+                    expressaoAditiva
+                      expressaoMultiplicativa
+                        expressaoUnaria
+                          primario  #PrimarioLeituraDigital
+                            DIGITAL_READ 'cen_calad'
+                            ID 'botao'
+                    operadorRelacional
+                      EQ '=='
+                    expressaoAditiva
+                      expressaoMultiplicativa
+                        expressaoUnaria
+                          primario  #PrimarioLiteral
+                            literal
+                              LOW 'gwath'
+            IN 'mi'
+            bloco
+              LBRACE '{'
+              itemBloco
+                comando  #ComandoAcao
+                  acao
+                    ACTION 'caro'
+                    corpoAcao  #AcaoChamar
+                      chamada
+                        ID 'ajustar'
+                        LPAREN '('
+                        argumentos
+                          expressao
+                            expressaoOu
+                              expressaoE
+                                expressaoRelacional
+                                  expressaoAditiva
+                                    expressaoMultiplicativa
+                                      expressaoUnaria
+                                        primario  #PrimarioIdentificador
+                                          ID 'motor'
+                          COMMA ','
+                          expressao
+                            expressaoOu
+                              expressaoE
+                                expressaoRelacional
+                                  expressaoAditiva
+                                    expressaoMultiplicativa
+                                      expressaoUnaria
+                                        primario  #PrimarioIdentificador
+                                          ID 'potencia'
+                        RPAREN ')'
+                    SEMI ';'
+              RBRACE '}'
+            senao
+              ELSE 'egor_mi'
+              IN 'mi'
+              bloco
+                LBRACE '{'
+                itemBloco
+                  comando  #ComandoAcao
+                    acao
+                      ACTION 'caro'
+                      corpoAcao  #AcaoChamar
+                        chamada
+                          ID 'ajustar'
+                          LPAREN '('
+                          argumentos
+                            expressao
+                              expressaoOu
+                                expressaoE
+                                  expressaoRelacional
+                                    expressaoAditiva
+                                      expressaoMultiplicativa
+                                        expressaoUnaria
+                                          primario  #PrimarioIdentificador
+                                            ID 'motor'
+                            COMMA ','
+                            expressao
+                              expressaoOu
+                                expressaoE
+                                  expressaoRelacional
+                                    expressaoAditiva
+                                      expressaoMultiplicativa
+                                        expressaoUnaria
+                                          primario  #PrimarioLiteral
+                                            literal
+                                              INT_LITERAL '0'
+                          RPAREN ')'
+                      SEMI ';'
+                RBRACE '}'
+      itemBloco
+        comando  #ComandoCondicional
+          condicional
+            IF 'maer_an'
+            expressao
+              expressaoOu
+                expressaoE
+                  expressaoRelacional
+                    expressaoAditiva
+                      expressaoMultiplicativa
+                        expressaoUnaria
+                          primario  #PrimarioLeituraSerial
+                            SERIAL_READ 'cen'
+            vinculoPresenca
+              TO 'an'
+              ID 'recebido'
+            IN 'mi'
+            bloco
+              LBRACE '{'
+              itemBloco
+                comando  #ComandoAcao
+                  acao
+                    ACTION 'caro'
+                    corpoAcao  #AcaoEnviarByte
+                      SERIAL_WRITE 'pedo_min'
+                      expressao
+                        expressaoOu
+                          expressaoE
+                            expressaoRelacional
+                              expressaoAditiva
+                                expressaoMultiplicativa
+                                  expressaoUnaria
+                                    primario  #PrimarioIdentificador
+                                      ID 'recebido'
+                    SEMI ';'
+              RBRACE '}'
+      itemBloco
+        comando  #ComandoAcao
+          acao
+            ACTION 'caro'
+            corpoAcao  #AcaoEsperar
+              DELAY 'aur_dîn'
+              expressao
+                expressaoOu
+                  expressaoE
+                    expressaoRelacional
+                      expressaoAditiva
+                        expressaoMultiplicativa
+                          expressaoUnaria
+                            primario  #PrimarioDuracao
+                              construtorDuracao
+                                TIME_TYPE 'aur'
+                                LPAREN '('
+                                INT_LITERAL '1'
+                                COMMA ','
+                                INT_LITERAL '100'
+                                RPAREN ')'
+            SEMI ';'
+      RBRACE '}'
+  EOF '<EOF>'

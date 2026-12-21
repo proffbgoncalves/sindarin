@@ -1,0 +1,2 @@
+tests/2-parser/invalidos/22-mi-fora-de-posicao.sind:4:14: erro sintático: token inesperado 'mi'; esperado: 'minui', 'sador', 'curu', 'nedia', 'nedia_min', 'maer_peth', 'calad_gwath', 'aur', ... (13 possibilidades) — dica: 'mi' só pode aparecer imediatamente antes de '{', depois do cabeçalho completo
+tests/2-parser/invalidos/22-mi-fora-de-posicao.sind:4:23: erro sintático: token inesperado '{'; esperado: 'mi' — dica: todo bloco é introduzido por 'mi' imediatamente antes de '{'

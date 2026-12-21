@@ -1,0 +1,1 @@
+tests/2-parser/invalidos/01-falta-ponto-e-virgula.sind:8:1: erro sintático: token inesperado '}'; esperado: ';' — dica: falta ';' ao fim do comando ou da declaração anterior

@@ -1,0 +1,10 @@
+LIN:COL   TOKEN                  TEXTO
+5:1       FALSE                  û_maer
+5:8       NOT                    û
+5:10      TRUE                   maer
+5:15      ID                     vi
+5:18      ID                     cor2
+5:23      INT_LITERAL            0xE
+5:26      MINUS                  -
+5:27      INT_LITERAL            1
+6:1       EOF                    

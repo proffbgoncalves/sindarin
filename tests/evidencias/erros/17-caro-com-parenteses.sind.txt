@@ -1,0 +1,2 @@
+tests/2-parser/invalidos/17-caro-com-parenteses.sind:7:10: erro sintático: token inesperado '('; esperado: 'an', 'aur_dîn', 'pedo', 'pedo_meth', 'pedo_min', identificador
+tests/2-parser/invalidos/17-caro-com-parenteses.sind:7:21: erro sintático: token inesperado ')'; esperado: ';'
