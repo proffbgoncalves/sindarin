@@ -1,0 +1,8 @@
+// @etapa: semantica
+// @objetivo: pwm22
+// @codigo: P-PWM
+// @esperado: ERRO-SEMANTICO 5:30
+gwaith mi { nen_caro motor = ceber(22) : 0; }
+
+minui mi {  }
+cor mi {  }

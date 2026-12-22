@@ -1,0 +1,7 @@
+// @etapa: semantica
+// @objetivo: aridade
+// @codigo: F-ARIDADE
+// @esperado: ERRO-SEMANTICO 7:15
+gwaith mi {  } curu pen teste(nedia x, nedia y) mi {}
+minui mi {  }
+cor mi { caro teste(1); }

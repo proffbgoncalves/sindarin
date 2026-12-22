@@ -1,0 +1,7 @@
+// @etapa: semantica
+// @objetivo: retorno
+// @codigo: F-FLUXO
+// @esperado: ERRO-SEMANTICO 5:27
+gwaith mi {  } curu nedia obter() mi { maer_an maer mi { dandol 1; } }
+minui mi {  }
+cor mi {  }

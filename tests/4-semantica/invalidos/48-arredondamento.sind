@@ -1,0 +1,8 @@
+// @etapa: semantica
+// @objetivo: arredondamento
+// @codigo: I-RANGE
+// @esperado: ERRO-SEMANTICO 8:18
+gwaith mi {  }
+
+minui mi {  }
+cor mi { nedia x=nedia(2147483647.0); }

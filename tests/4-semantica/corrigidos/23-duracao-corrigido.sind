@@ -1,0 +1,6 @@
+// @etapa: semantica
+// @objetivo: duracao corrigido
+// @esperado: OK
+gwaith mi {  } 
+minui mi {  }
+cor mi { aur espera = aur(1, 2); }

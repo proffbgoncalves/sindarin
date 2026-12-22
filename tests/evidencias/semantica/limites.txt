@@ -1,0 +1,9 @@
+ID | escopo | nome | NFC | categoria | tipo | mutável | posição | detalhes
+s1 | E3 | x | x | Constante | nedia_min<32> | não | 8:30 | 4294967295
+s2 | E3 | y | y | Constante | nedia_min<8> | não | 8:61 | 240
+s3 | E3 | z | z | Constante | nedia_min<8> | não | 8:93 | 1
+s4 | E3 | meio | meio | Constante | aur | não | 8:125 | 500
+ID | escopo | nome | NFC | categoria | tipo | mutável | posição | detalhes
+s1 | E3 | x | x | Constante | nen | não | 8:20 | 1.6777216E7
+s2 | E3 | y | y | Constante | nedia<32> | não | 8:52 | -2
+s3 | E3 | z | z | Constante | nen | não | 8:77 | 0.0

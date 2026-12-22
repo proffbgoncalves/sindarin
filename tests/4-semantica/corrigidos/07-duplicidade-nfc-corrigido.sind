@@ -1,0 +1,6 @@
+// @etapa: semantica
+// @objetivo: duplicidade nfc corrigido
+// @esperado: OK
+gwaith mi {  } 
+minui mi {  }
+cor mi { nedia café = 1; nedia outro = 2; }

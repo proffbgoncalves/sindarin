@@ -1,0 +1,7 @@
+// @etapa: semantica
+// @objetivo: serial
+// @codigo: S-INICIO
+// @esperado: ERRO-SEMANTICO 6:25
+gwaith mi {  } 
+minui mi { nedia x = 1; minui_peth 9600; }
+cor mi {  }

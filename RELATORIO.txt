@@ -1,3 +1,82 @@
+SINDARIN PARA ARDUINO MEGA 2560
+Amanda e Arthur • Compiladores • IFF • Entrega cumulativa 4
+
+Resultado de 22/12/2026
+227 de 227 testes passaram. Base da main conferida em ef281d68f4c6c91a887de7b1f3cf315ffe744e13.
+A compilação foi feita em Linux com OpenJDK 21, destino Java 17, Maven 3.9.9 e ANTLR 4.13.2.
+Os 97 testes da base passaram antes da alteração e foram repetidos nesta entrega.
+O histórico das etapas 1 a 3 foi preservado no anexo. Os comandos atuais estão no README.
+
+4. ANÁLISE SEMÂNTICA E TABELA DE SÍMBOLOS • seções 6.1, 22, 23.4 e 26
+
+A CLI constrói a AST somente se o lexer e o parser aceitarem o arquivo. Cada análise cria
+uma tabela nova e registra tipos, valores constantes, vínculos e verificações pendentes em
+mapas indexados pela identidade dos nós. O comando check preserva a validação sintática.
+O comando semantica encerra no primeiro erro e mostra arquivo, linha, coluna, fase, código
+e descrição. A coluna conta pontos de código a partir de 1. simbolos exige análise válida.
+
+No exemplo da seção 25 foram reconhecidos 198 tokens. A AST foi comparada com a evidência
+da etapa 3 e permaneceu idêntica. As dez entradas em tests/evidencias/semantica/secao25.txt
+incluem led no pino D13 e os dois usos distintos do nome valor, nos escopos E3 e E5.
+Não houve divergência semântica nesse exemplo. Ele foi analisado sem executar a placa.
+
+4.1 Regras e evidências
+
+Os números abaixo identificam os prefixos dos arquivos de tests/4-semantica.
+Há 14 programas válidos, 58 negativos e 58 versões corrigidas. Cada negativo é comparado
+por fase, posição e código. Um erro anterior à semântica reprova o teste. Os arquivos
+corrigidos repetem a análise com o defeito removido. Os 23 casos iniciais vieram do
+conjunto de continuidade. Os cabeçalhos de teste também contam nas linhas de diagnóstico.
+
+22.1 e 22.2 • Nomes, escopos e inicialização (03, 06–09, 36, 44–45, 52, 63, 70)
+TabelaSimbolos usa uma pilha de escopos e chaves NFC. Mantém grafia original, categoria,
+tipo, posição, mutabilidade, assinatura e pino físico. Cada declaração ganha um ID único.
+O analisador registra assinaturas antes dos corpos, percorre as globais em ordem e insere
+o nome após o inicializador. Parâmetros compartilham o bloco externo da função.
+Instantes globais exigem atribuições diretas no início de minui após a eventual serial.
+Leituras pendentes e chamadas do usuário são rejeitadas nessa sequência.
+
+6.1 e 22.3 • Tipos e limites (02, 10–13, 24–32, 39–40, 48, 64–65, 69)
+Tipo guarda sinal, largura e tamanho de vetor. O contexto propaga a largura do destino
+ou de um operando tipado. Uma conversão interrompe essa propagação. Sem contexto usa-se
+nedia de 32 bits. BigInteger evita estouro no cálculo intermediário. Cada operação confere
+a faixa, incluindo o mínimo com sinal, resto, divisão, complemento e deslocamentos.
+A avaliação de nen usa float binary32 por operação. Divisão por ±0.0 precede a verificação
+de finitude. A conversão de float para inteiro trunca o valor exato antes de conferir a faixa.
+Os testes 64 e 65 conferem os próprios valores na tabela, inclusive 4294967295, 240, 1,
+500 ms, o arredondamento de 16777216.0 + 1.0, truncamento de -2.9 e underflow para zero.
+
+22.4 • Tempo, texto e opcionais (03–04, 23, 41–43, 47, 53, 70–71)
+A fração de aur deve produzir milissegundos inteiros em uint32. A diferença de instantes
+é modular. A espera exige duração. Texto fica restrito a literais e constantes. O vínculo
+de presença introduz um byte imutável somente no ramo positivo. cen_min pode circular
+entre locais, parâmetros e resultados. O teste 53 rejeita uma global opcional.
+
+22.5 • Mega e serial (01, 05, 17–18, 49–51, 55–57, 61–62, 66)
+O canal analógico k ocupa o pino 54+k. São verificados os construtores, os limites,
+as capacidades de leitura e escrita, o valor inicial das saídas e os pinos PWM.
+A busca de operações seriais cobre funções não chamadas. minui_peth deve ser único,
+abrir minui e usar taxa permitida. Nesse caso D0 e D1 ficam reservados.
+A impressão distingue valores imprimíveis do byte bruto de pedo_min. O futuro gerador
+deverá imprimir nen com duas casas pelo core AVR e acrescentar apenas LF em pedo_meth.
+
+22.6 • Controle, funções e vetores (14–16, 19–22, 33–35, 37–38, 54, 58–60, 67–68, 72)
+O grafo de chamadas rejeita ciclos. Cada chamada verifica aridade e tipos em ordem.
+Uma sequência garante retorno ao fechar todos os caminhos ainda ativos. Condições
+precisam dos dois ramos terminais e seleções de padrão e casos terminais. Laços nunca
+garantem retorno. O código após retorno também é verificado. Casos são comparados após
+avaliação constante. Somente laços explícitos autorizam methed e cor_minui.
+Vetores têm 1 a 256 elementos compatíveis, índices inteiros e cópia por valor.
+
+22.7 e 22.8 • Compilação e execução
+Um defeito constante é rejeitado mesmo em ramo dispensado por curto-circuito (26).
+Para operandos dinâmicos, guardas registra I-RANGE, I-ZERO, F-RANGE, F-ZERO, B-SHIFT,
+T-RANGE, R-COUNT ou V-INDEX. O suporte de execução que desligará as saídas e emitirá
+ERR na UART pertence à geração de código. Nenhum resultado aqui atesta execução física.
+
+
+ANEXO HISTÓRICO • ETAPAS ANTERIORES
+
 SINDARIN • COMPILADORES • IFF
 Amanda e Arthur | Etapas 1 a 3
 

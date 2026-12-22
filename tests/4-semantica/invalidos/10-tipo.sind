@@ -1,0 +1,7 @@
+// @etapa: semantica
+// @objetivo: tipo
+// @codigo: E-TIPO
+// @esperado: ERRO-SEMANTICO 7:20
+gwaith mi {  } 
+minui mi {  }
+cor mi { nedia x = maer; }

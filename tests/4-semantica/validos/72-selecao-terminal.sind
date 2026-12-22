@@ -1,0 +1,7 @@
+// @etapa: semantica
+// @objetivo: selecao terminal
+// @esperado: OK
+gwaith mi {  }
+curu nedia f(calad_gwath nivel) mi { curu_egor nivel mi { curu_min calad mi { dandol 1; } egor_mi mi { dandol 0; } } }
+minui mi {  }
+cor mi { nedia x=f(calad); }

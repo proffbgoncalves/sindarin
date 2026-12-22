@@ -1,0 +1,7 @@
+// @etapa: semantica
+// @objetivo: selecao
+// @codigo: C-DUP
+// @esperado: ERRO-SEMANTICO 7:60
+gwaith mi {  } 
+minui mi {  }
+cor mi { nedia x = 2; curu_egor x mi {curu_min 1 + 1 mi {} curu_min 2 mi {}} }

@@ -1,0 +1,7 @@
+// @etapa: semantica
+// @objetivo: correção de 35-repeticao
+// @esperado: OK
+gwaith mi {  }
+
+minui mi {  }
+cor mi { cor_nedia 1 mi {} }

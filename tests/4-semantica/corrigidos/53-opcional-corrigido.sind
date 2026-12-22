@@ -1,0 +1,7 @@
+// @etapa: semantica
+// @objetivo: correção de 53-opcional
+// @esperado: OK
+gwaith mi {  }
+
+minui mi { minui_peth 9600; }
+cor mi { cen_min x = cen; }

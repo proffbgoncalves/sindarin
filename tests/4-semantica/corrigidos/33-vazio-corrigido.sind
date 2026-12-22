@@ -1,0 +1,7 @@
+// @etapa: semantica
+// @objetivo: correção de 33-vazio
+// @esperado: OK
+gwaith mi {  }
+
+minui mi {  }
+cor mi { nedia x = 0; }

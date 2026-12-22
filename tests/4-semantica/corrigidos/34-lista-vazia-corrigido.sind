@@ -1,0 +1,7 @@
+// @etapa: semantica
+// @objetivo: correção de 34-lista-vazia
+// @esperado: OK
+gwaith mi {  }
+
+minui mi {  }
+cor mi { [nedia;1] x = [5]; }

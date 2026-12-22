@@ -1,0 +1,7 @@
+// @etapa: semantica
+// @objetivo: constante
+// @codigo: D-ESCRITA
+// @esperado: ERRO-SEMANTICO 7:29
+gwaith mi {  } 
+minui mi {  }
+cor mi { sador nedia x = 1; x = 2; }

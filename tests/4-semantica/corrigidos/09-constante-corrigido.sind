@@ -1,0 +1,6 @@
+// @etapa: semantica
+// @objetivo: constante corrigido
+// @esperado: OK
+gwaith mi {  } 
+minui mi {  }
+cor mi { nedia x = 1; x = 2; }

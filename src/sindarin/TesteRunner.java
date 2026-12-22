@@ -19,8 +19,8 @@ import org.antlr.v4.runtime.Token;
  * ESPERADO declarado no cabeçalho de cada arquivo (linhas "// @chave: valor"):
  *
  *   // @objetivo: o que o teste quer provar
- *   // @etapa:    lexer | parser | ast                (lexer = só análise léxica)
- *   // @esperado: OK | ERRO-LEXICO L:C | ERRO-SINTATICO L:C
+ *   // @etapa:    lexer | parser | ast | semantica                (lexer = só análise léxica)
+ *   // @esperado: OK | ERRO-LEXICO L:C | ERRO-SINTATICO L:C | ERRO-SEMANTICO L:C
  *   // @tokens:   TIPO1 TIPO2 ...               (opcional; só etapa lexer com esperado OK)
  *
  * L:C é a posição (linha:coluna, a partir de 1) do PRIMEIRO erro. As linhas de cabeçalho
@@ -87,6 +87,18 @@ public final class TesteRunner {
             erros = c.erros();
         }
 
+        if (etapa.equals("semantica") && erros.isEmpty()) {
+            var raiz = ConstrutorAst.construir(c);
+            var analise = new AnalisadorSemantico();
+            erros = analise.analisar(raiz);
+            if (erros.isEmpty() && cab.containsKey("valores")) {
+                String tabela = analise.tabela.exibir();
+                boolean certo = Stream.of(cab.get("valores").split(",")).allMatch(v -> tabela.lines()
+                        .anyMatch(l -> l.contains(" | " + v.split("=")[0] + " | ") && l.endsWith(" | " + v.split("=")[1])));
+                return new Resultado(arquivo, etapa, objetivo, cab.get("valores"),
+                        certo ? "valores conferidos" : tabela, certo);
+            }
+        }
         boolean passou;
         if (etapa.equals("ast") && erros.isEmpty()) {
             NoAst raiz = ConstrutorAst.construir(c);
@@ -116,9 +128,10 @@ public final class TesteRunner {
             }
         } else {
             Diagnostico d = erros.get(0);
-            String tipo = d.fase().equals(Diagnostico.LEXICO) ? "ERRO-LEXICO" : "ERRO-SINTATICO";
+            String tipo = d.fase().equals(Diagnostico.SEMANTICO) ? "ERRO-SEMANTICO" : d.fase().equals(Diagnostico.LEXICO) ? "ERRO-LEXICO" : "ERRO-SINTATICO";
             observado = tipo + " " + d.linha() + ":" + d.coluna() + "  (" + d.mensagem() + ")";
-            passou = esperado.equals(tipo + " " + d.linha() + ":" + d.coluna());
+            passou = esperado.equals(tipo + " " + d.linha() + ":" + d.coluna())
+                    && d.mensagem().startsWith(cab.getOrDefault("codigo", ""));
         }
         return new Resultado(arquivo, etapa, objetivo, esperado, observado, passou);
     }

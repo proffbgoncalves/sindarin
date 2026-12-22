@@ -1,0 +1,7 @@
+// @etapa: semantica
+// @objetivo: duplicidade nfc
+// @codigo: N-DUP
+// @esperado: ERRO-SEMANTICO 7:32
+gwaith mi {  } 
+minui mi {  }
+cor mi { nedia café = 1; nedia café = 2; }

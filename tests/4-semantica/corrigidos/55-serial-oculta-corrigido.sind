@@ -1,0 +1,7 @@
+// @etapa: semantica
+// @objetivo: correção de 55-serial-oculta
+// @esperado: OK
+gwaith mi {  }
+curu pen imprimir() mi { caro pedo 1; }
+minui mi { minui_peth 9600; }
+cor mi {  }

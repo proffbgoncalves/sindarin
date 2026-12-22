@@ -1,487 +1,1137 @@
-[PASSOU] tests/1-lexer/invalidos/01-binario-invalido.sind
+[PASSOU] tests\1-lexer\invalidos\01-binario-invalido.sind
     etapa    : lexer
     objetivo : 0b102 não pode virar 0b10 e 2: o candidato inteiro é rejeitado
     esperado : ERRO-LEXICO 7:23
     observado: ERRO-LEXICO 7:23  (numeral inválido '0b102': '2' não é dígito binário (use apenas 0 e 1))
-[PASSOU] tests/1-lexer/invalidos/02-hex-invalido.sind
+[PASSOU] tests\1-lexer\invalidos\02-hex-invalido.sind
     etapa    : lexer
     objetivo : 0xFG: G não é dígito hexadecimal
     esperado : ERRO-LEXICO 7:23
     observado: ERRO-LEXICO 7:23  (numeral inválido '0xFG': 'G' não é dígito hexadecimal (use 0-9 e A-F))
-[PASSOU] tests/1-lexer/invalidos/03-hex-sem-digitos.sind
+[PASSOU] tests\1-lexer\invalidos\03-hex-sem-digitos.sind
     etapa    : lexer
     objetivo : 0x sem dígitos depois do prefixo
     esperado : ERRO-LEXICO 7:23
     observado: ERRO-LEXICO 7:23  (numeral inválido '0x': prefixo hexadecimal '0x' sem dígitos)
-[PASSOU] tests/1-lexer/invalidos/04-zero-a-esquerda.sind
+[PASSOU] tests\1-lexer\invalidos\04-zero-a-esquerda.sind
     etapa    : lexer
     objetivo : 007: decimal com zero à esquerda é proibido (não vira 0 0 7)
     esperado : ERRO-LEXICO 7:23
     observado: ERRO-LEXICO 7:23  (numeral inválido '007': inteiros e parte inteira de reais não aceitam zeros à esquerda (escreva 7, não 007))
-[PASSOU] tests/1-lexer/invalidos/05-dois-pontos-decimais.sind
+[PASSOU] tests\1-lexer\invalidos\05-dois-pontos-decimais.sind
     etapa    : lexer
     objetivo : 1.2.3 é um candidato único e inválido (não vira 1.2 e .3)
     esperado : ERRO-LEXICO 7:17
     observado: ERRO-LEXICO 7:17  (numeral inválido '1.2.3': contém mais de um ponto decimal)
-[PASSOU] tests/1-lexer/invalidos/06-comeca-com-digito.sind
+[PASSOU] tests\1-lexer\invalidos\06-comeca-com-digito.sind
     etapa    : lexer
     objetivo : 2contador não vira número + identificador: é candidato numérico inválido
     esperado : ERRO-LEXICO 7:15
     observado: ERRO-LEXICO 7:15  (numeral inválido '2contador': sequência iniciada por dígito não é numeral nem identificador (identificadores não começam por dígito))
-[PASSOU] tests/1-lexer/invalidos/07-string-sem-fechar.sind
+[PASSOU] tests\1-lexer\invalidos\07-string-sem-fechar.sind
     etapa    : lexer
     objetivo : String sem aspas de fechamento
     esperado : ERRO-LEXICO 7:15
     observado: ERRO-LEXICO 7:15  (string sem aspas de fechamento (strings não podem ter quebra de linha))
-[PASSOU] tests/1-lexer/invalidos/08-escape-inexistente.sind
+[PASSOU] tests\1-lexer\invalidos\08-escape-inexistente.sind
     etapa    : lexer
     objetivo : Escape \q não existe; o erro aponta a barra invertida
     esperado : ERRO-LEXICO 7:19
     observado: ERRO-LEXICO 7:19  (escape inexistente '\q' (os escapes permitidos são \n, \r, \t, \" e \\))
-[PASSOU] tests/1-lexer/invalidos/09-comentario-sem-fim.sind
+[PASSOU] tests\1-lexer\invalidos\09-comentario-sem-fim.sind
     etapa    : lexer
     objetivo : Comentário de bloco não fechado vai até o fim do arquivo
     esperado : ERRO-LEXICO 7:5
     observado: ERRO-LEXICO 7:5  (comentário de bloco não fechado: falta '*/' antes do fim do arquivo)
-[PASSOU] tests/1-lexer/invalidos/10-caractere-invalido.sind
+[PASSOU] tests\1-lexer\invalidos\10-caractere-invalido.sind
     etapa    : lexer
     objetivo : @ não pertence a nenhum token; diagnóstico aponta só o caractere
     esperado : ERRO-LEXICO 7:23
     observado: ERRO-LEXICO 7:23  (caractere inválido '@' (U+0040): não pertence a nenhum token da linguagem)
-[PASSOU] tests/1-lexer/invalidos/11-expoente-sem-digito.sind
+[PASSOU] tests\1-lexer\invalidos\11-expoente-sem-digito.sind
     etapa    : lexer
     objetivo : 1e+ (expoente sem dígitos) é candidato inválido; o sinal faz parte do candidato
     esperado : ERRO-LEXICO 7:17
     observado: ERRO-LEXICO 7:17  (numeral inválido '1e+': o expoente precisa de pelo menos um dígito (ex.: 1e3 ou 2.5e-2))
-[PASSOU] tests/1-lexer/invalidos/12-prefixo-maiusculo.sind
+[PASSOU] tests\1-lexer\invalidos\12-prefixo-maiusculo.sind
     etapa    : lexer
     objetivo : 0XFF: os prefixos 0x/0b devem ser minúsculos
     esperado : ERRO-LEXICO 7:23
     observado: ERRO-LEXICO 7:23  (numeral inválido '0XFF': os prefixos de base devem ser minúsculos (0x ou 0b))
-[PASSOU] tests/1-lexer/invalidos/13-ponto-inicial.sind
+[PASSOU] tests\1-lexer\invalidos\13-ponto-inicial.sind
     etapa    : lexer
     objetivo : .5 é inválido: o "." isolado não é token
     esperado : ERRO-LEXICO 7:17
     observado: ERRO-LEXICO 7:17  (caractere inválido '.' (U+002E): não pertence a nenhum token da linguagem)
-[PASSOU] tests/1-lexer/invalidos/14-ponto-final.sind
+[PASSOU] tests\1-lexer\invalidos\14-ponto-final.sind
     etapa    : lexer
     objetivo : 5. é candidato numérico inválido
     esperado : ERRO-LEXICO 7:17
     observado: ERRO-LEXICO 7:17  (numeral inválido '5.': o ponto decimal exige dígitos dos dois lados (1.0 é válido; 5. e .5 não))
-[PASSOU] tests/1-lexer/invalidos/15-espaco-nao-ascii.sind
+[PASSOU] tests\1-lexer\invalidos\15-espaco-nao-ascii.sind
     etapa    : lexer
     objetivo : Espaço NO-BREAK (U+00A0) não é espaço ignorável
     esperado : ERRO-LEXICO 7:14
     observado: ERRO-LEXICO 7:14  (caractere inválido U+00A0 NO-BREAK SPACE: não pertence a nenhum token da linguagem)
-[PASSOU] tests/1-lexer/invalidos/16-sublinhado-duplo.sind
+[PASSOU] tests\1-lexer\invalidos\16-sublinhado-duplo.sind
     etapa    : lexer
     objetivo : Nomes iniciados por __ são reservados para a implementação
     esperado : ERRO-LEXICO 7:15
     observado: ERRO-LEXICO 7:15  (identificador '__x' inválido: nomes iniciados por dois sublinhados são reservados para a implementação)
-[PASSOU] tests/1-lexer/invalidos/17-exclamacao-solta.sind
+[PASSOU] tests\1-lexer\invalidos\17-exclamacao-solta.sind
     etapa    : lexer
     objetivo : "!" sozinho não é token (só existe !=); o erro aponta só o "!"
     esperado : ERRO-LEXICO 7:19
     observado: ERRO-LEXICO 7:19  (caractere inválido '!' (U+0021): não pertence a nenhum token da linguagem)
-[PASSOU] tests/1-lexer/invalidos/18-aspas-simples.sind
+[PASSOU] tests\1-lexer\invalidos\18-aspas-simples.sind
     etapa    : lexer
     objetivo : Não existem literais de caractere com aspas simples
     esperado : ERRO-LEXICO 7:15
     observado: ERRO-LEXICO 7:15  (caractere inválido ''' (U+0027): não pertence a nenhum token da linguagem)
-[PASSOU] tests/1-lexer/invalidos/19-nul-em-string.sind
+[PASSOU] tests\1-lexer\invalidos\19-nul-em-string.sind
     etapa    : lexer
     objetivo : U+0000 dentro de string é rejeitado na análise léxica
     esperado : ERRO-LEXICO 7:17
     observado: ERRO-LEXICO 7:17  (string contém o caractere U+0000, que é proibido em literais)
-[PASSOU] tests/1-lexer/invalidos/20-quebra-de-linha-na-string.sind
+[PASSOU] tests\1-lexer\invalidos\20-quebra-de-linha-na-string.sind
     etapa    : lexer
     objetivo : Quebra de linha física dentro de string: erro apontado no início da string
     esperado : ERRO-LEXICO 7:15
     observado: ERRO-LEXICO 7:15  (string sem aspas de fechamento (strings não podem ter quebra de linha))
-[PASSOU] tests/1-lexer/invalidos/21-quebra-cr-isolado.sind
+[PASSOU] tests\1-lexer\invalidos\21-quebra-cr-isolado.sind
     etapa    : lexer
     objetivo : CR isolado conta como quebra de linha (o @ está na linha 5, coluna 5)
     esperado : ERRO-LEXICO 5:5
     observado: ERRO-LEXICO 5:5  (caractere inválido '@' (U+0040): não pertence a nenhum token da linguagem)
-[PASSOU] tests/1-lexer/invalidos/22-quebra-crlf.sind
+[PASSOU] tests\1-lexer\invalidos\22-quebra-crlf.sind
     etapa    : lexer
     objetivo : CRLF conta como UMA quebra de linha (o @ está na linha 5, coluna 5)
     esperado : ERRO-LEXICO 5:5
     observado: ERRO-LEXICO 5:5  (caractere inválido '@' (U+0040): não pertence a nenhum token da linguagem)
-[PASSOU] tests/1-lexer/invalidos/23-expoente-repetido.sind
+[PASSOU] tests\1-lexer\invalidos\23-expoente-repetido.sind
     etapa    : lexer
     objetivo : expoente repetido
     esperado : ERRO-LEXICO 4:1
     observado: ERRO-LEXICO 4:1  (numeral inválido '1e+2e-3': um literal real admite apenas um expoente)
-[PASSOU] tests/1-lexer/invalidos/24-BOM-interno.sind
+[PASSOU] tests\1-lexer\invalidos\24-BOM-interno.sind
     etapa    : lexer
     objetivo : BOM interno
     esperado : ERRO-LEXICO 4:2
     observado: ERRO-LEXICO 4:2  (caractere inválido U+FEFF ZERO WIDTH NO-BREAK SPACE: não pertence a nenhum token da linguagem)
-[PASSOU] tests/1-lexer/invalidos/25-coluna-Unicode.sind
+[PASSOU] tests\1-lexer\invalidos\25-coluna-Unicode.sind
     etapa    : lexer
     objetivo : coluna Unicode
     esperado : ERRO-LEXICO 4:3
     observado: ERRO-LEXICO 4:3  (caractere inválido '@' (U+0040): não pertence a nenhum token da linguagem)
-[PASSOU] tests/1-lexer/validos/01-acentos-nfc.sind
+[PASSOU] tests\1-lexer\validos\01-acentos-nfc.sind
     etapa    : lexer
     objetivo : Palavras reservadas acentuadas em NFC (û_maer, hí, aur_dîn, dûn_min, rhûn_min, û, û_min) viram os tokens certos
     esperado : OK tokens=FALSE MILLIS DELAY SHIFT_LEFT SHIFT_RIGHT NOT BIT_NOT
     observado: OK tokens=FALSE MILLIS DELAY SHIFT_LEFT SHIFT_RIGHT NOT BIT_NOT
-[PASSOU] tests/1-lexer/validos/02-acentos-nfd.sind
+[PASSOU] tests\1-lexer\validos\02-acentos-nfd.sind
     etapa    : lexer
     objetivo : As MESMAS palavras escritas em NFD (letra + acento combinante) são reclassificadas e dão os mesmos tokens
     esperado : OK tokens=FALSE MILLIS DELAY SHIFT_LEFT SHIFT_RIGHT NOT BIT_NOT
     observado: OK tokens=FALSE MILLIS DELAY SHIFT_LEFT SHIFT_RIGHT NOT BIT_NOT
-[PASSOU] tests/1-lexer/validos/03-aliases-ascii.sind
+[PASSOU] tests\1-lexer\validos\03-aliases-ascii.sind
     etapa    : lexer
     objetivo : Aliases ASCII (u, hi, aur_din, dun_min, rhun_min) e vi/garo NÃO são reservadas: viram ID
     esperado : OK tokens=ID ID ID ID ID ID ID
     observado: OK tokens=ID ID ID ID ID ID ID
-[PASSOU] tests/1-lexer/validos/04-numerais.sind
+[PASSOU] tests\1-lexer\validos\04-numerais.sind
     etapa    : lexer
     objetivo : Inteiros decimal/binário/hexadecimal, reais com expoente, 0xE+1 em três tokens e o sinal como operador separado
     esperado : OK tokens=INT_LITERAL INT_LITERAL INT_LITERAL INT_LITERAL INT_LITERAL FLOAT_LITERAL FLOAT_LITERAL FLOAT_LITERAL FLOAT_LITERAL INT_LITERAL PLUS INT_LITERAL MINUS FLOAT_LITERAL
     observado: OK tokens=INT_LITERAL INT_LITERAL INT_LITERAL INT_LITERAL INT_LITERAL FLOAT_LITERAL FLOAT_LITERAL FLOAT_LITERAL FLOAT_LITERAL INT_LITERAL PLUS INT_LITERAL MINUS FLOAT_LITERAL
-[PASSOU] tests/1-lexer/validos/05-strings-e-comentarios.sind
+[PASSOU] tests\1-lexer\validos\05-strings-e-comentarios.sind
     etapa    : lexer
     objetivo : Strings preservam // e /* */ como texto; aspas dentro de comentários não abrem string; escapes válidos
     esperado : OK tokens=STRING_LITERAL STRING_LITERAL STRING_LITERAL STRING_LITERAL STRING_LITERAL
     observado: OK tokens=STRING_LITERAL STRING_LITERAL STRING_LITERAL STRING_LITERAL STRING_LITERAL
-[PASSOU] tests/1-lexer/validos/06-identificadores-e-compostas.sind
+[PASSOU] tests\1-lexer\validos\06-identificadores-e-compostas.sind
     etapa    : lexer
     objetivo : Identificadores (inclusive com acento) e palavras compostas indivisíveis; maer_an1 é ID por ser mais longo
     esperado : OK tokens=ID ID ID ID ID ID ID LOOP FOR DO ACTION DIGITAL_WRITE DIGITAL_PIN ANALOG_PIN
     observado: OK tokens=ID ID ID ID ID ID ID LOOP FOR DO ACTION DIGITAL_WRITE DIGITAL_PIN ANALOG_PIN
-[PASSOU] tests/1-lexer/validos/07-operadores-delimitadores.sind
+[PASSOU] tests\1-lexer\validos\07-operadores-delimitadores.sind
     etapa    : lexer
     objetivo : Todos os operadores e delimitadores, com == != <= >= reconhecidos como um token só
     esperado : OK tokens=EQ NEQ LE GE LT GT ASSIGN PLUS MINUS STAR SLASH PERCENT LBRACE RBRACE LPAREN RPAREN LBRACK RBRACK SEMI COMMA COLON
     observado: OK tokens=EQ NEQ LE GE LT GT ASSIGN PLUS MINUS STAR SLASH PERCENT LBRACE RBRACE LPAREN RPAREN LBRACK RBRACK SEMI COMMA COLON
-[PASSOU] tests/1-lexer/validos/08-bom-no-inicio.sind
+[PASSOU] tests\1-lexer\validos\08-bom-no-inicio.sind
     etapa    : lexer
     objetivo : Um BOM UTF-8 no início do arquivo é aceito e removido
     esperado : OK tokens=HARDWARE IN LBRACE RBRACE
     observado: OK tokens=HARDWARE IN LBRACE RBRACE
-[PASSOU] tests/1-lexer/validos/09-hardware-e-tipos.sind
+[PASSOU] tests\1-lexer\validos\09-hardware-e-tipos.sind
     etapa    : lexer
     objetivo : Tipos, recursos e níveis: nedia_min<16>, aur<hí>, ceber_caro, nen_caro, calad/gwath
     esperado : OK tokens=BYTE_TYPE LT INT_LITERAL GT TIME_TYPE LT MILLIS GT OUTPUT PWM_OUTPUT HIGH LOW LEVEL_TYPE BOOL_TYPE
     observado: OK tokens=BYTE_TYPE LT INT_LITERAL GT TIME_TYPE LT MILLIS GT OUTPUT PWM_OUTPUT HIGH LOW LEVEL_TYPE BOOL_TYPE
-[PASSOU] tests/1-lexer/validos/10-barras-e-strings-separadas.sind
+[PASSOU] tests\1-lexer\validos\10-barras-e-strings-separadas.sind
     etapa    : lexer
     objetivo : barras e strings separadas
     esperado : OK tokens=STRING_LITERAL STRING_LITERAL STRING_LITERAL STRING_LITERAL
     observado: OK tokens=STRING_LITERAL STRING_LITERAL STRING_LITERAL STRING_LITERAL
-[PASSOU] tests/1-lexer/validos/11-separar-negacao-e-literal.sind
+[PASSOU] tests\1-lexer\validos\11-separar-negacao-e-literal.sind
     etapa    : lexer
     objetivo : separar negacao e literal
     esperado : OK tokens=FALSE NOT TRUE ID ID INT_LITERAL MINUS INT_LITERAL
     observado: OK tokens=FALSE NOT TRUE ID ID INT_LITERAL MINUS INT_LITERAL
-[PASSOU] tests/2-parser/invalidos/01-falta-ponto-e-virgula.sind
+[PASSOU] tests\2-parser\invalidos\01-falta-ponto-e-virgula.sind
     etapa    : parser
     objetivo : Declaração sem ; (o erro aparece no token seguinte, o })
     esperado : ERRO-SINTATICO 8:1
     observado: ERRO-SINTATICO 8:1  (token inesperado '}'; esperado: ';' — dica: falta ';' ao fim do comando ou da declaração anterior)
-[PASSOU] tests/2-parser/invalidos/02-condicao-sem-bloco.sind
+[PASSOU] tests\2-parser\invalidos\02-condicao-sem-bloco.sind
     etapa    : parser
     objetivo : Corpo de maer_an precisa de mi e chaves
     esperado : ERRO-SINTATICO 7:18
     observado: ERRO-SINTATICO 7:18  (token inesperado 'caro'; esperado: 'mi', 'an')
-[PASSOU] tests/2-parser/invalidos/03-cor-pad-falta-separador.sind
+[PASSOU] tests\2-parser\invalidos\03-cor-pad-falta-separador.sind
     etapa    : parser
     objetivo : cor_pad (; maer) mi {} : falta o segundo ;
     esperado : ERRO-SINTATICO 7:20
     observado: ERRO-SINTATICO 7:20  (token inesperado ')'; esperado: ';')
-[PASSOU] tests/2-parser/invalidos/04-cor-caro-sem-ponto-e-virgula.sind
+[PASSOU] tests\2-parser\invalidos\04-cor-caro-sem-ponto-e-virgula.sind
     etapa    : parser
     objetivo : cor_caro ... cor_maer û_maer : falta o ; depois da condição final
     esperado : ERRO-SINTATICO 8:1
     observado: ERRO-SINTATICO 8:1  (token inesperado '}'; esperado: ';' — dica: falta ';' ao fim do comando ou da declaração anterior)
-[PASSOU] tests/2-parser/invalidos/05-methed-com-parenteses.sind
+[PASSOU] tests\2-parser\invalidos\05-methed-com-parenteses.sind
     etapa    : parser
     objetivo : methed não recebe parênteses nem argumentos
     esperado : ERRO-SINTATICO 7:11
     observado: ERRO-SINTATICO 7:11  (token inesperado '('; esperado: ';')
-[PASSOU] tests/2-parser/invalidos/06-operador-sem-operando.sind
+[PASSOU] tests\2-parser\invalidos\06-operador-sem-operando.sind
     etapa    : parser
     objetivo : Operador + sem operando à direita
     esperado : ERRO-SINTATICO 7:27
     observado: ERRO-SINTATICO 7:27  (token inesperado ';'; esperado: 'nedia', 'nedia_min', 'aur', 'nen', 'maer', 'û_maer', 'calad', 'gwath', ... (25 possibilidades), um operador)
-[PASSOU] tests/2-parser/invalidos/07-local-sem-inicializador.sind
+[PASSOU] tests\2-parser\invalidos\07-local-sem-inicializador.sind
     etapa    : parser
     objetivo : Declaração local exige inicializador
     esperado : ERRO-SINTATICO 7:20
     observado: ERRO-SINTATICO 7:20  (token inesperado ';'; esperado: '=')
-[PASSOU] tests/2-parser/invalidos/08-caro-com-atribuicao.sind
+[PASSOU] tests\2-parser\invalidos\08-caro-com-atribuicao.sind
     etapa    : parser
     objetivo : caro não introduz atribuição
     esperado : ERRO-SINTATICO 7:16
     observado: ERRO-SINTATICO 7:16  (token inesperado '='; esperado: '(')
-[PASSOU] tests/2-parser/invalidos/09-parentese-aberto.sind
+[PASSOU] tests\2-parser\invalidos\09-parentese-aberto.sind
     etapa    : parser
     objetivo : Parêntese aberto e não fechado
     esperado : ERRO-SINTATICO 7:29
     observado: ERRO-SINTATICO 7:29  (token inesperado ';'; esperado: ')')
-[PASSOU] tests/2-parser/invalidos/10-escrita-pwm-ordem-errada.sind
+[PASSOU] tests\2-parser\invalidos\10-escrita-pwm-ordem-errada.sind
     etapa    : parser
     objetivo : Escrita PWM fora da ordem normativa: caro an recurso caro_nen valor;
     esperado : ERRO-SINTATICO 7:10
     observado: ERRO-SINTATICO 7:10  (token inesperado 'caro_nen'; esperado: 'an', 'aur_dîn', 'pedo', 'pedo_meth', 'pedo_min', identificador)
-[PASSOU] tests/2-parser/invalidos/11-else-sem-mi.sind
+[PASSOU] tests\2-parser\invalidos\11-else-sem-mi.sind
     etapa    : parser
     objetivo : egor_mi também exige mi antes de {
     esperado : ERRO-SINTATICO 7:32
     observado: ERRO-SINTATICO 7:32  (token inesperado '{'; esperado: 'mi' — dica: todo bloco é introduzido por 'mi' imediatamente antes de '{')
-[PASSOU] tests/2-parser/invalidos/12-selecao-sem-caso.sind
+[PASSOU] tests\2-parser\invalidos\12-selecao-sem-caso.sind
     etapa    : parser
     objetivo : curu_egor exige pelo menos um curu_min
     esperado : ERRO-SINTATICO 7:21
     observado: ERRO-SINTATICO 7:21  (token inesperado '}'; esperado: 'curu_min')
-[PASSOU] tests/2-parser/invalidos/13-comparacao-encadeada.sind
+[PASSOU] tests\2-parser\invalidos\13-comparacao-encadeada.sind
     etapa    : parser
     objetivo : Comparações não encadeiam: 1 < 2 < 3 é erro sintático
     esperado : ERRO-SINTATICO 7:25
     observado: ERRO-SINTATICO 7:25  (token inesperado '<'; esperado: ';')
-[PASSOU] tests/2-parser/invalidos/14-atribuicao-encadeada.sind
+[PASSOU] tests\2-parser\invalidos\14-atribuicao-encadeada.sind
     etapa    : parser
     objetivo : Atribuição é comando, não expressão: x = y = 1; é erro
     esperado : ERRO-SINTATICO 7:11
     observado: ERRO-SINTATICO 7:11  (token inesperado '='; esperado: ';')
-[PASSOU] tests/2-parser/invalidos/15-atribuicao-em-condicao.sind
+[PASSOU] tests\2-parser\invalidos\15-atribuicao-em-condicao.sind
     etapa    : parser
     objetivo : maer_an (x = 1) mi {} : atribuição não é expressão
     esperado : ERRO-SINTATICO 7:16
     observado: ERRO-SINTATICO 7:16  (token inesperado '='; esperado: ')')
-[PASSOU] tests/2-parser/invalidos/16-chamada-sem-caro.sind
+[PASSOU] tests\2-parser\invalidos\16-chamada-sem-caro.sind
     etapa    : parser
     objetivo : mostrar(5); sem caro é erro sintático
     esperado : ERRO-SINTATICO 7:12
     observado: ERRO-SINTATICO 7:12  (token inesperado '('; esperado: '=', '[')
-[PASSOU] tests/2-parser/invalidos/17-caro-com-parenteses.sind
+[PASSOU] tests\2-parser\invalidos\17-caro-com-parenteses.sind
     etapa    : parser
     objetivo : caro (mostrar(3)); : parênteses envolvendo toda a ação
     esperado : ERRO-SINTATICO 7:10
     observado: ERRO-SINTATICO 7:10  (token inesperado '('; esperado: 'an', 'aur_dîn', 'pedo', 'pedo_meth', 'pedo_min', identificador)
-[PASSOU] tests/2-parser/invalidos/18-laco-sem-mi.sind
+[PASSOU] tests\2-parser\invalidos\18-laco-sem-mi.sind
     etapa    : parser
     objetivo : cor_maer sem mi antes da chave
     esperado : ERRO-SINTATICO 7:19
     observado: ERRO-SINTATICO 7:19  (token inesperado '{'; esperado: 'mi' — dica: todo bloco é introduzido por 'mi' imediatamente antes de '{')
-[PASSOU] tests/2-parser/invalidos/19-caso-sem-mi.sind
+[PASSOU] tests\2-parser\invalidos\19-caso-sem-mi.sind
     etapa    : parser
     objetivo : curu_min sem mi antes da chave
     esperado : ERRO-SINTATICO 8:20
     observado: ERRO-SINTATICO 8:20  (token inesperado '{'; esperado: 'mi' — dica: todo bloco é introduzido por 'mi' imediatamente antes de '{')
-[PASSOU] tests/2-parser/invalidos/20-sem-minui.sind
+[PASSOU] tests\2-parser\invalidos\20-sem-minui.sind
     etapa    : parser
     objetivo : Arquivo sem o bloco minui (gwaith mi {} cor mi {})
     esperado : ERRO-SINTATICO 4:14
     observado: ERRO-SINTATICO 4:14  (token inesperado 'cor'; esperado: 'minui', 'sador', 'curu', 'nedia', 'nedia_min', 'maer_peth', 'calad_gwath', 'aur', ... (13 possibilidades))
-[PASSOU] tests/2-parser/invalidos/21-minui-sem-mi.sind
+[PASSOU] tests\2-parser\invalidos\21-minui-sem-mi.sind
     etapa    : parser
     objetivo : minui {} : falta o marcador mi
     esperado : ERRO-SINTATICO 4:20
     observado: ERRO-SINTATICO 4:20  (token inesperado '{'; esperado: 'mi' — dica: todo bloco é introduzido por 'mi' imediatamente antes de '{')
-[PASSOU] tests/2-parser/invalidos/22-mi-fora-de-posicao.sind
+[PASSOU] tests\2-parser\invalidos\22-mi-fora-de-posicao.sind
     etapa    : parser
     objetivo : mi minui {} : marcador mi antes do cabeçalho
     esperado : ERRO-SINTATICO 4:14
     observado: ERRO-SINTATICO 4:14  (token inesperado 'mi'; esperado: 'minui', 'sador', 'curu', 'nedia', 'nedia_min', 'maer_peth', 'calad_gwath', 'aur', ... (13 possibilidades) — dica: 'mi' só pode aparecer imediatamente antes de '{', depois do cabeçalho completo)
-[PASSOU] tests/2-parser/invalidos/23-funcao-sem-mi.sind
+[PASSOU] tests\2-parser\invalidos\23-funcao-sem-mi.sind
     etapa    : parser
     objetivo : Função sem mi antes do corpo
     esperado : ERRO-SINTATICO 5:20
     observado: ERRO-SINTATICO 5:20  (token inesperado '{'; esperado: 'mi' — dica: todo bloco é introduzido por 'mi' imediatamente antes de '{')
-[PASSOU] tests/2-parser/invalidos/24-tokens-apos-cor.sind
+[PASSOU] tests\2-parser\invalidos\24-tokens-apos-cor.sind
     etapa    : parser
     objetivo : Tokens depois do fechamento de cor: o EOF é obrigatório
     esperado : ERRO-SINTATICO 5:1
     observado: ERRO-SINTATICO 5:1  (token inesperado 'nedia_min'; esperado: fim do arquivo)
-[PASSOU] tests/2-parser/invalidos/25-ordem-dos-blocos.sind
+[PASSOU] tests\2-parser\invalidos\25-ordem-dos-blocos.sind
     etapa    : parser
     objetivo : Blocos fora de ordem (cor antes de minui)
     esperado : ERRO-SINTATICO 4:14
     observado: ERRO-SINTATICO 4:14  (token inesperado 'cor'; esperado: 'minui', 'sador', 'curu', 'nedia', 'nedia_min', 'maer_peth', 'calad_gwath', 'aur', ... (13 possibilidades))
-[PASSOU] tests/2-parser/invalidos/26-erro-lexico-antes-do-parser.sind
+[PASSOU] tests\2-parser\invalidos\26-erro-lexico-antes-do-parser.sind
     etapa    : parser
     objetivo : Erro léxico impede a etapa sintática: reporta só o erro léxico, sem cascata
     esperado : ERRO-LEXICO 7:23
     observado: ERRO-LEXICO 7:23  (numeral inválido '0b102': '2' não é dígito binário (use apenas 0 e 1))
-[PASSOU] tests/2-parser/invalidos/27-segunda-unidade.sind
+[PASSOU] tests\2-parser\invalidos\27-segunda-unidade.sind
     etapa    : parser
     objetivo : segunda unidade
     esperado : ERRO-SINTATICO 5:1
     observado: ERRO-SINTATICO 5:1  (token inesperado 'gwaith'; esperado: fim do arquivo)
-[PASSOU] tests/2-parser/invalidos/28-serial-com-caro.sind
+[PASSOU] tests\2-parser\invalidos\28-serial-com-caro.sind
     etapa    : parser
     objetivo : serial com caro
     esperado : ERRO-SINTATICO 5:6
     observado: ERRO-SINTATICO 5:6  (token inesperado 'minui_peth'; esperado: 'an', 'aur_dîn', 'pedo', 'pedo_meth', 'pedo_min', identificador)
-[PASSOU] tests/2-parser/invalidos/29-taxa-real.sind
+[PASSOU] tests\2-parser\invalidos\29-taxa-real.sind
     etapa    : parser
     objetivo : taxa real
     esperado : ERRO-SINTATICO 5:12
     observado: ERRO-SINTATICO 5:12  (token inesperado '9600.0'; esperado: numeral inteiro)
-[PASSOU] tests/2-parser/invalidos/30-escrita-sem-an.sind
+[PASSOU] tests\2-parser\invalidos\30-escrita-sem-an.sind
     etapa    : parser
     objetivo : escrita sem an
     esperado : ERRO-SINTATICO 5:10
     observado: ERRO-SINTATICO 5:10  (token inesperado 'caro_calad'; esperado: '(')
-[PASSOU] tests/2-parser/invalidos/31-destino-posposto.sind
+[PASSOU] tests\2-parser\invalidos\31-destino-posposto.sind
     etapa    : parser
     objetivo : destino posposto
     esperado : ERRO-SINTATICO 5:6
     observado: ERRO-SINTATICO 5:6  (token inesperado 'caro_calad'; esperado: 'an', 'aur_dîn', 'pedo', 'pedo_meth', 'pedo_min', identificador)
-[PASSOU] tests/2-parser/invalidos/32-ordem-do-destino.sind
+[PASSOU] tests\2-parser\invalidos\32-ordem-do-destino.sind
     etapa    : parser
     objetivo : ordem do destino
     esperado : ERRO-SINTATICO 5:9
     observado: ERRO-SINTATICO 5:9  (token inesperado 'caro_nen'; esperado: identificador)
-[PASSOU] tests/2-parser/invalidos/33-indice-sobre-chamada.sind
+[PASSOU] tests\2-parser\invalidos\33-indice-sobre-chamada.sind
     etapa    : parser
     objetivo : indice sobre chamada
     esperado : ERRO-SINTATICO 5:8
     observado: ERRO-SINTATICO 5:8  (token inesperado '['; esperado: ';')
-[PASSOU] tests/2-parser/invalidos/34-virgula-final.sind
+[PASSOU] tests\2-parser\invalidos\34-virgula-final.sind
     etapa    : parser
     objetivo : virgula final
     esperado : ERRO-SINTATICO 5:10
     observado: ERRO-SINTATICO 5:10  (token inesperado ')'; esperado: 'nedia', 'nedia_min', 'aur', 'nen', 'maer', 'û_maer', 'calad', 'gwath', ... (25 possibilidades), um operador)
-[PASSOU] tests/2-parser/invalidos/35-duracao-com-expressao.sind
+[PASSOU] tests\2-parser\invalidos\35-duracao-com-expressao.sind
     etapa    : parser
     objetivo : duracao com expressao
     esperado : ERRO-SINTATICO 5:10
     observado: ERRO-SINTATICO 5:10  (token inesperado '+'; esperado: ',')
-[PASSOU] tests/2-parser/invalidos/36-bits-sem-largura.sind
+[PASSOU] tests\2-parser\invalidos\36-bits-sem-largura.sind
     etapa    : parser
     objetivo : bits sem largura
     esperado : ERRO-SINTATICO 5:10
     observado: ERRO-SINTATICO 5:10  (token inesperado '('; esperado: um operador)
-[PASSOU] tests/2-parser/invalidos/37-acao-no-for.sind
+[PASSOU] tests\2-parser\invalidos\37-acao-no-for.sind
     etapa    : parser
     objetivo : acao no for
     esperado : ERRO-SINTATICO 5:15
     observado: ERRO-SINTATICO 5:15  (token inesperado 'pedo'; esperado: identificador)
-[PASSOU] tests/2-parser/invalidos/38-qualificador-real.sind
+[PASSOU] tests\2-parser\invalidos\38-qualificador-real.sind
     etapa    : parser
     objetivo : qualificador real
     esperado : ERRO-SINTATICO 5:7
     observado: ERRO-SINTATICO 5:7  (token inesperado '1.0'; esperado: numeral inteiro)
-[PASSOU] tests/2-parser/invalidos/39-comando-vazio.sind
+[PASSOU] tests\2-parser\invalidos\39-comando-vazio.sind
     etapa    : parser
     objetivo : comando vazio
     esperado : ERRO-SINTATICO 5:1
     observado: ERRO-SINTATICO 5:1  (token inesperado ';'; esperado: 'caro', 'sador', 'dandol', 'nedia', 'nedia_min', 'maer_peth', 'calad_gwath', 'aur', ... (24 possibilidades))
-[PASSOU] tests/2-parser/invalidos/40-vi-nao-e-mi.sind
+[PASSOU] tests\2-parser\invalidos\40-vi-nao-e-mi.sind
     etapa    : parser
     objetivo : vi nao e mi
     esperado : ERRO-SINTATICO 5:7
     observado: ERRO-SINTATICO 5:7  (token inesperado 'vi'; esperado: 'mi')
-[PASSOU] tests/2-parser/validos/01-minimo.sind
+[PASSOU] tests\2-parser\validos\01-minimo.sind
     etapa    : parser
     objetivo : Programa mínimo: os três blocos vazios
     esperado : OK
     observado: OK (12 tokens)
-[PASSOU] tests/2-parser/validos/02-ola-serial.sind
+[PASSOU] tests\2-parser\validos\02-ola-serial.sind
     etapa    : parser
     objetivo : Exemplo da seção 4: serial, impressão e espera de 1 segundo
     esperado : OK
     observado: OK (28 tokens)
-[PASSOU] tests/2-parser/validos/03-exemplo-completo-secao25.sind
+[PASSOU] tests\2-parser\validos\03-exemplo-completo-secao25.sind
     etapa    : parser
     objetivo : Programa completo da seção 25 do enunciado (recurso, constante, função, procedimento, vetor, cor_pad, seleção e as 4 repetições)
     esperado : OK
     observado: OK (198 tokens)
-[PASSOU] tests/2-parser/validos/04-recursos-pwm-presenca-secao19.sind
+[PASSOU] tests\2-parser\validos\04-recursos-pwm-presenca-secao19.sind
     etapa    : parser
     objetivo : Exemplo integrado da seção 19.2: recursos, parâmetro de capacidade, cen_calad/cen_nen, forma de presença (maer_an cen an x)
     esperado : OK
     observado: OK (127 tokens)
-[PASSOU] tests/2-parser/validos/05-ponto-flutuante-nen.sind
+[PASSOU] tests\2-parser\validos\05-ponto-flutuante-nen.sind
     etapa    : parser
     objetivo : nen: média (seção 6.1.4), literais reais, vetor de nen e conversões explícitas
     esperado : OK
     observado: OK (110 tokens)
-[PASSOU] tests/2-parser/validos/06-expressoes-bits-vetores.sind
+[PASSOU] tests\2-parser\validos\06-expressoes-bits-vetores.sind
     etapa    : parser
     objetivo : Precedência, unários, operações sobre bits, vetores, duração/instante, global adiado aur<hí>, conversões
     esperado : OK
     observado: OK (310 tokens)
-[PASSOU] tests/2-parser/validos/07-lacos-selecao-controle.sind
+[PASSOU] tests\2-parser\validos\07-lacos-selecao-controle.sind
     etapa    : parser
     objetivo : As 4 repetições, cor_pad com partes vazias, methed/cor_minui, curu_egor com padrão, maer_an aninhado e forma de presença
     esperado : OK
     observado: OK (202 tokens)
-[PASSOU] tests/2-parser/validos/08-funcoes-e-chamadas.sind
+[PASSOU] tests\2-parser\validos\08-funcoes-e-chamadas.sind
     etapa    : parser
     objetivo : Funções, procedimentos, parâmetros de capacidade e vetoriais, retorno com/sem valor, chamadas com caro, em expressão e em cabeçalho de cor_pad
     esperado : OK
     observado: OK (228 tokens)
-[PASSOU] tests/2-parser/validos/09-lista-e-controle.sind
+[PASSOU] tests\2-parser\validos\09-lista-e-controle.sind
     etapa    : parser
     objetivo : lista e controle
     esperado : OK
     observado: OK (59 tokens)
-[PASSOU] tests/2-parser/validos/10-fronteira-semantica.sind
+[PASSOU] tests\2-parser\validos\10-fronteira-semantica.sind
     etapa    : parser
     objetivo : fronteira semantica
     esperado : OK
     observado: OK (32 tokens)
-[PASSOU] tests/2-parser/validos/11-serial-tardia.sind
+[PASSOU] tests\2-parser\validos\11-serial-tardia.sind
     etapa    : parser
     objetivo : A posição da inicialização serial será rejeitada na etapa semântica (22.8).
     esperado : OK
     observado: OK (20 tokens)
-[PASSOU] tests/3-ast/01-precedencia.sind
+[PASSOU] tests\3-ast\01-precedencia.sind
     etapa    : ast
     objetivo : precedencia
     esperado : Programa(Recursos,Inicializacao(Bloco),Ciclo(Bloco(Atribuicao(Nome:x,Binaria:+(Inteiro:2,Binaria:*(Inteiro:3,Inteiro:4)))))) | Binaria * @8:15
     observado: Programa(Recursos,Inicializacao(Bloco),Ciclo(Bloco(Atribuicao(Nome:x,Binaria:+(Inteiro:2,Binaria:*(Inteiro:3,Inteiro:4)))))) | Binaria * @8:15
-[PASSOU] tests/3-ast/02-laco-e-comandos.sind
+[PASSOU] tests\3-ast\02-laco-e-comandos.sind
     etapa    : ast
     objetivo : laco e comandos
     esperado : Programa(Recursos,Inicializacao(Bloco),Ciclo(Bloco(Repetir(Inteiro:2,Bloco(Atribuicao(Nome:x,Inteiro:1),Continuar))))) | Continuar @8:29
     observado: Programa(Recursos,Inicializacao(Bloco),Ciclo(Bloco(Repetir(Inteiro:2,Bloco(Atribuicao(Nome:x,Inteiro:1),Continuar))))) | Continuar @8:29
-[PASSOU] tests/3-ast/03-funcao-com-chamada.sind
+[PASSOU] tests\3-ast\03-funcao-com-chamada.sind
     etapa    : ast
     objetivo : funcao com chamada
     esperado : Programa(Recursos,Funcao(Tipo:nedia,Nome:dobro,Parametros(Parametro(Tipo:nedia,Nome:x)),Bloco(Retorno(Binaria:*(Nome:x,Inteiro:2)))),Inicializacao(Bloco),Ciclo(Bloco(Atribuicao(Nome:x,Chamada(Nome:dobro,Argumentos(Inteiro:4)))))) | Chamada @9:9
     observado: Programa(Recursos,Funcao(Tipo:nedia,Nome:dobro,Parametros(Parametro(Tipo:nedia,Nome:x)),Bloco(Retorno(Binaria:*(Nome:x,Inteiro:2)))),Inicializacao(Bloco),Ciclo(Bloco(Atribuicao(Nome:x,Chamada(Nome:dobro,Argumentos(Inteiro:4)))))) | Chamada @9:9
-[PASSOU] tests/3-ast/04-associacao-esquerda.sind
+[PASSOU] tests\3-ast\04-associacao-esquerda.sind
     etapa    : ast
     objetivo : associacao esquerda
     esperado : Programa(Recursos,Inicializacao(Bloco),Ciclo(Bloco(Atribuicao(Nome:x,Binaria:-(Binaria:-(Inteiro:8,Inteiro:4),Inteiro:1)))))
     observado: Programa(Recursos,Inicializacao(Bloco),Ciclo(Bloco(Atribuicao(Nome:x,Binaria:-(Binaria:-(Inteiro:8,Inteiro:4),Inteiro:1)))))
-[PASSOU] tests/3-ast/05-parenteses.sind
+[PASSOU] tests\3-ast\05-parenteses.sind
     etapa    : ast
     objetivo : parenteses
     esperado : Programa(Recursos,Inicializacao(Bloco),Ciclo(Bloco(Atribuicao(Nome:x,Binaria:*(Binaria:+(Inteiro:2,Inteiro:3),Inteiro:4)))))
     observado: Programa(Recursos,Inicializacao(Bloco),Ciclo(Bloco(Atribuicao(Nome:x,Binaria:*(Binaria:+(Inteiro:2,Inteiro:3),Inteiro:4)))))
-[PASSOU] tests/3-ast/06-cabecalho-incompleto.sind
+[PASSOU] tests\3-ast\06-cabecalho-incompleto.sind
     etapa    : ast
     objetivo : cabecalho incompleto
     esperado : Programa(Recursos,Inicializacao(Bloco),Ciclo(Bloco(Para(Passo(Atribuicao(Nome:x,Inteiro:1)),Bloco))))
     observado: Programa(Recursos,Inicializacao(Bloco),Ciclo(Bloco(Para(Passo(Atribuicao(Nome:x,Inteiro:1)),Bloco))))
-[PASSOU] tests/3-ast/07-vetor.sind
+[PASSOU] tests\3-ast\07-vetor.sind
     etapa    : ast
     objetivo : vetor
     esperado : Programa(Recursos,Inicializacao(Bloco),Ciclo(Bloco(Atribuicao(Acesso(Nome:v,Nome:i),Acesso(Nome:v,Inteiro:0)))))
     observado: Programa(Recursos,Inicializacao(Bloco),Ciclo(Bloco(Atribuicao(Acesso(Nome:v,Nome:i),Acesso(Nome:v,Inteiro:0)))))
-[PASSOU] tests/3-ast/08-leitura-e-presenca.sind
+[PASSOU] tests\3-ast\08-leitura-e-presenca.sind
     etapa    : ast
     objetivo : leitura e presenca
     esperado : Programa(Recursos,Inicializacao(Bloco),Ciclo(Bloco(Se(LerSerial,Presenca(Nome:dado),Bloco,Senao(Bloco)))))
     observado: Programa(Recursos,Inicializacao(Bloco),Ciclo(Bloco(Se(LerSerial,Presenca(Nome:dado),Bloco,Senao(Bloco)))))
-[PASSOU] tests/3-ast/09-logica.sind
+[PASSOU] tests\3-ast\09-logica.sind
     etapa    : ast
     objetivo : logica
     esperado : Programa(Recursos,Inicializacao(Bloco),Ciclo(Bloco(Atribuicao(Nome:x,Binaria:egor(Unaria:û(Unaria:û(Logico:maer)),Binaria:a(Logico:maer,Logico:û_maer))))))
     observado: Programa(Recursos,Inicializacao(Bloco),Ciclo(Bloco(Atribuicao(Nome:x,Binaria:egor(Unaria:û(Unaria:û(Logico:maer)),Binaria:a(Logico:maer,Logico:û_maer))))))
-[PASSOU] tests/3-ast/10-string-NFD-e-coluna.sind
+[PASSOU] tests\3-ast\10-string-NFD-e-coluna.sind
     etapa    : ast
     objetivo : string NFD e coluna
     esperado : Programa(Recursos,Inicializacao(Bloco),Ciclo(Bloco(Atribuicao(Nome:𐐀,Texto:"hí")))) | Texto "hí" @8:9
     observado: Programa(Recursos,Inicializacao(Bloco),Ciclo(Bloco(Atribuicao(Nome:𐐀,Texto:"hí")))) | Texto "hí" @8:9
+[PASSOU] tests\4-semantica\corrigidos\06-nome-ausente-corrigido.sind
+    etapa    : semantica
+    objetivo : nome ausente corrigido
+    esperado : OK
+    observado: OK (17 tokens)
+[PASSOU] tests\4-semantica\corrigidos\07-duplicidade-nfc-corrigido.sind
+    etapa    : semantica
+    objetivo : duplicidade nfc corrigido
+    esperado : OK
+    observado: OK (22 tokens)
+[PASSOU] tests\4-semantica\corrigidos\08-sombreamento-corrigido.sind
+    etapa    : semantica
+    objetivo : sombreamento corrigido
+    esperado : OK
+    observado: OK (30 tokens)
+[PASSOU] tests\4-semantica\corrigidos\09-constante-corrigido.sind
+    etapa    : semantica
+    objetivo : constante corrigido
+    esperado : OK
+    observado: OK (21 tokens)
+[PASSOU] tests\4-semantica\corrigidos\10-tipo-corrigido.sind
+    etapa    : semantica
+    objetivo : tipo corrigido
+    esperado : OK
+    observado: OK (17 tokens)
+[PASSOU] tests\4-semantica\corrigidos\11-largura-corrigido.sind
+    etapa    : semantica
+    objetivo : largura corrigido
+    esperado : OK
+    observado: OK (20 tokens)
+[PASSOU] tests\4-semantica\corrigidos\12-faixa-corrigido.sind
+    etapa    : semantica
+    objetivo : faixa corrigido
+    esperado : OK
+    observado: OK (19 tokens)
+[PASSOU] tests\4-semantica\corrigidos\13-condicao-corrigido.sind
+    etapa    : semantica
+    objetivo : condicao corrigido
+    esperado : OK
+    observado: OK (17 tokens)
+[PASSOU] tests\4-semantica\corrigidos\14-controle-corrigido.sind
+    etapa    : semantica
+    objetivo : controle corrigido
+    esperado : OK
+    observado: OK (19 tokens)
+[PASSOU] tests\4-semantica\corrigidos\15-comprimento-corrigido.sind
+    etapa    : semantica
+    objetivo : comprimento corrigido
+    esperado : OK
+    observado: OK (27 tokens)
+[PASSOU] tests\4-semantica\corrigidos\16-indice-corrigido.sind
+    etapa    : semantica
+    objetivo : indice corrigido
+    esperado : OK
+    observado: OK (31 tokens)
+[PASSOU] tests\4-semantica\corrigidos\17-pino-corrigido.sind
+    etapa    : semantica
+    objetivo : pino corrigido
+    esperado : OK
+    observado: OK (28 tokens)
+[PASSOU] tests\4-semantica\corrigidos\18-serial-corrigido.sind
+    etapa    : semantica
+    objetivo : serial corrigido
+    esperado : OK
+    observado: OK (20 tokens)
+[PASSOU] tests\4-semantica\corrigidos\19-aridade-corrigido.sind
+    etapa    : semantica
+    objetivo : aridade corrigido
+    esperado : OK
+    observado: OK (33 tokens)
+[PASSOU] tests\4-semantica\corrigidos\20-retorno-corrigido.sind
+    etapa    : semantica
+    objetivo : retorno corrigido
+    esperado : OK
+    observado: OK (31 tokens)
+[PASSOU] tests\4-semantica\corrigidos\21-recursao-corrigido.sind
+    etapa    : semantica
+    objetivo : recursao corrigido
+    esperado : OK
+    observado: OK (35 tokens)
+[PASSOU] tests\4-semantica\corrigidos\22-selecao-corrigido.sind
+    etapa    : semantica
+    objetivo : selecao corrigido
+    esperado : OK
+    observado: OK (34 tokens)
+[PASSOU] tests\4-semantica\corrigidos\23-duracao-corrigido.sind
+    etapa    : semantica
+    objetivo : duracao corrigido
+    esperado : OK
+    observado: OK (22 tokens)
+[PASSOU] tests\4-semantica\corrigidos\24-divisão-real-corrigido.sind
+    etapa    : semantica
+    objetivo : correção de 24-divisão-real
+    esperado : OK
+    observado: OK (19 tokens)
+[PASSOU] tests\4-semantica\corrigidos\25-infinito-corrigido.sind
+    etapa    : semantica
+    objetivo : correção de 25-infinito
+    esperado : OK
+    observado: OK (17 tokens)
+[PASSOU] tests\4-semantica\corrigidos\26-curto-estatico-corrigido.sind
+    etapa    : semantica
+    objetivo : correção de 26-curto-estatico
+    esperado : OK
+    observado: OK (25 tokens)
+[PASSOU] tests\4-semantica\corrigidos\27-byte-real-corrigido.sind
+    etapa    : semantica
+    objetivo : correção de 27-byte-real
+    esperado : OK
+    observado: OK (20 tokens)
+[PASSOU] tests\4-semantica\corrigidos\28-deslocamento-corrigido.sind
+    etapa    : semantica
+    objetivo : correção de 28-deslocamento
+    esperado : OK
+    observado: OK (25 tokens)
+[PASSOU] tests\4-semantica\corrigidos\29-contagem-corrigido.sind
+    etapa    : semantica
+    objetivo : correção de 29-contagem
+    esperado : OK
+    observado: OK (25 tokens)
+[PASSOU] tests\4-semantica\corrigidos\30-produto-corrigido.sind
+    etapa    : semantica
+    objetivo : correção de 30-produto
+    esperado : OK
+    observado: OK (22 tokens)
+[PASSOU] tests\4-semantica\corrigidos\31-resto-minimo-corrigido.sind
+    etapa    : semantica
+    objetivo : correção de 31-resto-minimo
+    esperado : OK
+    observado: OK (23 tokens)
+[PASSOU] tests\4-semantica\corrigidos\32-resto-real-corrigido.sind
+    etapa    : semantica
+    objetivo : correção de 32-resto-real
+    esperado : OK
+    observado: OK (19 tokens)
+[PASSOU] tests\4-semantica\corrigidos\33-vazio-corrigido.sind
+    etapa    : semantica
+    objetivo : correção de 33-vazio
+    esperado : OK
+    observado: OK (17 tokens)
+[PASSOU] tests\4-semantica\corrigidos\34-lista-vazia-corrigido.sind
+    etapa    : semantica
+    objetivo : correção de 34-lista-vazia
+    esperado : OK
+    observado: OK (23 tokens)
+[PASSOU] tests\4-semantica\corrigidos\35-repeticao-corrigido.sind
+    etapa    : semantica
+    objetivo : correção de 35-repeticao
+    esperado : OK
+    observado: OK (17 tokens)
+[PASSOU] tests\4-semantica\corrigidos\36-leitura-corrigido.sind
+    etapa    : semantica
+    objetivo : correção de 36-leitura
+    esperado : OK
+    observado: OK (20 tokens)
+[PASSOU] tests\4-semantica\corrigidos\37-continuar-corrigido.sind
+    etapa    : semantica
+    objetivo : correção de 37-continuar
+    esperado : OK
+    observado: OK (19 tokens)
+[PASSOU] tests\4-semantica\corrigidos\38-negativo-corrigido.sind
+    etapa    : semantica
+    objetivo : correção de 38-negativo
+    esperado : OK
+    observado: OK (35 tokens)
+[PASSOU] tests\4-semantica\corrigidos\39-mistura-corrigido.sind
+    etapa    : semantica
+    objetivo : correção de 39-mistura
+    esperado : OK
+    observado: OK (17 tokens)
+[PASSOU] tests\4-semantica\corrigidos\40-largura-corrigido.sind
+    etapa    : semantica
+    objetivo : correção de 40-largura
+    esperado : OK
+    observado: OK (20 tokens)
+[PASSOU] tests\4-semantica\corrigidos\41-tempo-negativo-corrigido.sind
+    etapa    : semantica
+    objetivo : correção de 41-tempo-negativo
+    esperado : OK
+    observado: OK (29 tokens)
+[PASSOU] tests\4-semantica\corrigidos\42-instante-corrigido.sind
+    etapa    : semantica
+    objetivo : correção de 42-instante
+    esperado : OK
+    observado: OK (26 tokens)
+[PASSOU] tests\4-semantica\corrigidos\43-espera-corrigido.sind
+    etapa    : semantica
+    objetivo : correção de 43-espera
+    esperado : OK
+    observado: OK (21 tokens)
+[PASSOU] tests\4-semantica\corrigidos\44-escopo-corrigido.sind
+    etapa    : semantica
+    objetivo : correção de 44-escopo
+    esperado : OK
+    observado: OK (37 tokens)
+[PASSOU] tests\4-semantica\corrigidos\45-vetor-constante-corrigido.sind
+    etapa    : semantica
+    objetivo : correção de 45-vetor-constante
+    esperado : OK
+    observado: OK (30 tokens)
+[PASSOU] tests\4-semantica\corrigidos\46-real-logico-corrigido.sind
+    etapa    : semantica
+    objetivo : correção de 46-real-logico
+    esperado : OK
+    observado: OK (19 tokens)
+[PASSOU] tests\4-semantica\corrigidos\47-texto-corrigido.sind
+    etapa    : semantica
+    objetivo : correção de 47-texto
+    esperado : OK
+    observado: OK (18 tokens)
+[PASSOU] tests\4-semantica\corrigidos\48-arredondamento-corrigido.sind
+    etapa    : semantica
+    objetivo : correção de 48-arredondamento
+    esperado : OK
+    observado: OK (20 tokens)
+[PASSOU] tests\4-semantica\corrigidos\49-pwm22-corrigido.sind
+    etapa    : semantica
+    objetivo : correção de 49-pwm22
+    esperado : OK
+    observado: OK (22 tokens)
+[PASSOU] tests\4-semantica\corrigidos\50-saida-corrigido.sind
+    etapa    : semantica
+    objetivo : correção de 50-saida
+    esperado : OK
+    observado: OK (22 tokens)
+[PASSOU] tests\4-semantica\corrigidos\51-uart-corrigido.sind
+    etapa    : semantica
+    objetivo : correção de 51-uart
+    esperado : OK
+    observado: OK (23 tokens)
+[PASSOU] tests\4-semantica\corrigidos\52-pendente-corrigido.sind
+    etapa    : semantica
+    objetivo : correção de 52-pendente
+    esperado : OK
+    observado: OK (32 tokens)
+[PASSOU] tests\4-semantica\corrigidos\53-opcional-corrigido.sind
+    etapa    : semantica
+    objetivo : correção de 53-opcional
+    esperado : OK
+    observado: OK (20 tokens)
+[PASSOU] tests\4-semantica\corrigidos\54-laco-chamador-corrigido.sind
+    etapa    : semantica
+    objetivo : correção de 54-laco-chamador
+    esperado : OK
+    observado: OK (32 tokens)
+[PASSOU] tests\4-semantica\corrigidos\55-serial-oculta-corrigido.sind
+    etapa    : semantica
+    objetivo : correção de 55-serial-oculta
+    esperado : OK
+    observado: OK (27 tokens)
+[PASSOU] tests\4-semantica\corrigidos\56-entrada-corrigido.sind
+    etapa    : semantica
+    objetivo : correção de 56-entrada
+    esperado : OK
+    observado: OK (28 tokens)
+[PASSOU] tests\4-semantica\corrigidos\57-nivel-corrigido.sind
+    etapa    : semantica
+    objetivo : correção de 57-nivel
+    esperado : OK
+    observado: OK (28 tokens)
+[PASSOU] tests\4-semantica\corrigidos\58-retorno-logico-corrigido.sind
+    etapa    : semantica
+    objetivo : correção de 58-retorno-logico
+    esperado : OK
+    observado: OK (23 tokens)
+[PASSOU] tests\4-semantica\corrigidos\59-recursao-direta-corrigido.sind
+    etapa    : semantica
+    objetivo : correção de 59-recursao-direta
+    esperado : OK
+    observado: OK (22 tokens)
+[PASSOU] tests\4-semantica\corrigidos\60-procedimento-corrigido.sind
+    etapa    : semantica
+    objetivo : correção de 60-procedimento
+    esperado : OK
+    observado: OK (25 tokens)
+[PASSOU] tests\4-semantica\corrigidos\61-baud-corrigido.sind
+    etapa    : semantica
+    objetivo : correção de 61-baud
+    esperado : OK
+    observado: OK (15 tokens)
+[PASSOU] tests\4-semantica\corrigidos\62-inicial-aberto-corrigido.sind
+    etapa    : semantica
+    objetivo : correção de 62-inicial-aberto
+    esperado : OK
+    observado: OK (30 tokens)
+[PASSOU] tests\4-semantica\corrigidos\63-chamada-precoce-corrigido.sind
+    etapa    : semantica
+    objetivo : correção de 63-chamada-precoce
+    esperado : OK
+    observado: OK (36 tokens)
+[PASSOU] tests\4-semantica\invalidos\06-nome-ausente.sind
+    etapa    : semantica
+    objetivo : nome ausente
+    esperado : ERRO-SEMANTICO 7:10
+    observado: ERRO-SEMANTICO 7:10  (N-NOME nome não declarado: contador)
+[PASSOU] tests\4-semantica\invalidos\07-duplicidade-nfc.sind
+    etapa    : semantica
+    objetivo : duplicidade nfc
+    esperado : ERRO-SEMANTICO 7:32
+    observado: ERRO-SEMANTICO 7:32  (N-DUP nome já visível: café (linha 7))
+[PASSOU] tests\4-semantica\invalidos\08-sombreamento.sind
+    etapa    : semantica
+    objetivo : sombreamento
+    esperado : ERRO-SEMANTICO 5:57
+    observado: ERRO-SEMANTICO 5:57  (N-SOMBRA nome já visível: x (linha 5))
+[PASSOU] tests\4-semantica\invalidos\09-constante.sind
+    etapa    : semantica
+    objetivo : constante
+    esperado : ERRO-SEMANTICO 7:29
+    observado: ERRO-SEMANTICO 7:29  (D-ESCRITA destino imutável: x)
+[PASSOU] tests\4-semantica\invalidos\10-tipo.sind
+    etapa    : semantica
+    objetivo : tipo
+    esperado : ERRO-SEMANTICO 7:20
+    observado: ERRO-SEMANTICO 7:20  (E-TIPO esperado nedia<32>, encontrado maer_peth)
+[PASSOU] tests\4-semantica\invalidos\11-largura.sind
+    etapa    : semantica
+    objetivo : largura
+    esperado : ERRO-SEMANTICO 7:20
+    observado: ERRO-SEMANTICO 7:20  (I-WIDTH largura deve ser 8, 16 ou 32)
+[PASSOU] tests\4-semantica\invalidos\12-faixa.sind
+    etapa    : semantica
+    objetivo : faixa
+    esperado : ERRO-SEMANTICO 7:28
+    observado: ERRO-SEMANTICO 7:28  (I-RANGE valor 256 fora da faixa de nedia_min<8>)
+[PASSOU] tests\4-semantica\invalidos\13-condicao.sind
+    etapa    : semantica
+    objetivo : condicao
+    esperado : ERRO-SEMANTICO 7:18
+    observado: ERRO-SEMANTICO 7:18  (E-TIPO esperado maer_peth, encontrado nedia<32>)
+[PASSOU] tests\4-semantica\invalidos\14-controle.sind
+    etapa    : semantica
+    objetivo : controle
+    esperado : ERRO-SEMANTICO 7:10
+    observado: ERRO-SEMANTICO 7:10  (C-LACO comando fora de laço explícito)
+[PASSOU] tests\4-semantica\invalidos\15-comprimento.sind
+    etapa    : semantica
+    objetivo : comprimento
+    esperado : ERRO-SEMANTICO 7:25
+    observado: ERRO-SEMANTICO 7:25  (V-TAM esperados 3 elementos)
+[PASSOU] tests\4-semantica\invalidos\16-indice.sind
+    etapa    : semantica
+    objetivo : indice
+    esperado : ERRO-SEMANTICO 7:40
+    observado: ERRO-SEMANTICO 7:40  (V-INDEX índice fora de 0..0)
+[PASSOU] tests\4-semantica\invalidos\17-pino.sind
+    etapa    : semantica
+    objetivo : pino
+    esperado : ERRO-SEMANTICO 5:59
+    observado: ERRO-SEMANTICO 5:59  (P-CONFLITO pino físico D54 ocupado ou reservado)
+[PASSOU] tests\4-semantica\invalidos\18-serial.sind
+    etapa    : semantica
+    objetivo : serial
+    esperado : ERRO-SEMANTICO 6:25
+    observado: ERRO-SEMANTICO 6:25  (S-INICIO minui_peth deve ocorrer uma vez no início de minui)
+[PASSOU] tests\4-semantica\invalidos\19-aridade.sind
+    etapa    : semantica
+    objetivo : aridade
+    esperado : ERRO-SEMANTICO 7:15
+    observado: ERRO-SEMANTICO 7:15  (F-ARIDADE esperados 2 argumentos, recebidos 1)
+[PASSOU] tests\4-semantica\invalidos\20-retorno.sind
+    etapa    : semantica
+    objetivo : retorno
+    esperado : ERRO-SEMANTICO 5:27
+    observado: ERRO-SEMANTICO 5:27  (F-FLUXO falta retorno em algum caminho)
+[PASSOU] tests\4-semantica\invalidos\21-recursao.sind
+    etapa    : semantica
+    objetivo : recursao
+    esperado : ERRO-SEMANTICO 5:76
+    observado: ERRO-SEMANTICO 5:76  (F-CICLO recursão por um)
+[PASSOU] tests\4-semantica\invalidos\22-selecao.sind
+    etapa    : semantica
+    objetivo : selecao
+    esperado : ERRO-SEMANTICO 7:60
+    observado: ERRO-SEMANTICO 7:60  (C-DUP caso duplicado: 2)
+[PASSOU] tests\4-semantica\invalidos\23-duracao.sind
+    etapa    : semantica
+    objetivo : duracao
+    esperado : ERRO-SEMANTICO 7:23
+    observado: ERRO-SEMANTICO 7:23  (T-RANGE duração deve ter milissegundos inteiros e denominador positivo)
+[PASSOU] tests\4-semantica\invalidos\24-divisão-real.sind
+    etapa    : semantica
+    objetivo : divisão real
+    esperado : ERRO-SEMANTICO 8:22
+    observado: ERRO-SEMANTICO 8:22  (F-ZERO divisão real por zero)
+[PASSOU] tests\4-semantica\invalidos\25-infinito.sind
+    etapa    : semantica
+    objetivo : infinito
+    esperado : ERRO-SEMANTICO 8:18
+    observado: ERRO-SEMANTICO 8:18  (F-RANGE resultado não finito)
+[PASSOU] tests\4-semantica\invalidos\26-curto-estatico.sind
+    etapa    : semantica
+    objetivo : curto estatico
+    esperado : ERRO-SEMANTICO 8:36
+    observado: ERRO-SEMANTICO 8:36  (I-ZERO divisor inteiro zero)
+[PASSOU] tests\4-semantica\invalidos\27-byte-real.sind
+    etapa    : semantica
+    objetivo : byte real
+    esperado : ERRO-SEMANTICO 8:24
+    observado: ERRO-SEMANTICO 8:24  (I-RANGE valor 256 fora da faixa de nedia_min<8>)
+[PASSOU] tests\4-semantica\invalidos\28-deslocamento.sind
+    etapa    : semantica
+    objetivo : deslocamento
+    esperado : ERRO-SEMANTICO 8:24
+    observado: ERRO-SEMANTICO 8:24  (I-RANGE valor 256 fora da faixa de nedia_min<8>)
+[PASSOU] tests\4-semantica\invalidos\29-contagem.sind
+    etapa    : semantica
+    objetivo : contagem
+    esperado : ERRO-SEMANTICO 8:24
+    observado: ERRO-SEMANTICO 8:24  (B-SHIFT contagem fora da largura)
+[PASSOU] tests\4-semantica\invalidos\30-produto.sind
+    etapa    : semantica
+    objetivo : produto
+    esperado : ERRO-SEMANTICO 8:39
+    observado: ERRO-SEMANTICO 8:39  (I-RANGE valor 18446744065119617025 fora da faixa de nedia_min<32>)
+[PASSOU] tests\4-semantica\invalidos\31-resto-minimo.sind
+    etapa    : semantica
+    objetivo : resto minimo
+    esperado : ERRO-SEMANTICO 8:28
+    observado: ERRO-SEMANTICO 8:28  (I-RANGE mínimo com sinal e divisor -1)
+[PASSOU] tests\4-semantica\invalidos\32-resto-real.sind
+    etapa    : semantica
+    objetivo : resto real
+    esperado : ERRO-SEMANTICO 8:22
+    observado: ERRO-SEMANTICO 8:22  (E-OPERADOR resto exige inteiros)
+[PASSOU] tests\4-semantica\invalidos\33-vazio.sind
+    etapa    : semantica
+    objetivo : vazio
+    esperado : ERRO-SEMANTICO 8:10
+    observado: ERRO-SEMANTICO 8:10  (D-TIPO declaração inválida de pen)
+[PASSOU] tests\4-semantica\invalidos\34-lista-vazia.sind
+    etapa    : semantica
+    objetivo : lista vazia
+    esperado : ERRO-SEMANTICO 8:24
+    observado: ERRO-SEMANTICO 8:24  (V-TAM esperados 1 elementos)
+[PASSOU] tests\4-semantica\invalidos\35-repeticao.sind
+    etapa    : semantica
+    objetivo : repeticao
+    esperado : ERRO-SEMANTICO 8:20
+    observado: ERRO-SEMANTICO 8:20  (R-COUNT contagem negativa)
+[PASSOU] tests\4-semantica\invalidos\36-leitura.sind
+    etapa    : semantica
+    objetivo : leitura
+    esperado : ERRO-SEMANTICO 8:28
+    observado: ERRO-SEMANTICO 8:28  (D-CONST esperada expressão constante)
+[PASSOU] tests\4-semantica\invalidos\37-continuar.sind
+    etapa    : semantica
+    objetivo : continuar
+    esperado : ERRO-SEMANTICO 8:10
+    observado: ERRO-SEMANTICO 8:10  (C-LACO comando fora de laço explícito)
+[PASSOU] tests\4-semantica\invalidos\38-negativo.sind
+    etapa    : semantica
+    objetivo : negativo
+    esperado : ERRO-SEMANTICO 8:43
+    observado: ERRO-SEMANTICO 8:43  (V-INDEX índice fora de 0..2)
+[PASSOU] tests\4-semantica\invalidos\39-mistura.sind
+    etapa    : semantica
+    objetivo : mistura
+    esperado : ERRO-SEMANTICO 8:20
+    observado: ERRO-SEMANTICO 8:20  (E-TIPO esperado nedia<32>, encontrado nen)
+[PASSOU] tests\4-semantica\invalidos\40-largura.sind
+    etapa    : semantica
+    objetivo : largura
+    esperado : ERRO-SEMANTICO 8:20
+    observado: ERRO-SEMANTICO 8:20  (E-TIPO esperado nedia<32>, encontrado nedia_min<8>)
+[PASSOU] tests\4-semantica\invalidos\41-tempo-negativo.sind
+    etapa    : semantica
+    objetivo : tempo negativo
+    esperado : ERRO-SEMANTICO 8:27
+    observado: ERRO-SEMANTICO 8:27  (T-RANGE valor -500 fora da faixa de aur)
+[PASSOU] tests\4-semantica\invalidos\42-instante.sind
+    etapa    : semantica
+    objetivo : instante
+    esperado : ERRO-SEMANTICO 8:27
+    observado: ERRO-SEMANTICO 8:27  (E-COMPARACAO comparação inválida para aur<hí>)
+[PASSOU] tests\4-semantica\invalidos\43-espera.sind
+    etapa    : semantica
+    objetivo : espera
+    esperado : ERRO-SEMANTICO 8:23
+    observado: ERRO-SEMANTICO 8:23  (E-TIPO esperado aur, encontrado aur<hí>)
+[PASSOU] tests\4-semantica\invalidos\44-escopo.sind
+    etapa    : semantica
+    objetivo : escopo
+    esperado : ERRO-SEMANTICO 8:45
+    observado: ERRO-SEMANTICO 8:45  (N-NOME nome não declarado: k)
+[PASSOU] tests\4-semantica\invalidos\45-vetor-constante.sind
+    etapa    : semantica
+    objetivo : vetor constante
+    esperado : ERRO-SEMANTICO 8:33
+    observado: ERRO-SEMANTICO 8:33  (D-ESCRITA destino imutável: v)
+[PASSOU] tests\4-semantica\invalidos\46-real-logico.sind
+    etapa    : semantica
+    objetivo : real logico
+    esperado : ERRO-SEMANTICO 8:18
+    observado: ERRO-SEMANTICO 8:18  (E-TIPO esperado maer_peth, encontrado nen)
+[PASSOU] tests\4-semantica\invalidos\47-texto.sind
+    etapa    : semantica
+    objetivo : texto
+    esperado : ERRO-SEMANTICO 8:10
+    observado: ERRO-SEMANTICO 8:10  (D-TIPO declaração inválida de peth)
+[PASSOU] tests\4-semantica\invalidos\48-arredondamento.sind
+    etapa    : semantica
+    objetivo : arredondamento
+    esperado : ERRO-SEMANTICO 8:18
+    observado: ERRO-SEMANTICO 8:18  (I-RANGE valor 2147483648 fora da faixa de nedia<32>)
+[PASSOU] tests\4-semantica\invalidos\49-pwm22.sind
+    etapa    : semantica
+    objetivo : pwm22
+    esperado : ERRO-SEMANTICO 5:30
+    observado: ERRO-SEMANTICO 5:30  (P-PWM pino sem PWM)
+[PASSOU] tests\4-semantica\invalidos\50-saida.sind
+    etapa    : semantica
+    objetivo : saida
+    esperado : ERRO-SEMANTICO 5:13
+    observado: ERRO-SEMANTICO 5:13  (P-INICIAL somente saídas exigem valor inicial)
+[PASSOU] tests\4-semantica\invalidos\51-uart.sind
+    etapa    : semantica
+    objetivo : uart
+    esperado : ERRO-SEMANTICO 5:31
+    observado: ERRO-SEMANTICO 5:31  (P-CONFLITO pino físico D0 ocupado ou reservado)
+[PASSOU] tests\4-semantica\invalidos\52-pendente.sind
+    etapa    : semantica
+    objetivo : pendente
+    esperado : ERRO-SEMANTICO 7:14
+    observado: ERRO-SEMANTICO 7:14  (T-LEITURA instante ainda não inicializado)
+[PASSOU] tests\4-semantica\invalidos\53-opcional.sind
+    etapa    : semantica
+    objetivo : opcional
+    esperado : ERRO-SEMANTICO 6:1
+    observado: ERRO-SEMANTICO 6:1  (D-TIPO declaração inválida de cen_min)
+[PASSOU] tests\4-semantica\invalidos\54-laco-chamador.sind
+    etapa    : semantica
+    objetivo : laco chamador
+    esperado : ERRO-SEMANTICO 6:21
+    observado: ERRO-SEMANTICO 6:21  (C-LACO comando fora de laço explícito)
+[PASSOU] tests\4-semantica\invalidos\55-serial-oculta.sind
+    etapa    : semantica
+    objetivo : serial oculta
+    esperado : ERRO-SEMANTICO 6:31
+    observado: ERRO-SEMANTICO 6:31  (S-INICIO minui_peth deve ocorrer uma vez no início de minui)
+[PASSOU] tests\4-semantica\invalidos\56-entrada.sind
+    etapa    : semantica
+    objetivo : entrada
+    esperado : ERRO-SEMANTICO 8:18
+    observado: ERRO-SEMANTICO 8:18  (E-TIPO esperado ceber_caro, encontrado ceber_cen)
+[PASSOU] tests\4-semantica\invalidos\57-nivel.sind
+    etapa    : semantica
+    objetivo : nivel
+    esperado : ERRO-SEMANTICO 8:33
+    observado: ERRO-SEMANTICO 8:33  (E-TIPO esperado calad_gwath, encontrado maer_peth)
+[PASSOU] tests\4-semantica\invalidos\58-retorno-logico.sind
+    etapa    : semantica
+    objetivo : retorno logico
+    esperado : ERRO-SEMANTICO 6:36
+    observado: ERRO-SEMANTICO 6:36  (E-TIPO esperado nedia_min<8>, encontrado maer_peth)
+[PASSOU] tests\4-semantica\invalidos\59-recursao-direta.sind
+    etapa    : semantica
+    objetivo : recursao direta
+    esperado : ERRO-SEMANTICO 6:26
+    observado: ERRO-SEMANTICO 6:26  (F-CICLO recursão por rec)
+[PASSOU] tests\4-semantica\invalidos\60-procedimento.sind
+    etapa    : semantica
+    objetivo : procedimento
+    esperado : ERRO-SEMANTICO 8:18
+    observado: ERRO-SEMANTICO 8:18  (F-VAZIO procedimento não produz valor)
+[PASSOU] tests\4-semantica\invalidos\61-baud.sind
+    etapa    : semantica
+    objetivo : baud
+    esperado : ERRO-SEMANTICO 7:23
+    observado: ERRO-SEMANTICO 7:23  (S-TAXA taxa serial inválida)
+[PASSOU] tests\4-semantica\invalidos\62-inicial-aberto.sind
+    etapa    : semantica
+    objetivo : inicial aberto
+    esperado : ERRO-SEMANTICO 5:63
+    observado: ERRO-SEMANTICO 5:63  (P-INICIAL esperada expressão constante fechada)
+[PASSOU] tests\4-semantica\invalidos\63-chamada-precoce.sind
+    etapa    : semantica
+    objetivo : chamada precoce
+    esperado : ERRO-SEMANTICO 7:14
+    observado: ERRO-SEMANTICO 7:14  (T-INICIO chamada durante inicialização de instantes)
+[PASSOU] tests\4-semantica\validos\01-secao25.sind
+    etapa    : semantica
+    objetivo : secao25
+    esperado : OK
+    observado: OK (198 tokens)
+[PASSOU] tests\4-semantica\validos\02-conversoes.sind
+    etapa    : semantica
+    objetivo : conversoes
+    esperado : OK
+    observado: OK (29 tokens)
+[PASSOU] tests\4-semantica\validos\03-instante.sind
+    etapa    : semantica
+    objetivo : instante
+    esperado : OK
+    observado: OK (22 tokens)
+[PASSOU] tests\4-semantica\validos\04-presenca.sind
+    etapa    : semantica
+    objetivo : presenca
+    esperado : OK
+    observado: OK (26 tokens)
+[PASSOU] tests\4-semantica\validos\05-pwm.sind
+    etapa    : semantica
+    objetivo : pwm
+    esperado : OK
+    observado: OK (28 tokens)
+[PASSOU] tests\4-semantica\validos\64-limites.sind
+    etapa    : semantica
+    objetivo : limites
+    esperado : x=4294967295,y=240,z=1,meio=500
+    observado: valores conferidos
+[PASSOU] tests\4-semantica\validos\65-binario32.sind
+    etapa    : semantica
+    objetivo : binario32
+    esperado : x=1.6777216E7,y=-2,z=0.0
+    observado: valores conferidos
+[PASSOU] tests\4-semantica\validos\66-capacidade.sind
+    etapa    : semantica
+    objetivo : capacidade
+    esperado : OK
+    observado: OK (61 tokens)
+[PASSOU] tests\4-semantica\validos\67-retornos.sind
+    etapa    : semantica
+    objetivo : retornos
+    esperado : OK
+    observado: OK (54 tokens)
+[PASSOU] tests\4-semantica\validos\68-listas.sind
+    etapa    : semantica
+    objetivo : listas
+    esperado : OK
+    observado: OK (59 tokens)
+[PASSOU] tests\4-semantica\validos\69-contexto.sind
+    etapa    : semantica
+    objetivo : contexto
+    esperado : OK
+    observado: OK (39 tokens)
+[PASSOU] tests\4-semantica\validos\70-relogio.sind
+    etapa    : semantica
+    objetivo : relogio
+    esperado : OK
+    observado: OK (29 tokens)
+[PASSOU] tests\4-semantica\validos\71-opcional.sind
+    etapa    : semantica
+    objetivo : opcional
+    esperado : OK
+    observado: OK (39 tokens)
+[PASSOU] tests\4-semantica\validos\72-selecao-terminal.sind
+    etapa    : semantica
+    objetivo : selecao terminal
+    esperado : OK
+    observado: OK (50 tokens)
 
-RESUMO: 97 de 97 testes passaram.
+RESUMO: 227 de 227 testes passaram.

@@ -1,0 +1,6 @@
+// @etapa: semantica
+// @objetivo: pwm
+// @esperado: OK
+gwaith mi { nen_caro motor = ceber(44) : 0; } 
+minui mi {  }
+cor mi { caro an motor caro_nen 128; }

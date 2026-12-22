@@ -1,0 +1,8 @@
+// @etapa: semantica
+// @objetivo: procedimento
+// @codigo: F-VAZIO
+// @esperado: ERRO-SEMANTICO 8:18
+gwaith mi {  }
+curu pen f() mi {}
+minui mi {  }
+cor mi { nedia x=f(); }

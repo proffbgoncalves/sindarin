@@ -1,0 +1,8 @@
+// @etapa: semantica
+// @objetivo: opcional
+// @codigo: D-TIPO
+// @esperado: ERRO-SEMANTICO 6:1
+gwaith mi {  }
+cen_min x = cen;
+minui mi { minui_peth 9600; }
+cor mi {  }

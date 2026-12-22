@@ -1,0 +1,8 @@
+// @etapa: semantica
+// @objetivo: uart
+// @codigo: P-CONFLITO
+// @esperado: ERRO-SEMANTICO 5:31
+gwaith mi { ceber_cen botao = ceber(0); }
+
+minui mi { minui_peth 9600; }
+cor mi {  }

@@ -1,0 +1,7 @@
+// @etapa: semantica
+// @objetivo: correção de 41-tempo-negativo
+// @esperado: OK
+gwaith mi {  }
+
+minui mi {  }
+cor mi { aur x = aur(2,2) - aur(1,1); }

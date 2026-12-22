@@ -1,0 +1,7 @@
+// @etapa: semantica
+// @objetivo: correção de 30-produto
+// @esperado: OK
+gwaith mi {  }
+
+minui mi {  }
+cor mi { nedia_min<32> x = 4294967295 * 1; }

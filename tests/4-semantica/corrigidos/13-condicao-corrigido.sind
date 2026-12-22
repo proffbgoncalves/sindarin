@@ -1,0 +1,6 @@
+// @etapa: semantica
+// @objetivo: condicao corrigido
+// @esperado: OK
+gwaith mi {  } 
+minui mi {  }
+cor mi { maer_an maer mi {} }

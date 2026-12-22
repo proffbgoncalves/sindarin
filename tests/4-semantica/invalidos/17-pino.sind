@@ -1,0 +1,7 @@
+// @etapa: semantica
+// @objetivo: pino
+// @codigo: P-CONFLITO
+// @esperado: ERRO-SEMANTICO 5:59
+gwaith mi { ceber_cen botao = ceber(54); nen_cen sensor = ceber_nen(0); } 
+minui mi {  }
+cor mi {  }

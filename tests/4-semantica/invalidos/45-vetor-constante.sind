@@ -1,0 +1,8 @@
+// @etapa: semantica
+// @objetivo: vetor constante
+// @codigo: D-ESCRITA
+// @esperado: ERRO-SEMANTICO 8:33
+gwaith mi {  }
+
+minui mi {  }
+cor mi { sador [nedia;1] v=[1]; v[0]=2; }

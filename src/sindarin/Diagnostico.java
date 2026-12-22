@@ -6,6 +6,7 @@ package sindarin;
  */
 public record Diagnostico(String fase, int linha, int coluna, String mensagem) {
 
+    public static final String SEMANTICO = "semântico";
     public static final String LEXICO = "léxico";
     public static final String SINTATICO = "sintático";
 

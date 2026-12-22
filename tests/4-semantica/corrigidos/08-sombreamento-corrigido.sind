@@ -1,0 +1,6 @@
+// @etapa: semantica
+// @objetivo: sombreamento corrigido
+// @esperado: OK
+gwaith mi {  } nedia x = 1; curu pen teste() mi { nedia y = 2; }
+minui mi {  }
+cor mi {  }

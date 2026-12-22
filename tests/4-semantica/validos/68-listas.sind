@@ -1,0 +1,7 @@
+// @etapa: semantica
+// @objetivo: listas
+// @esperado: OK
+gwaith mi {  }
+curu [nedia;2] troca([nedia;2] v) mi { dandol [v[1],v[0]]; }
+minui mi {  }
+cor mi { [nedia;2] v=troca([1,2]); }

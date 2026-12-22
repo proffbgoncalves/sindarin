@@ -1,0 +1,7 @@
+// @etapa: semantica
+// @objetivo: faixa
+// @codigo: I-RANGE
+// @esperado: ERRO-SEMANTICO 7:28
+gwaith mi {  } 
+minui mi {  }
+cor mi { nedia_min x = 255 + 1; }

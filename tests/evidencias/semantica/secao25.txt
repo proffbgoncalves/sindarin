@@ -1,0 +1,13 @@
+exemplos/completo-secao25.sind: OK (léxico e sintático válidos; 198 tokens)
+exemplos/completo-secao25.sind: OK (análise semântica válida)
+ID | escopo | nome | NFC | categoria | tipo | mutável | posição | detalhes
+s1 | E1 | led | led | Recurso | ceber_caro | não | 5:14 | D13 inicial=gwath
+s2 | E1 | somar | somar | Funcao | nedia_min<8> | não | 8:16 | parâmetros=[nedia_min<8>, nedia_min<8>]
+s3 | E1 | mostrar | mostrar | Funcao | pen | não | 11:10 | parâmetros=[nedia_min<8>]
+s4 | E1 | limite | limite | Constante | nedia_min<8> | não | 7:17 | 3
+s5 | E2 | primeiro | primeiro | Parametro | nedia_min<8> | sim | 8:32 | 
+s6 | E2 | segundo | segundo | Parametro | nedia_min<8> | sim | 8:52 | 
+s7 | E3 | valor | valor | Parametro | nedia_min<8> | sim | 11:28 | 
+s8 | E5 | valores | valores | Local | [nedia_min<8>; 3] | sim | 18:18 | 
+s9 | E6 | indice | indice | Local | nedia_min<8> | sim | 19:22 | 
+s10 | E5 | valor | valor | Local | nedia_min<8> | sim | 27:13 | 

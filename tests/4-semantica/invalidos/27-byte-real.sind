@@ -1,0 +1,8 @@
+// @etapa: semantica
+// @objetivo: byte real
+// @codigo: I-RANGE
+// @esperado: ERRO-SEMANTICO 8:24
+gwaith mi {  }
+
+minui mi {  }
+cor mi { nedia_min x = nedia_min(256.0); }

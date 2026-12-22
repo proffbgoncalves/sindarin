@@ -1,0 +1,8 @@
+// @etapa: semantica
+// @objetivo: retorno logico
+// @codigo: E-TIPO
+// @esperado: ERRO-SEMANTICO 6:36
+gwaith mi {  }
+curu nedia_min obter() mi { dandol maer; }
+minui mi {  }
+cor mi {  }

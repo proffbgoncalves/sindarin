@@ -1,0 +1,7 @@
+// @etapa: semantica
+// @objetivo: correção de 56-entrada
+// @esperado: OK
+gwaith mi { ceber_caro botao=ceber(2):gwath; }
+
+minui mi {  }
+cor mi { caro an botao caro_calad calad; }

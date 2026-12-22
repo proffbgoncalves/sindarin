@@ -1,0 +1,8 @@
+// @valores: x=1.6777216E7,y=-2,z=0.0
+// @etapa: semantica
+// @objetivo: binario32
+// @esperado: OK
+gwaith mi {  }
+
+minui mi {  }
+cor mi { sador nen x=16777216.0 + 1.0; sador nedia y=nedia(-2.9); sador nen z=1e-99; }

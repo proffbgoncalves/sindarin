@@ -1,0 +1,7 @@
+// @etapa: semantica
+// @objetivo: correção de 49-pwm22
+// @esperado: OK
+gwaith mi { nen_caro motor = ceber(44) : 0; }
+
+minui mi {  }
+cor mi {  }

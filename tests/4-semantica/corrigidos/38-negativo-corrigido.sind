@@ -1,0 +1,7 @@
+// @etapa: semantica
+// @objetivo: correção de 38-negativo
+// @esperado: OK
+gwaith mi {  }
+
+minui mi {  }
+cor mi { [nedia;3] v = [1,2,3]; nedia x = v[2]; }

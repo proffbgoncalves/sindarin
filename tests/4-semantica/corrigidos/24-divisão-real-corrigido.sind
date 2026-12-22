@@ -1,0 +1,7 @@
+// @etapa: semantica
+// @objetivo: correção de 24-divisão-real
+// @esperado: OK
+gwaith mi {  }
+
+minui mi {  }
+cor mi { nen x = 2.0 / 2.0; }

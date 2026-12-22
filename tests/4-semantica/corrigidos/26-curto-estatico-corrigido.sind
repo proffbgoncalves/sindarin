@@ -1,0 +1,7 @@
+// @etapa: semantica
+// @objetivo: correção de 26-curto-estatico
+// @esperado: OK
+gwaith mi {  }
+
+minui mi {  }
+cor mi { maer_peth x = û_maer a (1 / 1 == 1); }

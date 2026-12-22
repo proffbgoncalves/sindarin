@@ -1,0 +1,6 @@
+// @etapa: semantica
+// @objetivo: selecao corrigido
+// @esperado: OK
+gwaith mi {  } 
+minui mi {  }
+cor mi { nedia x = 2; curu_egor x mi {curu_min 1 + 1 mi {} curu_min 3 mi {}} }

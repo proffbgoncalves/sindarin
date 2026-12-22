@@ -1,0 +1,7 @@
+// @etapa: semantica
+// @objetivo: retornos
+// @esperado: OK
+gwaith mi {  }
+curu nedia f(maer_peth b) mi { maer_an b mi { dandol 1; } dandol g(); } curu nedia g() mi { dandol 2; }
+minui mi {  }
+cor mi { nedia x=f(maer); }

@@ -1,0 +1,8 @@
+// @etapa: semantica
+// @objetivo: chamada precoce
+// @codigo: T-INICIO
+// @esperado: ERRO-SEMANTICO 7:14
+gwaith mi {  }
+aur<hí> x; curu aur<hí> ler() mi { dandol hí; }
+minui mi { x=ler(); }
+cor mi {  }

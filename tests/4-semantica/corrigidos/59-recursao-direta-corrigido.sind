@@ -1,0 +1,7 @@
+// @etapa: semantica
+// @objetivo: correção de 59-recursao-direta
+// @esperado: OK
+gwaith mi {  }
+curu pen rec() mi { dandol; }
+minui mi {  }
+cor mi {  }

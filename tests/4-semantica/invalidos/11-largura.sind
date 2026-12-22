@@ -1,0 +1,7 @@
+// @etapa: semantica
+// @objetivo: largura
+// @codigo: I-WIDTH
+// @esperado: ERRO-SEMANTICO 7:20
+gwaith mi {  } 
+minui mi {  }
+cor mi { nedia_min<7> x = 1; }

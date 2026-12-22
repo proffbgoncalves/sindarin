@@ -1,0 +1,7 @@
+// @etapa: semantica
+// @objetivo: correção de 43-espera
+// @esperado: OK
+gwaith mi {  }
+
+minui mi {  }
+cor mi { caro aur_dîn aur(1,2); }

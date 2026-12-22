@@ -1,0 +1,8 @@
+// @etapa: semantica
+// @objetivo: recursao direta
+// @codigo: F-CICLO
+// @esperado: ERRO-SEMANTICO 6:26
+gwaith mi {  }
+curu pen rec() mi { caro rec(); }
+minui mi {  }
+cor mi {  }

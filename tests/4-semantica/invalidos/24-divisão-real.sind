@@ -1,0 +1,8 @@
+// @etapa: semantica
+// @objetivo: divisão real
+// @codigo: F-ZERO
+// @esperado: ERRO-SEMANTICO 8:22
+gwaith mi {  }
+
+minui mi {  }
+cor mi { nen x = 2.0 / -0.0; }

@@ -1,0 +1,7 @@
+// @etapa: semantica
+// @objetivo: comprimento
+// @codigo: V-TAM
+// @esperado: ERRO-SEMANTICO 7:25
+gwaith mi {  } 
+minui mi {  }
+cor mi { [nedia; 3] v = [1, 2]; }

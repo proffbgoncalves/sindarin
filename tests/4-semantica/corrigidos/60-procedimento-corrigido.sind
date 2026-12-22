@@ -1,0 +1,7 @@
+// @etapa: semantica
+// @objetivo: correção de 60-procedimento
+// @esperado: OK
+gwaith mi {  }
+curu pen f() mi {}
+minui mi {  }
+cor mi { caro f(); }
