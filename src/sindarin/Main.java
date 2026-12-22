@@ -13,7 +13,7 @@ import org.antlr.v4.runtime.tree.Trees;
 import sindarin.gen.SindarinLexer;
 
 /**
- * Linha de comando do compilador Sindarin (etapas 1 a 4).
+ * Linha de comando do compilador Sindarin (etapas 1 a 5).
  *
  * Códigos de saída: 0 = sem erros; 1 = erro léxico, sintático ou semântico no programa;
  * 2 = uso incorreto ou falha de leitura (arquivo ausente, UTF-8 malformado).
@@ -39,7 +39,7 @@ public final class Main {
         String comando = args[0];
         String arquivo = args[1];
         boolean lisp = List.of(args).contains("--lisp");
-        if (args.length > 3 || (args.length == 3 && !(comando.equals("parse") && args[2].equals("--lisp"))) || !List.of("tokens", "parse", "ast", "check", "semantica", "simbolos").contains(comando)) {
+        if (args.length > 3 || (args.length == 3 && !(comando.equals("parse") && args[2].equals("--lisp"))) || !List.of("tokens", "parse", "ast", "check", "semantica", "simbolos", "ir").contains(comando)) {
             uso(err);
             return 2;
         }
@@ -54,7 +54,7 @@ public final class Main {
 
         switch (comando) {
             case "tokens": return comandoTokens(arquivo, texto, out, err);
-            case "semantica": case "simbolos": case "ast":
+            case "ir": case "semantica": case "simbolos": case "ast":
                 var resultado = Analisador.analisar(texto);
                 if (!resultado.ok()) {
                     resultado.erros().forEach(d -> err.println(d.formatar(arquivo)));
@@ -71,7 +71,8 @@ public final class Main {
                     erros.forEach(d -> err.println(d.formatar(arquivo)));
                     return 1;
                 }
-                if (comando.equals("simbolos")) out.print(analise.tabela.exibir());
+                if (comando.equals("ir")) out.print(Representacao.gerar(raiz, analise));
+                else if (comando.equals("simbolos")) out.print(analise.tabela.exibir());
                 else out.println(arquivo + ": OK (análise semântica válida)");
                 return 0;
             case "parse":  return comandoParse(arquivo, texto, lisp, out, err);
@@ -147,6 +148,7 @@ public final class Main {
         err.println("  check    valida léxico e sintaxe");
         err.println("  semantica  verifica também as regras semânticas");
         err.println("  simbolos   exibe a tabela de símbolos");
+        err.println("  ir         gera a representação intermediária");
         err.println("Saída: 0 = sem erros | 1 = erro léxico/sintático/semântico | 2 = uso incorreto ou erro de leitura");
     }
 }
