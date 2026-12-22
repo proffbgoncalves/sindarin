@@ -1,0 +1,10 @@
+// @objetivo: funcao com chamada
+// @etapa: ast
+// @forma: Programa(Recursos,Funcao(Tipo:nedia,Nome:dobro,Parametros(Parametro(Tipo:nedia,Nome:x)),Bloco(Retorno(Binaria:*(Nome:x,Inteiro:2)))),Inicializacao(Bloco),Ciclo(Bloco(Atribuicao(Nome:x,Chamada(Nome:dobro,Argumentos(Inteiro:4))))))
+// @posicao: Chamada @9:9
+gwaith mi {}
+curu nedia dobro(nedia x) mi { dandol x * 2; }
+minui mi {}
+cor mi {
+    x = dobro(4);
+}

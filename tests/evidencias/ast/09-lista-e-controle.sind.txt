@@ -1,0 +1,35 @@
+Programa @4:1
+  Recursos @4:1
+  Funcao @5:1
+    TipoVetor @5:6
+      Tipo nedia @5:7
+      Inteiro 2 @5:14
+    Nome copia @5:17
+    Parametros @5:23
+      Parametro @5:23
+        TipoVetor @5:23
+          Tipo nedia @5:24
+          Inteiro 2 @5:31
+        Nome itens @5:34
+    Bloco @5:44
+      Retorno @5:46
+        Nome itens @5:53
+  Inicializacao @6:1
+    Bloco @6:10
+  Ciclo @7:1
+    Bloco @7:8
+      Local @8:5
+        TipoVetor @8:5
+          Tipo nedia @8:6
+          Inteiro 2 @8:13
+        Nome vi @8:16
+        Chamada @8:21
+          Nome copia @8:21
+          Argumentos @8:27
+            Lista @8:27
+              Argumentos @8:28
+                Inteiro 10 @8:28
+                Inteiro 20 @8:32
+      Para @9:5
+        Bloco @9:21
+          Interromper @9:23

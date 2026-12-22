@@ -1,5 +1,5 @@
 SINDARIN • COMPILADORES • IFF
-Amanda e Arthur | Etapas 1 a 2
+Amanda e Arthur | Etapas 1 a 3
 
 Base de revisão
 https://github.com/proffbgoncalves/sindarin/tree/441544a78baf48919d3a3e0eafacb5a9123363c7
@@ -94,4 +94,50 @@ Para conferir no Lab, coloque SindarinParser.g4 em Parser e SindarinLexer.g4 em
 Lexer, defina programa em Start rule, cole o exemplo em Input e escolha Run e Tree.
 Se a interface remota corromper acentos, confira localmente com parse.
 
-Resultado da suíte local: 87 de 87 testes passaram.
+3. ÁRVORE SINTÁTICA ABSTRATA • seção 23.3
+
+ConstrutorAst visita a árvore concreta do ANTLR depois do reconhecimento sem
+erros. A árvore concreta conserva regras intermediárias, chaves e pontuação.
+A AST elimina esses detalhes e mantém a estrutura necessária para resolver nomes
+e verificar tipos. Por exemplo, parênteses alteram a associação sem gerar um nó.
+
+NoAst é um registro imutável com classe, texto original, linha, coluna e filhos
+ordenados. @linha:coluna indica o início da construção ou o operador correspondente.
+O método nomeCanonico aplica NFC somente a nomes. A árvore não depende de objetos
+do parser. exibir produz texto indentado. Cada nível tem dois espaços.
+
+Famílias de nós
+  Programa contém Recursos, globais, funções, Inicializacao e Ciclo nessa ordem.
+  Recurso reúne Capacidade, Nome, Pino e eventual valor. Constante, Global e
+  Local guardam o tipo, o nome e o valor quando houver. TipoVetor mantém tipo
+  e tamanho. Tipo distingue largura e instante por filhos próprios.
+  Funcao contém tipo de retorno, nome, parâmetros quando presentes e Bloco.
+  Uma função pen representa procedimento. Retorno admite zero ou um valor.
+  Chamada guarda Nome e, quando presentes, Argumentos. ChamadaComando marca caro.
+  Atribuicao separa o alvo do valor. Acesso identifica o vetor e o índice.
+  Se pode ligar Presenca antes do bloco e receber Senao. Selecao contém
+  discriminante, Caso e eventual Padrao.
+  Para distingue Inicio, Condicao e Passo opcionais antes do Bloco. Enquanto,
+  FacaEnquanto e Repetir preservam a ordem entre corpo e expressão. Interromper
+  e Continuar são folhas. Leituras, relógio, impressão, escrita e espera têm
+  classes próprias para distinguir operações com efeitos.
+  Binaria guarda o operador e dois filhos. Unaria tem apenas um. Bits mantém
+  operação e largura. Conversao identifica o tipo de destino. Lista, Duracao,
+  Inteiro, Real, Logico, Nivel e Texto representam outras expressões.
+
+Leitura de exemplos/demonstracao.sind
+  Linha 9. Em 2 + 3 * 4, a soma em 9:21 tem o inteiro 2 à esquerda e a
+  multiplicação em 9:25 à direita. A árvore expressa a ordem de cálculo sem
+  executar a conta. A troca por (2 + 3) * 4 muda a raiz para multiplicação.
+  Linha 10. Repetir recebe Inteiro 2 e um Bloco com Atribuicao e ImprimirLinha.
+  As duas instruções permanecem dentro do laço e na ordem original.
+  Linhas 2 e 11. Funcao declara dobro, seu parâmetro e o retorno valor * 2.
+  Na atribuição, Chamada contém o nome dobro e o argumento total. A resolução
+  entre chamada e declaração caberá à tabela de símbolos da etapa 4.
+
+Os testes 01 a 10 em tests/3-ast comparam a forma completa com @forma e,
+quando indicada, uma posição com @posicao. O comando ast exporta a árvore.
+Em tests/evidencias, compare demonstracao-parse.txt e demonstracao-ast.txt.
+A pasta ast contém também a saída de cada caso aceito em 2-parser/validos.
+
+Resultado da suíte local: 97 de 97 testes passaram.

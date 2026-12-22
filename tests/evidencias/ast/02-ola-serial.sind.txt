@@ -1,0 +1,14 @@
+Programa @4:1
+  Recursos @4:1
+  Inicializacao @5:1
+    Bloco @5:10
+      IniciarSerial @6:5
+        Inteiro 9600 @6:16
+  Ciclo @8:1
+    Bloco @8:8
+      ImprimirLinha @9:10
+        Texto "Ola" @9:20
+      Esperar @10:10
+        Duracao @10:18
+          Inteiro 1 @10:22
+          Inteiro 1 @10:25

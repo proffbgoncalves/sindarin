@@ -1,0 +1,8 @@
+// @objetivo: associacao esquerda
+// @etapa: ast
+// @forma: Programa(Recursos,Inicializacao(Bloco),Ciclo(Bloco(Atribuicao(Nome:x,Binaria:-(Binaria:-(Inteiro:8,Inteiro:4),Inteiro:1)))))
+gwaith mi {}
+minui mi {}
+cor mi {
+    x = 8 - 4 - 1;
+}

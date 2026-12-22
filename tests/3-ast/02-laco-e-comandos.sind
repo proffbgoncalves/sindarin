@@ -1,0 +1,9 @@
+// @objetivo: laco e comandos
+// @etapa: ast
+// @forma: Programa(Recursos,Inicializacao(Bloco),Ciclo(Bloco(Repetir(Inteiro:2,Bloco(Atribuicao(Nome:x,Inteiro:1),Continuar)))))
+// @posicao: Continuar @8:29
+gwaith mi {}
+minui mi {}
+cor mi {
+    cor_nedia 2 mi { x = 1; cor_minui; }
+}

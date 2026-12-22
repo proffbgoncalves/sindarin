@@ -1,0 +1,39 @@
+Programa @1:1
+  Recursos @1:1
+  Funcao @2:1
+    Tipo nedia @2:6
+    Nome dobro @2:12
+    Parametros @2:18
+      Parametro @2:18
+        Tipo nedia @2:18
+        Nome valor @2:24
+    Bloco @2:34
+      Retorno @3:5
+        Binaria * @3:18
+          Nome valor @3:12
+          Inteiro 2 @3:20
+  Inicializacao @5:1
+    Bloco @5:10
+      IniciarSerial @6:5
+        Inteiro 9600 @6:16
+  Ciclo @8:1
+    Bloco @8:8
+      Local @9:5
+        Tipo nedia @9:5
+        Nome total @9:11
+        Binaria + @9:21
+          Inteiro 2 @9:19
+          Binaria * @9:25
+            Inteiro 3 @9:23
+            Inteiro 4 @9:27
+      Repetir @10:5
+        Inteiro 2 @10:15
+        Bloco @10:20
+          Atribuicao @11:15
+            Nome total @11:9
+            Chamada @11:17
+              Nome dobro @11:17
+              Argumentos @11:23
+                Nome total @11:23
+          ImprimirLinha @12:14
+            Nome total @12:24

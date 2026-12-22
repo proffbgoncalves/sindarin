@@ -1,0 +1,8 @@
+// @objetivo: logica
+// @etapa: ast
+// @forma: Programa(Recursos,Inicializacao(Bloco),Ciclo(Bloco(Atribuicao(Nome:x,Binaria:egor(Unaria:û(Unaria:û(Logico:maer)),Binaria:a(Logico:maer,Logico:û_maer))))))
+gwaith mi {}
+minui mi {}
+cor mi {
+    x = û û maer egor maer a û_maer;
+}

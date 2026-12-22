@@ -1,0 +1,8 @@
+// @objetivo: vetor
+// @etapa: ast
+// @forma: Programa(Recursos,Inicializacao(Bloco),Ciclo(Bloco(Atribuicao(Acesso(Nome:v,Nome:i),Acesso(Nome:v,Inteiro:0)))))
+gwaith mi {}
+minui mi {}
+cor mi {
+    v[i] = v[0];
+}

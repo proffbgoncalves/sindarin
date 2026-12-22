@@ -1,0 +1,14 @@
+gwaith mi {}
+curu nedia dobro(nedia valor) mi {
+    dandol valor * 2;
+}
+minui mi {
+    minui_peth 9600;
+}
+cor mi {
+    nedia total = 2 + 3 * 4;
+    cor_nedia 2 mi {
+        total = dobro(total);
+        caro pedo_meth total;
+    }
+}

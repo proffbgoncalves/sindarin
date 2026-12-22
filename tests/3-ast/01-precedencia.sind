@@ -1,0 +1,9 @@
+// @objetivo: precedencia
+// @etapa: ast
+// @forma: Programa(Recursos,Inicializacao(Bloco),Ciclo(Bloco(Atribuicao(Nome:x,Binaria:+(Inteiro:2,Binaria:*(Inteiro:3,Inteiro:4))))))
+// @posicao: Binaria * @8:15
+gwaith mi {}
+minui mi {}
+cor mi {
+    x = 2 + 3 * 4;
+}

@@ -1,0 +1,8 @@
+// @objetivo: parenteses
+// @etapa: ast
+// @forma: Programa(Recursos,Inicializacao(Bloco),Ciclo(Bloco(Atribuicao(Nome:x,Binaria:*(Binaria:+(Inteiro:2,Inteiro:3),Inteiro:4)))))
+gwaith mi {}
+minui mi {}
+cor mi {
+    x = (2 + 3) * 4;
+}

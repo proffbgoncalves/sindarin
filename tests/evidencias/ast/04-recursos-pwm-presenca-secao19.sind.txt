@@ -1,0 +1,82 @@
+Programa @4:1
+  Recursos @4:1
+    Recurso @5:5
+      Capacidade ceber_calad @5:5
+      Nome botao @5:17
+      Pino ceber @5:25
+        Inteiro 2 @5:31
+    Recurso @6:5
+      Capacidade nen_cen @6:5
+      Nome sensor @6:13
+      Pino ceber_nen @6:22
+        Inteiro 0 @6:32
+    Recurso @7:5
+      Capacidade nen_caro @7:5
+      Nome motor @7:14
+      Pino ceber @7:22
+        Inteiro 3 @7:28
+      Inteiro 0 @7:33
+  Funcao @9:1
+    Tipo pen @9:6
+    Nome ajustar @9:10
+    Parametros @9:18
+      Parametro @9:18
+        Capacidade nen_caro @9:18
+        Nome saida @9:27
+      Parametro @9:34
+        Tipo nedia_min @9:34
+        Nome intensidade @9:44
+    Bloco @9:60
+      EscritaPWM @10:10
+        Nome saida @10:13
+        Nome intensidade @10:28
+  Inicializacao @12:1
+    Bloco @12:10
+      IniciarSerial @13:5
+        Inteiro 9600 @13:16
+  Ciclo @15:1
+    Bloco @15:8
+      Local @16:5
+        Tipo nedia_min @16:5
+          Largura 16 @16:15
+        Nome leitura @16:19
+        LerAnalogico @16:29
+          Nome sensor @16:37
+      Local @17:5
+        Tipo nedia_min @17:5
+        Nome potencia @17:15
+        Conversao nedia_min @17:26
+          Binaria / @17:44
+            Nome leitura @17:36
+            Inteiro 4 @17:46
+      Se @18:5
+        Binaria == @18:29
+          LerDigital @18:13
+            Nome botao @18:23
+          Nivel gwath @18:32
+        Bloco @18:41
+          ChamadaComando @19:14
+            Chamada @19:14
+              Nome ajustar @19:14
+              Argumentos @19:22
+                Nome motor @19:22
+                Nome potencia @19:29
+        Senao @20:7
+          Bloco @20:18
+            ChamadaComando @21:14
+              Chamada @21:14
+                Nome ajustar @21:14
+                Argumentos @21:22
+                  Nome motor @21:22
+                  Inteiro 0 @21:29
+      Se @23:5
+        LerSerial @23:13
+        Presenca @23:17
+          Nome recebido @23:20
+        Bloco @23:32
+          EnviarByte @24:14
+            Nome recebido @24:23
+      Esperar @26:10
+        Duracao @26:18
+          Inteiro 1 @26:22
+          Inteiro 100 @26:25

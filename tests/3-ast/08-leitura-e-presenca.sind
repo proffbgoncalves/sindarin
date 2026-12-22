@@ -1,0 +1,8 @@
+// @objetivo: leitura e presenca
+// @etapa: ast
+// @forma: Programa(Recursos,Inicializacao(Bloco),Ciclo(Bloco(Se(LerSerial,Presenca(Nome:dado),Bloco,Senao(Bloco)))))
+gwaith mi {}
+minui mi {}
+cor mi {
+    maer_an cen an dado mi {} egor_mi mi {}
+}
