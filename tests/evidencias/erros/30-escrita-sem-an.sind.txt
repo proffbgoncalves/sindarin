@@ -1,0 +1,1 @@
+tests/2-parser/invalidos/30-escrita-sem-an.sind:5:10: erro sintático: token inesperado 'caro_calad'; esperado: '('

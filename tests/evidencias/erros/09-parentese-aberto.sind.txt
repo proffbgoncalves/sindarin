@@ -1,0 +1,1 @@
+tests/2-parser/invalidos/09-parentese-aberto.sind:7:29: erro sintático: token inesperado ';'; esperado: ')'

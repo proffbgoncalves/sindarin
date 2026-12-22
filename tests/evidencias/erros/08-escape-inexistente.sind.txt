@@ -1,0 +1,1 @@
+tests/1-lexer/invalidos/08-escape-inexistente.sind:7:19: erro léxico: escape inexistente '\q' (os escapes permitidos são \n, \r, \t, \" e \\)

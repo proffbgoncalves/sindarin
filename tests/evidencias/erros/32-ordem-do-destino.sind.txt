@@ -1,0 +1,2 @@
+tests/2-parser/invalidos/32-ordem-do-destino.sind:5:9: erro sintático: token inesperado 'caro_nen'; esperado: identificador
+tests/2-parser/invalidos/32-ordem-do-destino.sind:5:24: erro sintático: token inesperado '1'; esperado: 'caro_calad', 'caro_nen'

@@ -1,0 +1,2 @@
+tests/1-lexer/invalidos/20-quebra-de-linha-na-string.sind:7:15: erro léxico: string sem aspas de fechamento (strings não podem ter quebra de linha)
+tests/1-lexer/invalidos/20-quebra-de-linha-na-string.sind:8:1: erro léxico: string sem aspas de fechamento (strings não podem ter quebra de linha)

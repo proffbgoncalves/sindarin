@@ -1,0 +1,1 @@
+tests/2-parser/invalidos/11-else-sem-mi.sind:7:32: erro sintático: token inesperado '{'; esperado: 'mi' — dica: todo bloco é introduzido por 'mi' imediatamente antes de '{'

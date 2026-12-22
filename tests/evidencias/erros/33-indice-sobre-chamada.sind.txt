@@ -1,0 +1,3 @@
+tests/2-parser/invalidos/33-indice-sobre-chamada.sind:5:8: erro sintático: token inesperado '['; esperado: ';'
+tests/2-parser/invalidos/33-indice-sobre-chamada.sind:5:9: erro sintático: token inesperado '1'; esperado: 'nedia', 'nedia_min', 'maer_peth', 'calad_gwath', 'aur', 'peth', 'cen_min', 'nen', ... (9 possibilidades)
+tests/2-parser/invalidos/33-indice-sobre-chamada.sind:6:1: erro sintático: token inesperado '}'; esperado: numeral inteiro

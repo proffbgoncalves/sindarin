@@ -1,0 +1,1 @@
+tests/2-parser/invalidos/40-vi-nao-e-mi.sind:5:7: erro sintático: token inesperado 'vi'; esperado: 'mi'

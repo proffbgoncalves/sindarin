@@ -1,0 +1,1 @@
+tests/1-lexer/invalidos/22-quebra-crlf.sind:5:5: erro léxico: caractere inválido '@' (U+0040): não pertence a nenhum token da linguagem

@@ -1,0 +1,1 @@
+tests/2-parser/invalidos/06-operador-sem-operando.sind:7:27: erro sintático: token inesperado ';'; esperado: 'nedia', 'nedia_min', 'aur', 'nen', 'maer', 'û_maer', 'calad', 'gwath', ... (25 possibilidades), um operador

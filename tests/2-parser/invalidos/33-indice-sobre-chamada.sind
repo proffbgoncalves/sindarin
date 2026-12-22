@@ -1,0 +1,6 @@
+// @objetivo: indice sobre chamada
+// @etapa: parser
+// @esperado: ERRO-SINTATICO 5:8
+gwaith mi {} minui mi {} cor mi {
+x = f()[1];
+}

@@ -1,0 +1,135 @@
+programa
+  blocoRecursos
+    HARDWARE 'gwaith'
+    IN 'mi'
+    LBRACE '{'
+    RBRACE '}'
+  declaracaoFuncao
+    FUNCTION 'curu'
+    tipo
+      tipoVetor
+        LBRACK '['
+        tipoEscalar
+          INT_TYPE 'nedia'
+        SEMI ';'
+        INT_LITERAL '2'
+        RBRACK ']'
+    ID 'copia'
+    LPAREN '('
+    parametros
+      parametro
+        tipo
+          tipoVetor
+            LBRACK '['
+            tipoEscalar
+              INT_TYPE 'nedia'
+            SEMI ';'
+            INT_LITERAL '2'
+            RBRACK ']'
+        ID 'itens'
+    RPAREN ')'
+    IN 'mi'
+    bloco
+      LBRACE '{'
+      itemBloco
+        comando  #ComandoRetorno
+          RETURN 'dandol'
+          expressao
+            expressaoOu
+              expressaoE
+                expressaoRelacional
+                  expressaoAditiva
+                    expressaoMultiplicativa
+                      expressaoUnaria
+                        primario  #PrimarioIdentificador
+                          ID 'itens'
+          SEMI ';'
+      RBRACE '}'
+  blocoSetup
+    SETUP 'minui'
+    IN 'mi'
+    bloco
+      LBRACE '{'
+      RBRACE '}'
+  blocoLoop
+    LOOP 'cor'
+    IN 'mi'
+    bloco
+      LBRACE '{'
+      itemBloco
+        declaracaoVariavelLocal
+          tipo
+            tipoVetor
+              LBRACK '['
+              tipoEscalar
+                INT_TYPE 'nedia'
+              SEMI ';'
+              INT_LITERAL '2'
+              RBRACK ']'
+          ID 'vi'
+          ASSIGN '='
+          expressao
+            expressaoOu
+              expressaoE
+                expressaoRelacional
+                  expressaoAditiva
+                    expressaoMultiplicativa
+                      expressaoUnaria
+                        primario  #PrimarioChamada
+                          chamada
+                            ID 'copia'
+                            LPAREN '('
+                            argumentos
+                              expressao
+                                expressaoOu
+                                  expressaoE
+                                    expressaoRelacional
+                                      expressaoAditiva
+                                        expressaoMultiplicativa
+                                          expressaoUnaria
+                                            primario  #PrimarioLista
+                                              listaVetorial
+                                                LBRACK '['
+                                                argumentos
+                                                  expressao
+                                                    expressaoOu
+                                                      expressaoE
+                                                        expressaoRelacional
+                                                          expressaoAditiva
+                                                            expressaoMultiplicativa
+                                                              expressaoUnaria
+                                                                primario  #PrimarioLiteral
+                                                                  literal
+                                                                    INT_LITERAL '10'
+                                                  COMMA ','
+                                                  expressao
+                                                    expressaoOu
+                                                      expressaoE
+                                                        expressaoRelacional
+                                                          expressaoAditiva
+                                                            expressaoMultiplicativa
+                                                              expressaoUnaria
+                                                                primario  #PrimarioLiteral
+                                                                  literal
+                                                                    INT_LITERAL '20'
+                                                RBRACK ']'
+                            RPAREN ')'
+          SEMI ';'
+      itemBloco
+        comando  #ComandoPara
+          lacoPara
+            FOR 'cor_pad'
+            LPAREN '('
+            SEMI ';'
+            SEMI ';'
+            RPAREN ')'
+            IN 'mi'
+            bloco
+              LBRACE '{'
+              itemBloco
+                comando  #ComandoInterromper
+                  BREAK 'methed'
+                  SEMI ';'
+              RBRACE '}'
+      RBRACE '}'
+  EOF '<EOF>'

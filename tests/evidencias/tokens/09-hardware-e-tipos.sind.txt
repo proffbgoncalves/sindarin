@@ -1,0 +1,16 @@
+LIN:COL   TOKEN                  TEXTO
+5:1       BYTE_TYPE              nedia_min
+5:10      LT                     <
+5:11      INT_LITERAL            16
+5:13      GT                     >
+5:15      TIME_TYPE              aur
+5:18      LT                     <
+5:19      MILLIS                 hí
+5:21      GT                     >
+5:23      OUTPUT                 ceber_caro
+5:34      PWM_OUTPUT             nen_caro
+5:43      HIGH                   calad
+5:49      LOW                    gwath
+5:55      LEVEL_TYPE             calad_gwath
+5:67      BOOL_TYPE              maer_peth
+6:1       EOF                    

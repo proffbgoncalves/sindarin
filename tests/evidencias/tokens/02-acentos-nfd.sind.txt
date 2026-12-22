@@ -1,0 +1,9 @@
+LIN:COL   TOKEN                  TEXTO
+5:1       FALSE                  û_maer   [NFC: û_maer]
+5:9       MILLIS                 hí   [NFC: hí]
+5:13      DELAY                  aur_dîn   [NFC: aur_dîn]
+5:22      SHIFT_LEFT             dûn_min   [NFC: dûn_min]
+5:31      SHIFT_RIGHT            rhûn_min   [NFC: rhûn_min]
+5:41      NOT                    û   [NFC: û]
+5:44      BIT_NOT                û_min   [NFC: û_min]
+6:1       EOF                    

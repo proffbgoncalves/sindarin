@@ -1,0 +1,2 @@
+tests/2-parser/invalidos/35-duracao-com-expressao.sind:5:10: erro sintático: token inesperado '+'; esperado: ','
+tests/2-parser/invalidos/35-duracao-com-expressao.sind:5:12: erro sintático: token inesperado ','; esperado: ';'

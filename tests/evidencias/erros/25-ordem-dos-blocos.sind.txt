@@ -1,0 +1,1 @@
+tests/2-parser/invalidos/25-ordem-dos-blocos.sind:4:14: erro sintático: token inesperado 'cor'; esperado: 'minui', 'sador', 'curu', 'nedia', 'nedia_min', 'maer_peth', 'calad_gwath', 'aur', ... (13 possibilidades)

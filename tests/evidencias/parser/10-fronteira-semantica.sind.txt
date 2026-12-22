@@ -1,0 +1,69 @@
+programa
+  blocoRecursos
+    HARDWARE 'gwaith'
+    IN 'mi'
+    LBRACE '{'
+    RBRACE '}'
+  blocoSetup
+    SETUP 'minui'
+    IN 'mi'
+    bloco
+      LBRACE '{'
+      RBRACE '}'
+  blocoLoop
+    LOOP 'cor'
+    IN 'mi'
+    bloco
+      LBRACE '{'
+      itemBloco
+        declaracaoVariavelLocal
+          tipo
+            tipoEscalar
+              BYTE_TYPE 'nedia_min'
+              larguraInteira
+                LT '<'
+                INT_LITERAL '7'
+                GT '>'
+          ID 'x'
+          ASSIGN '='
+          expressao
+            expressaoOu
+              expressaoE
+                expressaoRelacional
+                  expressaoAditiva
+                    expressaoMultiplicativa
+                      expressaoUnaria
+                        primario  #PrimarioLiteral
+                          literal
+                            INT_LITERAL '256'
+          SEMI ';'
+      itemBloco
+        declaracaoVariavelLocal
+          tipo
+            tipoVetor
+              LBRACK '['
+              tipoEscalar
+                INT_TYPE 'nedia'
+              SEMI ';'
+              INT_LITERAL '1'
+              RBRACK ']'
+          ID 'itens'
+          ASSIGN '='
+          expressao
+            expressaoOu
+              expressaoE
+                expressaoRelacional
+                  expressaoAditiva
+                    expressaoMultiplicativa
+                      expressaoUnaria
+                        primario  #PrimarioLista
+                          listaVetorial
+                            LBRACK '['
+                            RBRACK ']'
+          SEMI ';'
+      itemBloco
+        comando  #ComandoInterromper
+          BREAK 'methed'
+          SEMI ';'
+      RBRACE '}'
+  EOF '<EOF>'

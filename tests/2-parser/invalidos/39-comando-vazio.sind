@@ -1,0 +1,6 @@
+// @objetivo: comando vazio
+// @etapa: parser
+// @esperado: ERRO-SINTATICO 5:1
+gwaith mi {} minui mi {} cor mi {
+;
+}

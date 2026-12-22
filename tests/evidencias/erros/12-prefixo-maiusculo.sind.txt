@@ -1,0 +1,1 @@
+tests/1-lexer/invalidos/12-prefixo-maiusculo.sind:7:23: erro léxico: numeral inválido '0XFF': os prefixos de base devem ser minúsculos (0x ou 0b)

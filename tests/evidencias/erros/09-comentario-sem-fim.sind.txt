@@ -1,0 +1,1 @@
+tests/1-lexer/invalidos/09-comentario-sem-fim.sind:7:5: erro léxico: comentário de bloco não fechado: falta '*/' antes do fim do arquivo

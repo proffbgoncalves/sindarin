@@ -1,0 +1,1 @@
+tests/2-parser/invalidos/14-atribuicao-encadeada.sind:7:11: erro sintático: token inesperado '='; esperado: ';'

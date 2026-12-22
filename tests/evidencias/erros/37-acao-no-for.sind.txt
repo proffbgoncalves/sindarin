@@ -1,0 +1,1 @@
+tests/2-parser/invalidos/37-acao-no-for.sind:5:15: erro sintático: token inesperado 'pedo'; esperado: identificador

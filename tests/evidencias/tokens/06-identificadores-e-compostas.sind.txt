@@ -1,0 +1,16 @@
+LIN:COL   TOKEN                  TEXTO
+5:1       ID                     contador
+5:10      ID                     calma_1
+5:18      ID                     instanteInicial
+5:34      ID                     corSensor
+5:44      ID                     _x
+5:47      ID                     ação
+5:52      ID                     maer_an1
+5:61      LOOP                   cor
+5:65      FOR                    cor_pad
+5:73      DO                     cor_caro
+5:82      ACTION                 caro
+5:87      DIGITAL_WRITE          caro_calad
+5:98      DIGITAL_PIN            ceber
+5:104     ANALOG_PIN             ceber_nen
+6:1       EOF                    

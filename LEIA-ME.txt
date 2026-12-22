@@ -1,36 +1,56 @@
-SINDARIN -> ARDUINO MEGA 2560  |  Etapas 1 e 2: Lexer e Parser (ANTLR 4 + Java)
-================================================================================
+Compilador Sindarin para Arduino Mega 2560
 
-O QUE TEM AQUI
-  grammar/SindarinLexer.g4    gramática léxica  (Etapa 1)
-  grammar/SindarinParser.g4   gramática sintática (Etapa 2)
-  src/sindarin/               código Java: leitura UTF-8, NFC, posições, erros, CLI, runner de testes
-  tests/                      65 testes (.sind) + tests/resultados.txt (saída da última execução)
-  exemplos/                   programas de exemplo
-  scripts/                    build/run/test (.sh para Linux/macOS, .bat para Windows)
-  RELATORIO.txt               explicação completa do que foi feito e das decisões tomadas
+Projeto de Compiladores do IFF • Amanda e Arthur • Prof. Fabrício
 
-REQUISITOS
-  - JDK 17 ou superior (precisa do javac, não só do java)       -> java -version / javac -version
-  - Internet na 1a vez (baixa o ANTLR 4.13.2 para lib/). Sem internet: baixe
-    antlr-4.13.2-complete.jar em https://www.antlr.org/download/ e use
-        ANTLR_JAR=/caminho/antlr-4.13.2-complete.jar   (variável de ambiente)
+Esta branch reúne o analisador léxico e o analisador sintático. O compilador reconhece arquivos Sindarin em UTF-8 e permite inspecionar os tokens e a árvore sintática concreta. A geração de código para Arduino faz parte de uma etapa posterior.
 
-COMO USAR (Linux/macOS)                      (Windows: troque ./scripts/X.sh por scripts\X.bat)
-  ./scripts/build.sh                                  gera lexer/parser e compila
-  ./scripts/run.sh tokens  exemplos/ola.sind          lista tokens com linha:coluna
-  ./scripts/run.sh parse   exemplos/ola.sind          imprime a árvore do parser (recuada)
-  ./scripts/run.sh parse   exemplos/ola.sind --lisp   árvore em forma LISP
-  ./scripts/run.sh check   exemplos/ola.sind          só diz OK ou mostra os erros
-  ./scripts/test.sh                                   roda os 65 testes e grava tests/resultados.txt
+Compilação a partir do GitHub
 
-CÓDIGOS DE SAÍDA
-  0 = sem erros | 1 = erro léxico ou sintático no programa | 2 = uso incorreto / erro de leitura
+Abra o terminal na pasta que contém o arquivo pom.xml. Use JDK 17 ou superior e Maven 3.9. A primeira compilação baixa as dependências do Maven Central. O JAR é gerado localmente.
 
-ANTLR LAB (https://lab.antlr.org)
-  Cole SindarinLexer.g4 e SindarinParser.g4 (a gramática léxica NÃO tem ações Java, então roda
-  no Lab). Regra inicial: programa. Limitação: o Lab só usa a gramática; a reclassificação de
-  palavras em NFD é feita pelo código Java (SindarinLexerNfc) e não aparece no Lab.
+text
+java -version
+javac -version
+mvn -version
+mvn clean package
 
-VERSÕES USADAS NOS TESTES
-  Ver RELATORIO.txt, seção 8.
+
+O Maven gera os analisadores com ANTLR 4.13.2 e executa 87 testes. Verifique se aparecem RESUMO: 87 de 87 testes passaram. e BUILD SUCCESS.
+
+Execução
+
+No Windows PowerShell, se os acentos aparecerem incorretos, execute na mesma janela
+
+powershell
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+$OutputEncoding = [System.Text.Encoding]::UTF8
+
+
+Para listar tokens, imprimir a árvore e conferir o exemplo da seção 25, execute
+
+text
+java -jar target/sindarin-1.0.jar tokens exemplos/ola.sind
+java -jar target/sindarin-1.0.jar parse exemplos/ola.sind
+java -jar target/sindarin-1.0.jar check exemplos/completo-secao25.sind
+
+
+O último comando deve reconhecer 198 tokens. A aprovação em check cobre o léxico e a sintaxe. A análise de tipos e escopos ficará para a etapa 4.
+
+Testes
+
+text
+java -cp target/sindarin-1.0.jar sindarin.TesteRunner tests/1-lexer
+java -cp target/sindarin-1.0.jar sindarin.TesteRunner tests/2-parser
+java -cp target/sindarin-1.0.jar sindarin.TesteRunner tests
+
+
+A suíte do lexer tem 36 casos. A do parser tem 51, incluindo um erro léxico que impede a execução do parser. Os arquivos inválidos verificam se a fase e a posição do primeiro erro coincidem com o esperado.
+
+- [Relatório das etapas 1 e 2](RELATORIO.txt)
+- [Resultados por teste](tests/resultados.txt)
+- [Capturas e árvores do ANTLR Lab](tests/evidencias/ANTLR-Lab)
+- [Gramáticas](grammar)
+
+Organização da dupla
+
+Cada etapa tem uma issue e uma branch. O outro integrante revisa o Pull Request antes da integração na main. Para iniciar uma etapa nova, use a versão integrada da etapa anterior. Mantenha JARs, ZIPs, dependências e diretórios de compilação fora do repositório.

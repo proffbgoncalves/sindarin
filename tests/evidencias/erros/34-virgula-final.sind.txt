@@ -1,0 +1,1 @@
+tests/2-parser/invalidos/34-virgula-final.sind:5:10: erro sintático: token inesperado ')'; esperado: 'nedia', 'nedia_min', 'aur', 'nen', 'maer', 'û_maer', 'calad', 'gwath', ... (25 possibilidades), um operador
