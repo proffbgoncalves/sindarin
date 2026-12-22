@@ -1,0 +1,7 @@
+// @etapa: semantica
+// @objetivo: correção de 45-vetor-constante
+// @esperado: OK
+gwaith mi {  }
+
+minui mi {  }
+cor mi { [nedia;1] v=[1]; v[0]=2; }

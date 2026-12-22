@@ -1,0 +1,8 @@
+// @etapa: semantica
+// @objetivo: leitura
+// @codigo: D-CONST
+// @esperado: ERRO-SEMANTICO 8:28
+gwaith mi {  }
+
+minui mi {  }
+cor mi { sador aur<hí> x = hí; }

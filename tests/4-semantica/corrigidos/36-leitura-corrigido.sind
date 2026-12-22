@@ -1,0 +1,7 @@
+// @etapa: semantica
+// @objetivo: correção de 36-leitura
+// @esperado: OK
+gwaith mi {  }
+
+minui mi {  }
+cor mi { aur<hí> x = hí; }

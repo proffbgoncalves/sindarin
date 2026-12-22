@@ -1,0 +1,7 @@
+// @etapa: semantica
+// @objetivo: duracao
+// @codigo: T-RANGE
+// @esperado: ERRO-SEMANTICO 7:23
+gwaith mi {  } 
+minui mi {  }
+cor mi { aur espera = aur(1, 3); }

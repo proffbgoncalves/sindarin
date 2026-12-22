@@ -1,0 +1,8 @@
+// @etapa: semantica
+// @objetivo: tempo negativo
+// @codigo: T-RANGE
+// @esperado: ERRO-SEMANTICO 8:27
+gwaith mi {  }
+
+minui mi {  }
+cor mi { aur x = aur(1,2) - aur(1,1); }

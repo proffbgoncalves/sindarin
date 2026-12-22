@@ -1,0 +1,7 @@
+// @etapa: semantica
+// @objetivo: correção de 31-resto-minimo
+// @esperado: OK
+gwaith mi {  }
+
+minui mi {  }
+cor mi { nedia<8> x = -128 % 2; }

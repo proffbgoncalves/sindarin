@@ -1,0 +1,7 @@
+// @etapa: semantica
+// @objetivo: opcional
+// @esperado: OK
+gwaith mi {  }
+curu cen_min obter() mi { dandol cen; }
+minui mi { minui_peth 115200; }
+cor mi { maer_an obter() an dado mi { caro pedo_min dado; } }

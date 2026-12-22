@@ -1,0 +1,8 @@
+// @etapa: semantica
+// @objetivo: largura
+// @codigo: E-TIPO
+// @esperado: ERRO-SEMANTICO 8:20
+gwaith mi {  }
+
+minui mi {  }
+cor mi { nedia x = nedia_min(1); }

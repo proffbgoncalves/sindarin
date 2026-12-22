@@ -1,0 +1,7 @@
+// @etapa: semantica
+// @objetivo: correção de 52-pendente
+// @esperado: OK
+gwaith mi {  }
+aur<hí> x; aur<hí> y;
+minui mi { y=hí; x=y; }
+cor mi {  }

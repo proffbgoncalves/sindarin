@@ -1,0 +1,7 @@
+// @etapa: semantica
+// @objetivo: recursao
+// @codigo: F-CICLO
+// @esperado: ERRO-SEMANTICO 5:76
+gwaith mi {  } curu pen um() mi { caro dois(); } curu pen dois() mi { caro um(); }
+minui mi {  }
+cor mi {  }

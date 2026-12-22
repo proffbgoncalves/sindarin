@@ -1,0 +1,6 @@
+// @etapa: semantica
+// @objetivo: largura corrigido
+// @esperado: OK
+gwaith mi {  } 
+minui mi {  }
+cor mi { nedia_min<8> x = 1; }

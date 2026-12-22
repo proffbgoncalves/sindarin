@@ -1,0 +1,8 @@
+// @etapa: semantica
+// @objetivo: instante
+// @codigo: E-COMPARACAO
+// @esperado: ERRO-SEMANTICO 8:27
+gwaith mi {  }
+
+minui mi {  }
+cor mi { maer_peth x = hí == hí; }

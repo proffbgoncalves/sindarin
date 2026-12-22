@@ -1,0 +1,7 @@
+// @etapa: semantica
+// @objetivo: condicao
+// @codigo: E-TIPO
+// @esperado: ERRO-SEMANTICO 7:18
+gwaith mi {  } 
+minui mi {  }
+cor mi { maer_an 1 mi {} }

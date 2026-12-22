@@ -1,0 +1,8 @@
+// @etapa: semantica
+// @objetivo: continuar
+// @codigo: C-LACO
+// @esperado: ERRO-SEMANTICO 8:10
+gwaith mi {  }
+
+minui mi {  }
+cor mi { cor_minui; }

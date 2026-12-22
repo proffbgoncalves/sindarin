@@ -1,0 +1,7 @@
+// @etapa: semantica
+// @objetivo: correção de 63-chamada-precoce
+// @esperado: OK
+gwaith mi {  }
+aur<hí> x; curu aur<hí> ler() mi { dandol hí; }
+minui mi { x=hí; }
+cor mi {  }

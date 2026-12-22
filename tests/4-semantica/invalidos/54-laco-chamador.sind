@@ -1,0 +1,8 @@
+// @etapa: semantica
+// @objetivo: laco chamador
+// @codigo: C-LACO
+// @esperado: ERRO-SEMANTICO 6:21
+gwaith mi {  }
+curu pen fim() mi { methed; }
+minui mi {  }
+cor mi { cor_nedia 1 mi { caro fim(); } }

@@ -1,0 +1,6 @@
+// @etapa: semantica
+// @objetivo: serial corrigido
+// @esperado: OK
+gwaith mi {  } 
+minui mi { minui_peth 9600; nedia x = 1; }
+cor mi {  }

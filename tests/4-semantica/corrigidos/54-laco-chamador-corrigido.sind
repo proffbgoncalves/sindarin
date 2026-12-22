@@ -1,0 +1,7 @@
+// @etapa: semantica
+// @objetivo: correção de 54-laco-chamador
+// @esperado: OK
+gwaith mi {  }
+curu pen fim() mi { dandol; }
+minui mi {  }
+cor mi { cor_nedia 1 mi { caro fim(); } }

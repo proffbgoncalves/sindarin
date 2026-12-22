@@ -1,0 +1,6 @@
+// @etapa: semantica
+// @objetivo: pino corrigido
+// @esperado: OK
+gwaith mi { ceber_cen botao = ceber(53); nen_cen sensor = ceber_nen(0); } 
+minui mi {  }
+cor mi {  }

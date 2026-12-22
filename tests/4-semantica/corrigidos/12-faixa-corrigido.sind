@@ -1,0 +1,6 @@
+// @etapa: semantica
+// @objetivo: faixa corrigido
+// @esperado: OK
+gwaith mi {  } 
+minui mi {  }
+cor mi { nedia_min x = 254 + 1; }

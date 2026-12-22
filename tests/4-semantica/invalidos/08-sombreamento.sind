@@ -1,0 +1,7 @@
+// @etapa: semantica
+// @objetivo: sombreamento
+// @codigo: N-SOMBRA
+// @esperado: ERRO-SEMANTICO 5:57
+gwaith mi {  } nedia x = 1; curu pen teste() mi { nedia x = 2; }
+minui mi {  }
+cor mi {  }

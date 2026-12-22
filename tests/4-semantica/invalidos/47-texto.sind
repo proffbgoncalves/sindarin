@@ -1,0 +1,8 @@
+// @etapa: semantica
+// @objetivo: texto
+// @codigo: D-TIPO
+// @esperado: ERRO-SEMANTICO 8:10
+gwaith mi {  }
+
+minui mi {  }
+cor mi { peth x="oi"; }

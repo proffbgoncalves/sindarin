@@ -1,0 +1,7 @@
+// @etapa: semantica
+// @objetivo: correção de 48-arredondamento
+// @esperado: OK
+gwaith mi {  }
+
+minui mi {  }
+cor mi { nedia x=nedia(2147483520.0); }

@@ -1,0 +1,8 @@
+// @etapa: semantica
+// @objetivo: resto real
+// @codigo: E-OPERADOR
+// @esperado: ERRO-SEMANTICO 8:22
+gwaith mi {  }
+
+minui mi {  }
+cor mi { nen x = 5.0 % 2.0; }

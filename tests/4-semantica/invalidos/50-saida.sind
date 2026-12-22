@@ -1,0 +1,8 @@
+// @etapa: semantica
+// @objetivo: saida
+// @codigo: P-INICIAL
+// @esperado: ERRO-SEMANTICO 5:13
+gwaith mi { ceber_caro led = ceber(3); }
+
+minui mi {  }
+cor mi {  }

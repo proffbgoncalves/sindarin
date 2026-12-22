@@ -1,0 +1,8 @@
+// @etapa: semantica
+// @objetivo: baud
+// @codigo: S-TAXA
+// @esperado: ERRO-SEMANTICO 7:23
+gwaith mi {  }
+
+minui mi { minui_peth 300; }
+cor mi {  }

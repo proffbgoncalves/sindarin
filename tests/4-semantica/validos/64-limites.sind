@@ -1,0 +1,8 @@
+// @valores: x=4294967295,y=240,z=1,meio=500
+// @etapa: semantica
+// @objetivo: limites
+// @esperado: OK
+gwaith mi {  }
+
+minui mi {  }
+cor mi { sador nedia_min<32> x=65535*65537; sador nedia_min y=û_min<8>(15); sador nedia_min z=rhûn_min<8>(128,7); sador aur meio=aur(1,2); }

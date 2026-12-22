@@ -1,0 +1,7 @@
+// @etapa: semantica
+// @objetivo: correção de 51-uart
+// @esperado: OK
+gwaith mi { ceber_cen botao = ceber(2); }
+
+minui mi { minui_peth 9600; }
+cor mi {  }

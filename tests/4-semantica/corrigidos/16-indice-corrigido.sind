@@ -1,0 +1,6 @@
+// @etapa: semantica
+// @objetivo: indice corrigido
+// @esperado: OK
+gwaith mi {  } 
+minui mi {  }
+cor mi { [nedia; 1] v = [1]; nedia x = v[0]; }

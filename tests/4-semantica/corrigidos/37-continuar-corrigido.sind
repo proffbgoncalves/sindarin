@@ -1,0 +1,7 @@
+// @etapa: semantica
+// @objetivo: correção de 37-continuar
+// @esperado: OK
+gwaith mi {  }
+
+minui mi {  }
+cor mi { cor_nedia 2 mi { cor_minui; } }

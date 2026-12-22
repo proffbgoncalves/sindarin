@@ -1,0 +1,8 @@
+// @etapa: semantica
+// @objetivo: real logico
+// @codigo: E-TIPO
+// @esperado: ERRO-SEMANTICO 8:18
+gwaith mi {  }
+
+minui mi {  }
+cor mi { maer_an 1.0 mi {} }

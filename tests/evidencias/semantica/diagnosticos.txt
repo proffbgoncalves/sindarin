@@ -1,0 +1,58 @@
+tests/4-semantica/invalidos/06-nome-ausente.sind:7:10: erro semântico: N-NOME nome não declarado: contador
+tests/4-semantica/invalidos/07-duplicidade-nfc.sind:7:32: erro semântico: N-DUP nome já visível: café (linha 7)
+tests/4-semantica/invalidos/08-sombreamento.sind:5:57: erro semântico: N-SOMBRA nome já visível: x (linha 5)
+tests/4-semantica/invalidos/09-constante.sind:7:29: erro semântico: D-ESCRITA destino imutável: x
+tests/4-semantica/invalidos/10-tipo.sind:7:20: erro semântico: E-TIPO esperado nedia<32>, encontrado maer_peth
+tests/4-semantica/invalidos/11-largura.sind:7:20: erro semântico: I-WIDTH largura deve ser 8, 16 ou 32
+tests/4-semantica/invalidos/12-faixa.sind:7:28: erro semântico: I-RANGE valor 256 fora da faixa de nedia_min<8>
+tests/4-semantica/invalidos/13-condicao.sind:7:18: erro semântico: E-TIPO esperado maer_peth, encontrado nedia<32>
+tests/4-semantica/invalidos/14-controle.sind:7:10: erro semântico: C-LACO comando fora de laço explícito
+tests/4-semantica/invalidos/15-comprimento.sind:7:25: erro semântico: V-TAM esperados 3 elementos
+tests/4-semantica/invalidos/16-indice.sind:7:40: erro semântico: V-INDEX índice fora de 0..0
+tests/4-semantica/invalidos/17-pino.sind:5:59: erro semântico: P-CONFLITO pino físico D54 ocupado ou reservado
+tests/4-semantica/invalidos/18-serial.sind:6:25: erro semântico: S-INICIO minui_peth deve ocorrer uma vez no início de minui
+tests/4-semantica/invalidos/19-aridade.sind:7:15: erro semântico: F-ARIDADE esperados 2 argumentos, recebidos 1
+tests/4-semantica/invalidos/20-retorno.sind:5:27: erro semântico: F-FLUXO falta retorno em algum caminho
+tests/4-semantica/invalidos/21-recursao.sind:5:76: erro semântico: F-CICLO recursão por um
+tests/4-semantica/invalidos/22-selecao.sind:7:60: erro semântico: C-DUP caso duplicado: 2
+tests/4-semantica/invalidos/23-duracao.sind:7:23: erro semântico: T-RANGE duração deve ter milissegundos inteiros e denominador positivo
+tests/4-semantica/invalidos/24-divisão-real.sind:8:22: erro semântico: F-ZERO divisão real por zero
+tests/4-semantica/invalidos/25-infinito.sind:8:18: erro semântico: F-RANGE resultado não finito
+tests/4-semantica/invalidos/26-curto-estatico.sind:8:36: erro semântico: I-ZERO divisor inteiro zero
+tests/4-semantica/invalidos/27-byte-real.sind:8:24: erro semântico: I-RANGE valor 256 fora da faixa de nedia_min<8>
+tests/4-semantica/invalidos/28-deslocamento.sind:8:24: erro semântico: I-RANGE valor 256 fora da faixa de nedia_min<8>
+tests/4-semantica/invalidos/29-contagem.sind:8:24: erro semântico: B-SHIFT contagem fora da largura
+tests/4-semantica/invalidos/30-produto.sind:8:39: erro semântico: I-RANGE valor 18446744065119617025 fora da faixa de nedia_min<32>
+tests/4-semantica/invalidos/31-resto-minimo.sind:8:28: erro semântico: I-RANGE mínimo com sinal e divisor -1
+tests/4-semantica/invalidos/32-resto-real.sind:8:22: erro semântico: E-OPERADOR resto exige inteiros
+tests/4-semantica/invalidos/33-vazio.sind:8:10: erro semântico: D-TIPO declaração inválida de pen
+tests/4-semantica/invalidos/34-lista-vazia.sind:8:24: erro semântico: V-TAM esperados 1 elementos
+tests/4-semantica/invalidos/35-repeticao.sind:8:20: erro semântico: R-COUNT contagem negativa
+tests/4-semantica/invalidos/36-leitura.sind:8:28: erro semântico: D-CONST esperada expressão constante
+tests/4-semantica/invalidos/37-continuar.sind:8:10: erro semântico: C-LACO comando fora de laço explícito
+tests/4-semantica/invalidos/38-negativo.sind:8:43: erro semântico: V-INDEX índice fora de 0..2
+tests/4-semantica/invalidos/39-mistura.sind:8:20: erro semântico: E-TIPO esperado nedia<32>, encontrado nen
+tests/4-semantica/invalidos/40-largura.sind:8:20: erro semântico: E-TIPO esperado nedia<32>, encontrado nedia_min<8>
+tests/4-semantica/invalidos/41-tempo-negativo.sind:8:27: erro semântico: T-RANGE valor -500 fora da faixa de aur
+tests/4-semantica/invalidos/42-instante.sind:8:27: erro semântico: E-COMPARACAO comparação inválida para aur<hí>
+tests/4-semantica/invalidos/43-espera.sind:8:23: erro semântico: E-TIPO esperado aur, encontrado aur<hí>
+tests/4-semantica/invalidos/44-escopo.sind:8:45: erro semântico: N-NOME nome não declarado: k
+tests/4-semantica/invalidos/45-vetor-constante.sind:8:33: erro semântico: D-ESCRITA destino imutável: v
+tests/4-semantica/invalidos/46-real-logico.sind:8:18: erro semântico: E-TIPO esperado maer_peth, encontrado nen
+tests/4-semantica/invalidos/47-texto.sind:8:10: erro semântico: D-TIPO declaração inválida de peth
+tests/4-semantica/invalidos/48-arredondamento.sind:8:18: erro semântico: I-RANGE valor 2147483648 fora da faixa de nedia<32>
+tests/4-semantica/invalidos/49-pwm22.sind:5:30: erro semântico: P-PWM pino sem PWM
+tests/4-semantica/invalidos/50-saida.sind:5:13: erro semântico: P-INICIAL somente saídas exigem valor inicial
+tests/4-semantica/invalidos/51-uart.sind:5:31: erro semântico: P-CONFLITO pino físico D0 ocupado ou reservado
+tests/4-semantica/invalidos/52-pendente.sind:7:14: erro semântico: T-LEITURA instante ainda não inicializado
+tests/4-semantica/invalidos/53-opcional.sind:6:1: erro semântico: D-TIPO declaração inválida de cen_min
+tests/4-semantica/invalidos/54-laco-chamador.sind:6:21: erro semântico: C-LACO comando fora de laço explícito
+tests/4-semantica/invalidos/55-serial-oculta.sind:6:31: erro semântico: S-INICIO minui_peth deve ocorrer uma vez no início de minui
+tests/4-semantica/invalidos/56-entrada.sind:8:18: erro semântico: E-TIPO esperado ceber_caro, encontrado ceber_cen
+tests/4-semantica/invalidos/57-nivel.sind:8:33: erro semântico: E-TIPO esperado calad_gwath, encontrado maer_peth
+tests/4-semantica/invalidos/58-retorno-logico.sind:6:36: erro semântico: E-TIPO esperado nedia_min<8>, encontrado maer_peth
+tests/4-semantica/invalidos/59-recursao-direta.sind:6:26: erro semântico: F-CICLO recursão por rec
+tests/4-semantica/invalidos/60-procedimento.sind:8:18: erro semântico: F-VAZIO procedimento não produz valor
+tests/4-semantica/invalidos/61-baud.sind:7:23: erro semântico: S-TAXA taxa serial inválida
+tests/4-semantica/invalidos/62-inicial-aberto.sind:5:63: erro semântico: P-INICIAL esperada expressão constante fechada
+tests/4-semantica/invalidos/63-chamada-precoce.sind:7:14: erro semântico: T-INICIO chamada durante inicialização de instantes

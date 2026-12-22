@@ -1,0 +1,7 @@
+// @etapa: semantica
+// @objetivo: correção de 46-real-logico
+// @esperado: OK
+gwaith mi {  }
+
+minui mi {  }
+cor mi { maer_an 1.0 == 1.0 mi {} }

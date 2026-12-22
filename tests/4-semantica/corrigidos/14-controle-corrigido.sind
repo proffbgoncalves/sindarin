@@ -1,0 +1,6 @@
+// @etapa: semantica
+// @objetivo: controle corrigido
+// @esperado: OK
+gwaith mi {  } 
+minui mi {  }
+cor mi { cor_maer maer mi { methed; } }

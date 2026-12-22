@@ -1,0 +1,7 @@
+// @etapa: semantica
+// @objetivo: nome ausente
+// @codigo: N-NOME
+// @esperado: ERRO-SEMANTICO 7:10
+gwaith mi {  } 
+minui mi {  }
+cor mi { contador = 1; }

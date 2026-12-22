@@ -1,0 +1,8 @@
+// @etapa: semantica
+// @objetivo: repeticao
+// @codigo: R-COUNT
+// @esperado: ERRO-SEMANTICO 8:20
+gwaith mi {  }
+
+minui mi {  }
+cor mi { cor_nedia -1 mi {} }

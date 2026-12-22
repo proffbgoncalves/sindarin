@@ -1,0 +1,7 @@
+// @etapa: semantica
+// @objetivo: correção de 42-instante
+// @esperado: OK
+gwaith mi {  }
+
+minui mi {  }
+cor mi { maer_peth x = hí - hí == aur(0,1); }

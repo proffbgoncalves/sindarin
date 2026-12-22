@@ -1,0 +1,7 @@
+// @etapa: semantica
+// @objetivo: correção de 58-retorno-logico
+// @esperado: OK
+gwaith mi {  }
+curu nedia_min obter() mi { dandol 1; }
+minui mi {  }
+cor mi {  }

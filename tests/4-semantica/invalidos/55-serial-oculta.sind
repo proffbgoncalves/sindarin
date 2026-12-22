@@ -1,0 +1,8 @@
+// @etapa: semantica
+// @objetivo: serial oculta
+// @codigo: S-INICIO
+// @esperado: ERRO-SEMANTICO 6:31
+gwaith mi {  }
+curu pen imprimir() mi { caro pedo 1; }
+minui mi {  }
+cor mi {  }

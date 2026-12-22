@@ -1,0 +1,8 @@
+// @etapa: semantica
+// @objetivo: nivel
+// @codigo: E-TIPO
+// @esperado: ERRO-SEMANTICO 8:33
+gwaith mi { ceber_caro led=ceber(13):gwath; }
+
+minui mi {  }
+cor mi { caro an led caro_calad maer; }

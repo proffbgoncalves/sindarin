@@ -1,0 +1,8 @@
+// @etapa: semantica
+// @objetivo: negativo
+// @codigo: V-INDEX
+// @esperado: ERRO-SEMANTICO 8:43
+gwaith mi {  }
+
+minui mi {  }
+cor mi { [nedia;3] v = [1,2,3]; nedia x = v[-1]; }

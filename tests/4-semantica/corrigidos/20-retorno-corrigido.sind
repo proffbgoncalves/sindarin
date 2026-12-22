@@ -1,0 +1,6 @@
+// @etapa: semantica
+// @objetivo: retorno corrigido
+// @esperado: OK
+gwaith mi {  } curu nedia obter() mi { maer_an maer mi { dandol 1; } dandol 0; }
+minui mi {  }
+cor mi {  }

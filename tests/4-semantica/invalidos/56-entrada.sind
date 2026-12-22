@@ -1,0 +1,8 @@
+// @etapa: semantica
+// @objetivo: entrada
+// @codigo: E-TIPO
+// @esperado: ERRO-SEMANTICO 8:18
+gwaith mi { ceber_cen botao=ceber(2); }
+
+minui mi {  }
+cor mi { caro an botao caro_calad calad; }

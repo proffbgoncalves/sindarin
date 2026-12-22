@@ -1,0 +1,8 @@
+// @etapa: semantica
+// @objetivo: pendente
+// @codigo: T-LEITURA
+// @esperado: ERRO-SEMANTICO 7:14
+gwaith mi {  }
+aur<hí> x; aur<hí> y;
+minui mi { x=y; y=hí; }
+cor mi {  }

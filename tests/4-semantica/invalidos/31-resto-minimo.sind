@@ -1,0 +1,8 @@
+// @etapa: semantica
+// @objetivo: resto minimo
+// @codigo: I-RANGE
+// @esperado: ERRO-SEMANTICO 8:28
+gwaith mi {  }
+
+minui mi {  }
+cor mi { nedia<8> x = -128 % -1; }

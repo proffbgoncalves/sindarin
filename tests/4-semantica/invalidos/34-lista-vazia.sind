@@ -1,0 +1,8 @@
+// @etapa: semantica
+// @objetivo: lista vazia
+// @codigo: V-TAM
+// @esperado: ERRO-SEMANTICO 8:24
+gwaith mi {  }
+
+minui mi {  }
+cor mi { [nedia;1] x = []; }

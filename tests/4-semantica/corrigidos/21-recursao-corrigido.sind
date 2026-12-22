@@ -1,0 +1,6 @@
+// @etapa: semantica
+// @objetivo: recursao corrigido
+// @esperado: OK
+gwaith mi {  } curu pen um() mi { caro dois(); } curu pen dois() mi { dandol; }
+minui mi {  }
+cor mi {  }

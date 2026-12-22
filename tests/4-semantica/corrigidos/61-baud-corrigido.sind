@@ -1,0 +1,7 @@
+// @etapa: semantica
+// @objetivo: correção de 61-baud
+// @esperado: OK
+gwaith mi {  }
+
+minui mi { minui_peth 9600; }
+cor mi {  }

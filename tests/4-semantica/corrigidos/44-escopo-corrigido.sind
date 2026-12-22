@@ -1,0 +1,7 @@
+// @etapa: semantica
+// @objetivo: correção de 44-escopo
+// @esperado: OK
+gwaith mi {  }
+
+minui mi {  }
+cor mi { cor_pad(nedia k=0;k<1;k=k+1) mi {} nedia k=1; }

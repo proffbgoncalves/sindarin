@@ -1,0 +1,6 @@
+// @etapa: semantica
+// @objetivo: instante
+// @esperado: OK
+gwaith mi {  } aur<hí> inicio;
+minui mi { inicio = hí; }
+cor mi {  }

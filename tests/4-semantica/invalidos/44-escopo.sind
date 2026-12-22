@@ -1,0 +1,8 @@
+// @etapa: semantica
+// @objetivo: escopo
+// @codigo: N-NOME
+// @esperado: ERRO-SEMANTICO 8:45
+gwaith mi {  }
+
+minui mi {  }
+cor mi { cor_pad(nedia k=0;k<1;k=k+1) mi {} k=1; }

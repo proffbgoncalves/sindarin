@@ -1,0 +1,8 @@
+// @etapa: semantica
+// @objetivo: curto estatico
+// @codigo: I-ZERO
+// @esperado: ERRO-SEMANTICO 8:36
+gwaith mi {  }
+
+minui mi {  }
+cor mi { maer_peth x = û_maer a (1 / 0 == 1); }

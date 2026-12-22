@@ -1,0 +1,8 @@
+// @etapa: semantica
+// @objetivo: inicial aberto
+// @codigo: P-INICIAL
+// @esperado: ERRO-SEMANTICO 5:63
+gwaith mi { ceber_cen chave=ceber(4); ceber_caro led=ceber(3):cen_calad chave; }
+
+minui mi {  }
+cor mi {  }
