@@ -1,0 +1,11 @@
+// @etapa: ir
+// @objetivo: atualizacao
+gwaith mi {}
+nedia contador = 0;
+curu pen avancar() mi { contador = contador + 1; }
+minui mi {}
+cor mi {
+  cor_pad (contador = 0; contador < 3; caro avancar()) mi {
+    cor_minui;
+  }
+}

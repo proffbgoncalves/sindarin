@@ -1,0 +1,15 @@
+// @etapa: ir
+// @objetivo: capacidades
+gwaith mi {
+  ceber_calad botao = ceber(2);
+  ceber_caro led = ceber(13) : gwath;
+  nen_caro motor = ceber(44) : 0;
+}
+curu pen aplicar(ceber_caro saida, calad_gwath nivel) mi {
+  caro an saida caro_calad nivel;
+}
+minui mi {}
+cor mi {
+  caro aplicar(led, cen_calad botao);
+  caro an motor caro_nen 128;
+}

@@ -1,0 +1,23 @@
+// @etapa: ir
+// @objetivo: ordem
+gwaith mi {}
+[nedia; 2] dados = [10, 20];
+curu nedia mudar() mi {
+  dados[0] = 99;
+  dandol 1;
+}
+curu [nedia; 2] combinar([nedia; 2] copia, nedia extra) mi {
+  copia[1] = copia[0] + extra;
+  dandol copia;
+}
+curu maer_peth ler() mi {
+  maer_an cen an byteLido mi { dandol byteLido == 1; }
+  dandol û_maer;
+}
+minui mi { minui_peth 9600; }
+cor mi {
+  [nedia; 2] resultado = combinar(dados, mudar());
+  maer_peth teste = û_maer a ler();
+  maer_peth outro = maer egor ler();
+  resultado[mudar()] = mudar() + 2;
+}

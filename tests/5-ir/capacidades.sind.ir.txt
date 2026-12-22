@@ -1,0 +1,24 @@
+globais:
+configuracao:
+  configurar s1(botao) ceber_calad D2  @4:3
+  configurar s2(led) ceber_caro D13 inicial=gwath  @5:3
+  configurar s3(motor) nen_caro D44 inicial=0  @6:3
+  executar minui uma_vez  @3:1
+  executar cor repetir  @3:1
+funcao s4(aplicar) -> pen:
+  referencia s5(saida) : ceber_caro  @8:18
+  parametro_valor s6(nivel) : calad_gwath  @8:36
+  t1 : calad_gwath = ler s6(nivel)  @9:28
+  EscritaDigital s5(saida) t1  @9:8
+  retornar  @8:1
+  fim_funcao  @8:1
+minui:
+  retornar  @11:1
+  fim_funcao  @11:1
+cor:
+  t2 : calad_gwath = LerDigital s1(botao)  @13:21
+  chamar s4(aplicar)(&s2(led), t2)  @13:8
+  t3 : nedia_min<8> = literal 128  @14:26
+  EscritaPWM s3(motor) t3  @14:8
+  retornar  @12:1
+  fim_funcao  @12:1

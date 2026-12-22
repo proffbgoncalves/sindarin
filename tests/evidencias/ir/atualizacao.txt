@@ -1,0 +1,33 @@
+globais:
+  Global s2(contador) : nedia<32>  @4:1
+  t1 : nedia<32> = literal 0  @4:18
+  guardar s2(contador) <- t1  @4:1
+configuracao:
+  executar minui uma_vez  @3:1
+  executar cor repetir  @3:1
+funcao s1(avancar) -> pen:
+  t2 : nedia<32> = ler s2(contador)  @5:36
+  t3 : nedia<32> = literal 1  @5:47
+  verificar I-RANGE + t2 t3 em nedia<32>  @5:45
+  t4 : nedia<32> = + t2 t3  @5:45
+  guardar s2(contador) <- t4  @5:34
+  retornar  @5:1
+  fim_funcao  @5:1
+minui:
+  retornar  @6:1
+  fim_funcao  @6:1
+cor:
+  t5 : nedia<32> = literal 0  @8:23
+  guardar s2(contador) <- t5  @8:21
+L1_teste:
+  t6 : nedia<32> = ler s2(contador)  @8:26
+  t7 : nedia<32> = literal 3  @8:37
+  t8 : maer_peth = < t6 t7  @8:35
+  se_falso t8 ir L2_fim_laco  @8:3
+  ir L3_atualizacao  @9:5
+L3_atualizacao:
+  chamar s1(avancar)()  @8:45
+  ir L1_teste  @8:3
+L2_fim_laco:
+  retornar  @7:1
+  fim_funcao  @7:1
