@@ -1,0 +1,8 @@
+// @objetivo: cabecalho incompleto
+// @etapa: ast
+// @forma: Programa(Recursos,Inicializacao(Bloco),Ciclo(Bloco(Para(Passo(Atribuicao(Nome:x,Inteiro:1)),Bloco))))
+gwaith mi {}
+minui mi {}
+cor mi {
+    cor_pad (;;x = 1) mi {}
+}

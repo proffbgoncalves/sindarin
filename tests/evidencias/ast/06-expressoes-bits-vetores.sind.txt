@@ -1,0 +1,207 @@
+Programa @4:1
+  Recursos @4:1
+    Recurso @5:5
+      Capacidade ceber_cen @5:5
+      Nome botao @5:15
+      Pino ceber @5:23
+        Inteiro 2 @5:29
+    Recurso @6:5
+      Capacidade nen_cen @6:5
+      Nome sensor @6:13
+      Pino ceber_nen @6:22
+        Inteiro 0 @6:32
+  Global @8:1
+    Tipo aur @8:1
+      Instante hí @8:5
+    Nome instanteInicial @8:9
+  Constante @9:1
+    TipoVetor @9:7
+      Tipo nedia_min @9:8
+      Inteiro 3 @9:19
+    Nome primos @9:22
+    Lista @9:31
+      Argumentos @9:32
+        Inteiro 2 @9:32
+        Inteiro 3 @9:35
+        Inteiro 5 @9:38
+  Global @10:1
+    Tipo nedia_min @10:1
+      Largura 16 @10:11
+    Nome limite @10:15
+    Inteiro 1000 @10:24
+  Funcao @11:1
+    Tipo nedia_min @11:6
+      Largura 16 @11:16
+    Nome calcular @11:20
+    Parametros @11:29
+      Parametro @11:29
+        Tipo nedia_min @11:29
+          Largura 16 @11:39
+        Nome x1 @11:43
+      Parametro @11:47
+        Tipo nedia_min @11:47
+          Largura 16 @11:57
+        Nome y1 @11:61
+    Bloco @11:68
+      Retorno @12:5
+        Binaria - @12:32
+          Binaria + @12:19
+            Binaria * @12:15
+              Nome x1 @12:12
+              Inteiro 2 @12:17
+            Binaria % @12:28
+              Binaria / @12:24
+                Nome y1 @12:21
+                Inteiro 4 @12:26
+              Inteiro 3 @12:30
+          Inteiro 1 @12:34
+  Inicializacao @14:1
+    Bloco @14:10
+      IniciarSerial @15:5
+        Inteiro 9600 @15:16
+      Atribuicao @16:21
+        Nome instanteInicial @16:5
+        Relogio @16:23
+  Ciclo @18:1
+    Bloco @18:8
+      Local @19:5
+        Tipo nedia @19:5
+        Nome contador @19:11
+        Binaria + @19:25
+          Inteiro 10 @19:22
+          Binaria * @19:29
+            Inteiro 5 @19:27
+            Inteiro 2 @19:31
+      Local @20:5
+        Tipo maer_peth @20:5
+        Nome ok @20:15
+        Binaria egor @20:49
+          Binaria a @20:33
+            Binaria > @20:29
+              Nome contador @20:20
+              Inteiro 0 @20:31
+            Binaria < @20:44
+              Nome contador @20:35
+              Inteiro 20 @20:46
+          Binaria == @20:65
+            Unaria û @20:54
+              Nome contador @20:56
+            Inteiro 3 @20:68
+      Atribuicao @21:8
+        Nome ok @21:5
+        Unaria û @21:10
+          Nome ok @21:12
+      Local @22:5
+        Tipo nedia @22:5
+        Nome negativo @22:11
+        Unaria - @22:22
+          Unaria - @22:24
+            Nome contador @22:25
+      Local @23:5
+        Tipo nedia_min @23:5
+        Nome mascara @23:15
+        Bits a_min @23:25
+          Largura 8 @23:31
+          Inteiro 0xAC @23:34
+          Inteiro 0x0F @23:40
+      Local @24:5
+        Tipo nedia_min @24:5
+        Nome junto @24:15
+        Bits egor_min @24:23
+          Largura 8 @24:32
+          Nome mascara @24:35
+          Bits egor_pen @24:44
+            Largura 8 @24:53
+            Inteiro 0xAA @24:56
+            Inteiro 0x0F @24:62
+      Local @25:5
+        Tipo nedia_min @25:5
+        Nome inv @25:15
+        Bits û_min @25:21
+          Largura 8 @25:27
+          Inteiro 0x0F @25:30
+      Local @26:5
+        Tipo nedia_min @26:5
+        Nome esq @26:15
+        Bits dûn_min @26:21
+          Largura 8 @26:29
+          Inteiro 1 @26:32
+          Inteiro 3 @26:35
+      Local @27:5
+        Tipo nedia_min @27:5
+        Nome dir @27:15
+        Bits rhûn_min @27:21
+          Largura 8 @27:30
+          Inteiro 0x80 @27:33
+          Inteiro 7 @27:39
+      Local @28:5
+        TipoVetor @28:5
+          Tipo nedia_min @28:6
+          Inteiro 3 @28:17
+        Nome valores @28:20
+        Lista @28:30
+          Argumentos @28:31
+            Inteiro 10 @28:31
+            Inteiro 20 @28:35
+            Inteiro 30 @28:39
+      Atribuicao @29:16
+        Acesso @29:5
+          Nome valores @29:5
+          Inteiro 0 @29:13
+        Inteiro 15 @29:18
+      Atribuicao @30:27
+        Acesso @30:5
+          Nome valores @30:5
+          Binaria - @30:22
+            Nome contador @30:13
+            Inteiro 8 @30:24
+        Binaria + @30:40
+          Acesso @30:29
+            Nome valores @30:29
+            Inteiro 1 @30:37
+          Acesso @30:42
+            Nome primos @30:42
+            Inteiro 2 @30:49
+      Local @31:5
+        Tipo aur @31:5
+        Nome espera @31:9
+        Duracao @31:18
+          Inteiro 1 @31:22
+          Inteiro 2 @31:25
+      Local @32:5
+        Tipo aur @32:5
+        Nome decorrido @32:9
+        Binaria - @32:24
+          Relogio @32:21
+          Nome instanteInicial @32:26
+      Local @33:5
+        Tipo calad_gwath @33:5
+        Nome nivel @33:17
+        LerDigital @33:25
+          Nome botao @33:35
+      Local @34:5
+        Tipo nedia_min @34:5
+          Largura 16 @34:15
+        Nome amostra @34:19
+        LerAnalogico @34:29
+          Nome sensor @34:37
+      Local @35:5
+        Tipo nedia_min @35:5
+        Nome porcento @35:15
+        Conversao nedia_min @35:26
+          Binaria / @35:44
+            Nome amostra @35:36
+            Inteiro 4 @35:46
+      Local @36:5
+        Tipo nen @36:5
+        Nome media @36:9
+        Binaria / @36:31
+          Conversao nen @36:17
+            Nome contador @36:21
+          Real 2.0 @36:33
+      ImprimirLinha @37:10
+        Acesso @37:20
+          Nome valores @37:20
+          Inteiro 1 @37:28
+      Esperar @38:10
+        Nome espera @38:18

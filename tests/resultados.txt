@@ -433,5 +433,55 @@
     objetivo : A posição da inicialização serial será rejeitada na etapa semântica (22.8).
     esperado : OK
     observado: OK (20 tokens)
+[PASSOU] tests/3-ast/01-precedencia.sind
+    etapa    : ast
+    objetivo : precedencia
+    esperado : Programa(Recursos,Inicializacao(Bloco),Ciclo(Bloco(Atribuicao(Nome:x,Binaria:+(Inteiro:2,Binaria:*(Inteiro:3,Inteiro:4)))))) | Binaria * @8:15
+    observado: Programa(Recursos,Inicializacao(Bloco),Ciclo(Bloco(Atribuicao(Nome:x,Binaria:+(Inteiro:2,Binaria:*(Inteiro:3,Inteiro:4)))))) | Binaria * @8:15
+[PASSOU] tests/3-ast/02-laco-e-comandos.sind
+    etapa    : ast
+    objetivo : laco e comandos
+    esperado : Programa(Recursos,Inicializacao(Bloco),Ciclo(Bloco(Repetir(Inteiro:2,Bloco(Atribuicao(Nome:x,Inteiro:1),Continuar))))) | Continuar @8:29
+    observado: Programa(Recursos,Inicializacao(Bloco),Ciclo(Bloco(Repetir(Inteiro:2,Bloco(Atribuicao(Nome:x,Inteiro:1),Continuar))))) | Continuar @8:29
+[PASSOU] tests/3-ast/03-funcao-com-chamada.sind
+    etapa    : ast
+    objetivo : funcao com chamada
+    esperado : Programa(Recursos,Funcao(Tipo:nedia,Nome:dobro,Parametros(Parametro(Tipo:nedia,Nome:x)),Bloco(Retorno(Binaria:*(Nome:x,Inteiro:2)))),Inicializacao(Bloco),Ciclo(Bloco(Atribuicao(Nome:x,Chamada(Nome:dobro,Argumentos(Inteiro:4)))))) | Chamada @9:9
+    observado: Programa(Recursos,Funcao(Tipo:nedia,Nome:dobro,Parametros(Parametro(Tipo:nedia,Nome:x)),Bloco(Retorno(Binaria:*(Nome:x,Inteiro:2)))),Inicializacao(Bloco),Ciclo(Bloco(Atribuicao(Nome:x,Chamada(Nome:dobro,Argumentos(Inteiro:4)))))) | Chamada @9:9
+[PASSOU] tests/3-ast/04-associacao-esquerda.sind
+    etapa    : ast
+    objetivo : associacao esquerda
+    esperado : Programa(Recursos,Inicializacao(Bloco),Ciclo(Bloco(Atribuicao(Nome:x,Binaria:-(Binaria:-(Inteiro:8,Inteiro:4),Inteiro:1)))))
+    observado: Programa(Recursos,Inicializacao(Bloco),Ciclo(Bloco(Atribuicao(Nome:x,Binaria:-(Binaria:-(Inteiro:8,Inteiro:4),Inteiro:1)))))
+[PASSOU] tests/3-ast/05-parenteses.sind
+    etapa    : ast
+    objetivo : parenteses
+    esperado : Programa(Recursos,Inicializacao(Bloco),Ciclo(Bloco(Atribuicao(Nome:x,Binaria:*(Binaria:+(Inteiro:2,Inteiro:3),Inteiro:4)))))
+    observado: Programa(Recursos,Inicializacao(Bloco),Ciclo(Bloco(Atribuicao(Nome:x,Binaria:*(Binaria:+(Inteiro:2,Inteiro:3),Inteiro:4)))))
+[PASSOU] tests/3-ast/06-cabecalho-incompleto.sind
+    etapa    : ast
+    objetivo : cabecalho incompleto
+    esperado : Programa(Recursos,Inicializacao(Bloco),Ciclo(Bloco(Para(Passo(Atribuicao(Nome:x,Inteiro:1)),Bloco))))
+    observado: Programa(Recursos,Inicializacao(Bloco),Ciclo(Bloco(Para(Passo(Atribuicao(Nome:x,Inteiro:1)),Bloco))))
+[PASSOU] tests/3-ast/07-vetor.sind
+    etapa    : ast
+    objetivo : vetor
+    esperado : Programa(Recursos,Inicializacao(Bloco),Ciclo(Bloco(Atribuicao(Acesso(Nome:v,Nome:i),Acesso(Nome:v,Inteiro:0)))))
+    observado: Programa(Recursos,Inicializacao(Bloco),Ciclo(Bloco(Atribuicao(Acesso(Nome:v,Nome:i),Acesso(Nome:v,Inteiro:0)))))
+[PASSOU] tests/3-ast/08-leitura-e-presenca.sind
+    etapa    : ast
+    objetivo : leitura e presenca
+    esperado : Programa(Recursos,Inicializacao(Bloco),Ciclo(Bloco(Se(LerSerial,Presenca(Nome:dado),Bloco,Senao(Bloco)))))
+    observado: Programa(Recursos,Inicializacao(Bloco),Ciclo(Bloco(Se(LerSerial,Presenca(Nome:dado),Bloco,Senao(Bloco)))))
+[PASSOU] tests/3-ast/09-logica.sind
+    etapa    : ast
+    objetivo : logica
+    esperado : Programa(Recursos,Inicializacao(Bloco),Ciclo(Bloco(Atribuicao(Nome:x,Binaria:egor(Unaria:û(Unaria:û(Logico:maer)),Binaria:a(Logico:maer,Logico:û_maer))))))
+    observado: Programa(Recursos,Inicializacao(Bloco),Ciclo(Bloco(Atribuicao(Nome:x,Binaria:egor(Unaria:û(Unaria:û(Logico:maer)),Binaria:a(Logico:maer,Logico:û_maer))))))
+[PASSOU] tests/3-ast/10-string-NFD-e-coluna.sind
+    etapa    : ast
+    objetivo : string NFD e coluna
+    esperado : Programa(Recursos,Inicializacao(Bloco),Ciclo(Bloco(Atribuicao(Nome:𐐀,Texto:"hí")))) | Texto "hí" @8:9
+    observado: Programa(Recursos,Inicializacao(Bloco),Ciclo(Bloco(Atribuicao(Nome:𐐀,Texto:"hí")))) | Texto "hí" @8:9
 
-RESUMO: 87 de 87 testes passaram.
+RESUMO: 97 de 97 testes passaram.

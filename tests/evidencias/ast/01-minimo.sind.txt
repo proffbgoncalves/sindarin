@@ -1,0 +1,6 @@
+Programa @4:1
+  Recursos @4:1
+  Inicializacao @5:1
+    Bloco @5:10
+  Ciclo @6:1
+    Bloco @6:8

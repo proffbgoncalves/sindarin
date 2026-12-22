@@ -1,0 +1,132 @@
+Programa @4:1
+  Recursos @4:1
+    Recurso @5:3
+      Capacidade ceber_caro @5:3
+      Nome led @5:14
+      Pino ceber @5:20
+        Inteiro 13 @5:26
+      Nivel gwath @5:32
+  Constante @7:1
+    Tipo nedia_min @7:7
+    Nome limite @7:17
+    Inteiro 3 @7:26
+  Funcao @8:1
+    Tipo nedia_min @8:6
+    Nome somar @8:16
+    Parametros @8:22
+      Parametro @8:22
+        Tipo nedia_min @8:22
+        Nome primeiro @8:32
+      Parametro @8:42
+        Tipo nedia_min @8:42
+        Nome segundo @8:52
+    Bloco @8:64
+      Retorno @9:3
+        Binaria + @9:19
+          Nome primeiro @9:10
+          Nome segundo @9:21
+  Funcao @11:1
+    Tipo pen @11:6
+    Nome mostrar @11:10
+    Parametros @11:18
+      Parametro @11:18
+        Tipo nedia_min @11:18
+        Nome valor @11:28
+    Bloco @11:38
+      ImprimirLinha @12:8
+        Nome valor @12:18
+  Inicializacao @14:1
+    Bloco @14:10
+      IniciarSerial @15:3
+        Inteiro 9600 @15:14
+  Ciclo @17:1
+    Bloco @17:8
+      Local @18:3
+        TipoVetor @18:3
+          Tipo nedia_min @18:4
+          Inteiro 3 @18:15
+        Nome valores @18:18
+        Lista @18:28
+          Argumentos @18:29
+            Inteiro 1 @18:29
+            Inteiro 2 @18:32
+            Inteiro 3 @18:35
+      Para @19:3
+        Inicio @19:12
+          Local @19:12
+            Tipo nedia_min @19:12
+            Nome indice @19:22
+            Inteiro 0 @19:31
+        Condicao @20:5
+          Binaria < @20:12
+            Nome indice @20:5
+            Nome limite @20:14
+        Passo @21:5
+          Atribuicao @21:12
+            Nome indice @21:5
+            Binaria + @21:21
+              Nome indice @21:14
+              Inteiro 1 @21:23
+        Bloco @21:29
+          Se @22:5
+            Binaria == @22:20
+              Nome indice @22:13
+              Inteiro 1 @22:23
+            Bloco @22:28
+              Continuar @23:7
+          ChamadaComando @25:10
+            Chamada @25:10
+              Nome mostrar @25:10
+              Argumentos @25:18
+                Acesso @25:18
+                  Nome valores @25:18
+                  Nome indice @25:26
+      Local @27:3
+        Tipo nedia_min @27:3
+        Nome valor @27:13
+        Chamada @27:21
+          Nome somar @27:21
+          Argumentos @27:27
+            Inteiro 1 @27:27
+            Inteiro 1 @27:30
+      Selecao @28:3
+        Nome valor @28:13
+        Caso @29:5
+          Inteiro 2 @29:14
+          Bloco @29:19
+            EscritaDigital @30:12
+              Nome led @30:15
+              Nivel calad @30:30
+        Padrao @32:5
+          Bloco @32:16
+            EscritaDigital @33:12
+              Nome led @33:15
+              Nivel gwath @33:30
+      FacaEnquanto @36:3
+        Bloco @36:15
+          Atribuicao @37:11
+            Nome valor @37:5
+            Binaria - @37:19
+              Nome valor @37:13
+              Inteiro 1 @37:21
+        Binaria > @38:20
+          Nome valor @38:14
+          Inteiro 0 @38:22
+      Enquanto @39:3
+        Logico maer @39:12
+        Bloco @39:20
+          ChamadaComando @40:10
+            Chamada @40:10
+              Nome mostrar @40:10
+              Argumentos @40:18
+                Nome valor @40:18
+          Interromper @41:5
+      Repetir @43:3
+        Inteiro 2 @43:13
+        Bloco @43:18
+          ImprimirLinha @44:10
+            Texto "Ola" @44:20
+      Esperar @46:8
+        Duracao @46:16
+          Inteiro 1 @46:20
+          Inteiro 1 @46:23

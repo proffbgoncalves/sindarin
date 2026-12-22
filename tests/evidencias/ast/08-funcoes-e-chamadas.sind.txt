@@ -1,0 +1,158 @@
+Programa @4:1
+  Recursos @4:1
+    Recurso @5:5
+      Capacidade nen_caro @5:5
+      Nome motor @5:14
+      Pino ceber @5:22
+        Inteiro 3 @5:28
+      Inteiro 0 @5:33
+  Funcao @7:1
+    Tipo nedia_min @7:6
+    Nome somar @7:16
+    Parametros @7:22
+      Parametro @7:22
+        Tipo nedia_min @7:22
+        Nome primeiro @7:32
+      Parametro @7:42
+        Tipo nedia_min @7:42
+        Nome segundo @7:52
+    Bloco @7:64
+      Retorno @8:5
+        Binaria + @8:21
+          Nome primeiro @8:12
+          Nome segundo @8:23
+  Funcao @10:1
+    Tipo pen @10:6
+    Nome mostrar @10:10
+    Parametros @10:18
+      Parametro @10:18
+        Tipo nedia_min @10:18
+        Nome valor @10:28
+    Bloco @10:38
+      ImprimirLinha @11:10
+        Nome valor @11:20
+  Funcao @13:1
+    Tipo pen @13:6
+    Nome preparar @13:10
+    Bloco @13:24
+      Retorno @13:26
+  Funcao @14:1
+    Tipo maer_peth @14:6
+    Nome condicao @14:16
+    Bloco @14:30
+      Retorno @14:32
+        Logico maer @14:39
+  Funcao @15:1
+    Tipo pen @15:6
+    Nome avancar @15:10
+    Bloco @15:23
+  Funcao @16:1
+    Tipo pen @16:6
+    Nome ajustar @16:10
+    Parametros @16:18
+      Parametro @16:18
+        Capacidade nen_caro @16:18
+        Nome saida @16:27
+      Parametro @16:34
+        Tipo nedia_min @16:34
+        Nome intensidade @16:44
+    Bloco @16:60
+      EscritaPWM @17:10
+        Nome saida @17:13
+        Nome intensidade @17:28
+  Funcao @19:1
+    Tipo nedia_min @19:6
+    Nome somarVetor @19:16
+    Parametros @19:27
+      Parametro @19:27
+        TipoVetor @19:27
+          Tipo nedia_min @19:28
+          Inteiro 3 @19:39
+        Nome v @19:42
+    Bloco @19:48
+      Retorno @20:5
+        Binaria + @20:24
+          Binaria + @20:17
+            Acesso @20:12
+              Nome v @20:12
+              Inteiro 0 @20:14
+            Acesso @20:19
+              Nome v @20:19
+              Inteiro 1 @20:21
+          Acesso @20:26
+            Nome v @20:26
+            Inteiro 2 @20:28
+  Funcao @22:1
+    TipoVetor @22:6
+      Tipo nedia_min @22:7
+      Inteiro 3 @22:18
+    Nome dobrar @22:21
+    Parametros @22:28
+      Parametro @22:28
+        TipoVetor @22:28
+          Tipo nedia_min @22:29
+          Inteiro 3 @22:40
+        Nome v @22:43
+    Bloco @22:49
+      Retorno @23:5
+        Lista @23:12
+          Argumentos @23:13
+            Binaria * @23:18
+              Acesso @23:13
+                Nome v @23:13
+                Inteiro 0 @23:15
+              Inteiro 2 @23:20
+            Binaria * @23:28
+              Acesso @23:23
+                Nome v @23:23
+                Inteiro 1 @23:25
+              Inteiro 2 @23:30
+            Binaria * @23:38
+              Acesso @23:33
+                Nome v @23:33
+                Inteiro 2 @23:35
+              Inteiro 2 @23:40
+  Inicializacao @25:1
+    Bloco @25:10
+      IniciarSerial @26:5
+        Inteiro 9600 @26:16
+      Local @27:5
+        Tipo nedia_min @27:5
+        Nome resultado @27:15
+        Chamada @27:27
+          Nome somar @27:27
+          Argumentos @27:33
+            Inteiro 2 @27:33
+            Inteiro 3 @27:36
+      ChamadaComando @28:10
+        Chamada @28:10
+          Nome mostrar @28:10
+          Argumentos @28:18
+            Nome resultado @28:18
+      ChamadaComando @29:10
+        Chamada @29:10
+          Nome somar @29:10
+          Argumentos @29:16
+            Inteiro 2 @29:16
+            Inteiro 3 @29:19
+  Ciclo @31:1
+    Bloco @31:8
+      Para @32:5
+        Inicio @32:14
+          ChamadaComando @32:14
+            Chamada @32:19
+              Nome preparar @32:19
+        Condicao @32:31
+          Chamada @32:31
+            Nome condicao @32:31
+        Passo @32:43
+          ChamadaComando @32:43
+            Chamada @32:48
+              Nome avancar @32:48
+        Bloco @32:62
+          ChamadaComando @33:14
+            Chamada @33:14
+              Nome ajustar @33:14
+              Argumentos @33:22
+                Nome motor @33:22
+                Inteiro 128 @33:29

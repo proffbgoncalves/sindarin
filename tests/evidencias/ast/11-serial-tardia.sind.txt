@@ -1,0 +1,12 @@
+Programa @4:1
+  Recursos @4:1
+  Inicializacao @5:1
+    Bloco @5:10
+      Local @5:12
+        Tipo nedia @5:12
+        Nome x @5:18
+        Inteiro 1 @5:22
+      IniciarSerial @5:25
+        Inteiro 9600 @5:36
+  Ciclo @6:1
+    Bloco @6:8

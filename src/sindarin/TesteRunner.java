@@ -19,7 +19,7 @@ import org.antlr.v4.runtime.Token;
  * ESPERADO declarado no cabeçalho de cada arquivo (linhas "// @chave: valor"):
  *
  *   // @objetivo: o que o teste quer provar
- *   // @etapa:    lexer | parser                (lexer = só análise léxica)
+ *   // @etapa:    lexer | parser | ast                (lexer = só análise léxica)
  *   // @esperado: OK | ERRO-LEXICO L:C | ERRO-SINTATICO L:C
  *   // @tokens:   TIPO1 TIPO2 ...               (opcional; só etapa lexer com esperado OK)
  *
@@ -47,6 +47,7 @@ public final class TesteRunner {
             resultados.add(executar(p));
         }
 
+        if (arquivos.isEmpty()) throw new IOException("Nenhum teste .sind encontrado");
         int ok = 0;
         for (Resultado r : resultados) {
             out.println((r.passou() ? "[PASSOU] " : "[FALHOU] ") + r.arquivo());
@@ -76,16 +77,31 @@ public final class TesteRunner {
         String observado;
         List<Diagnostico> erros;
         Analisador.ResultadoLexico lex;
+        Analisador.ResultadoCompleto c = null;
         if (etapa.equals("lexer")) {
             lex = Analisador.analisarLexico(texto);
             erros = lex.erros();
         } else {
-            Analisador.ResultadoCompleto c = Analisador.analisar(texto);
+            c = Analisador.analisar(texto);
             lex = c.lexico();
             erros = c.erros();
         }
 
         boolean passou;
+        if (etapa.equals("ast") && erros.isEmpty()) {
+            NoAst raiz = ConstrutorAst.construir(c);
+            observado = forma(raiz);
+            String formaEsperada = cab.get("forma");
+            String posicao = cab.get("posicao");
+            boolean confere = observado.equals(formaEsperada);
+            if (posicao != null) {
+                boolean achou = raiz.exibir().lines().anyMatch(l -> l.strip().equals(posicao));
+                confere &= achou;
+                observado += achou ? " | " + posicao : " | posição divergente";
+                formaEsperada += " | " + posicao;
+            }
+            return new Resultado(arquivo, etapa, objetivo, formaEsperada, observado, confere);
+        }
         if (erros.isEmpty()) {
             List<String> tipos = new ArrayList<>();
             for (Token t : lex.tokens()) {
@@ -105,6 +121,13 @@ public final class TesteRunner {
             passou = esperado.equals(tipo + " " + d.linha() + ":" + d.coluna());
         }
         return new Resultado(arquivo, etapa, objetivo, esperado, observado, passou);
+    }
+
+    private static String forma(NoAst n) {
+        String rotulo = n.classe() + (n.texto().isEmpty() ? "" : ":" + n.texto());
+        if (n.filhos().isEmpty()) return rotulo;
+        return rotulo + n.filhos().stream().map(TesteRunner::forma)
+                .collect(Collectors.joining(",", "(", ")"));
     }
 
     private static Map<String, String> cabecalho(String texto) {

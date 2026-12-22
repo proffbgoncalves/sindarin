@@ -1,0 +1,74 @@
+Programa @4:1
+  Recursos @4:1
+  Constante @5:1
+    Tipo nen @5:7
+    Nome pi @5:11
+    Real 3.14159 @5:16
+  Funcao @6:1
+    Tipo nen @6:6
+    Nome media @6:10
+    Parametros @6:16
+      Parametro @6:16
+        Tipo nen @6:16
+        Nome primeiro @6:20
+      Parametro @6:30
+        Tipo nen @6:30
+        Nome segundo @6:34
+    Bloco @6:46
+      Retorno @7:5
+        Binaria / @7:33
+          Binaria + @7:22
+            Nome primeiro @7:13
+            Nome segundo @7:24
+          Real 2.0 @7:35
+  Inicializacao @9:1
+    Bloco @9:10
+      IniciarSerial @10:5
+        Inteiro 9600 @10:16
+      Local @11:5
+        Tipo nen @11:5
+        Nome temperatura @11:9
+        Chamada @11:23
+          Nome media @11:23
+          Argumentos @11:29
+            Real 21.5 @11:29
+            Real 22.5 @11:35
+      ImprimirLinha @12:10
+        Nome temperatura @12:20
+      Local @13:5
+        TipoVetor @13:5
+          Tipo nen @13:6
+          Inteiro 2 @13:11
+        Nome medidas @13:14
+        Lista @13:24
+          Argumentos @13:25
+            Real 1.5 @13:25
+            Real 2.5e-2 @13:30
+      Local @14:5
+        Tipo nedia @14:5
+        Nome truncado @14:11
+        Conversao nedia @14:22
+          Unaria - @14:28
+            Real 2.9 @14:29
+      Local @15:5
+        Tipo nedia_min @15:5
+          Largura 16 @15:15
+        Nome pequeno @15:19
+        Conversao nedia_min @15:29
+          Largura 16 @15:39
+          Real 255.9 @15:43
+      Local @16:5
+        Tipo nen @16:5
+        Nome convertido @16:9
+        Binaria + @16:29
+          Conversao nen @16:22
+            Inteiro 2 @16:26
+          Real 1.5 @16:31
+      Local @17:5
+        Tipo nen @17:5
+        Nome cientifico @17:9
+        Binaria + @17:26
+          Real 1e3 @17:22
+          Real 2.5E+2 @17:28
+  Ciclo @19:1
+    Bloco @19:8

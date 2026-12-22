@@ -1,0 +1,126 @@
+Programa @4:1
+  Recursos @4:1
+    Recurso @5:5
+      Capacidade ceber_caro @5:5
+      Nome led @5:16
+      Pino ceber @5:22
+        Inteiro 13 @5:28
+      Nivel gwath @5:34
+  Inicializacao @7:1
+    Bloco @7:10
+      IniciarSerial @8:5
+        Inteiro 9600 @8:16
+  Ciclo @10:1
+    Bloco @10:8
+      Local @11:5
+        Tipo nedia @11:5
+        Nome contador @11:11
+        Inteiro 0 @11:22
+      Para @12:5
+        Bloco @12:21
+          Interromper @13:9
+      Para @15:5
+        Inicio @15:14
+          Local @15:14
+            Tipo nedia_min @15:14
+            Nome i @15:24
+            Inteiro 0 @15:28
+        Condicao @15:31
+          Binaria < @15:33
+            Nome i @15:31
+            Inteiro 6 @15:35
+        Passo @15:38
+          Atribuicao @15:40
+            Nome i @15:38
+            Binaria + @15:44
+              Nome i @15:42
+              Inteiro 1 @15:46
+        Bloco @15:52
+          Se @16:9
+            Binaria == @16:19
+              Nome i @16:17
+              Inteiro 2 @16:22
+            Bloco @16:27
+              Continuar @17:13
+          Se @19:9
+            Binaria == @19:19
+              Nome i @19:17
+              Inteiro 4 @19:22
+            Bloco @19:27
+              Interromper @20:13
+            Senao @21:11
+              Bloco @21:22
+                Se @22:13
+                  Binaria > @22:23
+                    Nome i @22:21
+                    Inteiro 10 @22:25
+                  Bloco @22:31
+                    ImprimirLinha @22:38
+                      Nome i @22:48
+                  Senao @22:53
+                    Bloco @22:64
+          ImprimirLinha @24:14
+            Nome i @24:24
+      Para @26:5
+        Inicio @26:14
+          Atribuicao @26:23
+            Nome contador @26:14
+            Inteiro 0 @26:25
+        Passo @26:30
+          Atribuicao @26:39
+            Nome contador @26:30
+            Binaria + @26:50
+              Nome contador @26:41
+              Inteiro 1 @26:52
+        Bloco @26:58
+          Interromper @26:60
+      Enquanto @27:5
+        Binaria < @27:23
+          Nome contador @27:14
+          Inteiro 3 @27:25
+        Bloco @27:30
+          Atribuicao @27:41
+            Nome contador @27:32
+            Binaria + @27:52
+              Nome contador @27:43
+              Inteiro 1 @27:54
+      FacaEnquanto @28:5
+        Bloco @28:17
+          Atribuicao @28:28
+            Nome contador @28:19
+            Binaria - @28:39
+              Nome contador @28:30
+              Inteiro 1 @28:41
+        Binaria > @28:64
+          Nome contador @28:55
+          Inteiro 0 @28:66
+      Repetir @29:5
+        Inteiro 3 @29:15
+        Bloco @29:20
+          Imprimir @29:27
+            Texto "Ola" @29:32
+      Selecao @30:5
+        Nome contador @30:15
+        Caso @31:9
+          Inteiro 1 @31:18
+          Bloco @31:23
+            EscritaDigital @31:30
+              Nome led @31:33
+              Nivel calad @31:48
+        Caso @32:9
+          Inteiro 2 @32:18
+          Bloco @32:23
+        Padrao @33:9
+          Bloco @33:20
+            EscritaDigital @33:27
+              Nome led @33:30
+              Nivel gwath @33:45
+      Se @35:5
+        LerSerial @35:13
+        Presenca @35:17
+          Nome recebido @35:20
+        Bloco @35:32
+          EnviarByte @35:39
+            Nome recebido @35:48
+        Senao @35:60
+          Bloco @35:71

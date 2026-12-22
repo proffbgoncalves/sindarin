@@ -13,7 +13,7 @@ import org.antlr.v4.runtime.tree.Trees;
 import sindarin.gen.SindarinLexer;
 
 /**
- * Linha de comando do compilador Sindarin (etapas 1 e 2: lexer e parser).
+ * Linha de comando do compilador Sindarin (etapas 1 a 3).
  *
  * Códigos de saída: 0 = sem erros; 1 = erro léxico ou sintático no programa;
  * 2 = uso incorreto ou falha de leitura (arquivo ausente, UTF-8 malformado).
@@ -39,7 +39,7 @@ public final class Main {
         String comando = args[0];
         String arquivo = args[1];
         boolean lisp = List.of(args).contains("--lisp");
-        if (args.length > 3 || (args.length == 3 && !(comando.equals("parse") && args[2].equals("--lisp"))) || !List.of("tokens", "parse", "check").contains(comando)) {
+        if (args.length > 3 || (args.length == 3 && !(comando.equals("parse") && args[2].equals("--lisp"))) || !List.of("tokens", "parse", "ast", "check").contains(comando)) {
             uso(err);
             return 2;
         }
@@ -54,6 +54,14 @@ public final class Main {
 
         switch (comando) {
             case "tokens": return comandoTokens(arquivo, texto, out, err);
+            case "ast":
+                var resultado = Analisador.analisar(texto);
+                if (!resultado.ok()) {
+                    resultado.erros().forEach(d -> err.println(d.formatar(arquivo)));
+                    return 1;
+                }
+                out.print(ConstrutorAst.construir(resultado).exibir());
+                return 0;
             case "parse":  return comandoParse(arquivo, texto, lisp, out, err);
             default:       return comandoCheck(arquivo, texto, out, err);
         }
@@ -123,6 +131,7 @@ public final class Main {
         err.println("Uso: java -cp <classes>:<antlr.jar> sindarin.Main <comando> <arquivo.sind> [--lisp]");
         err.println("  tokens   lista os tokens com linha:coluna (etapa 1)");
         err.println("  parse    análise léxica + sintática; imprime a árvore do parser (--lisp: forma LISP)");
+        err.println("  ast      exibe a árvore abstrata com linha e coluna");
         err.println("  check    só informa OK ou os erros encontrados");
         err.println("Saída: 0 = sem erros | 1 = erro léxico/sintático | 2 = uso incorreto ou erro de leitura");
     }

@@ -1,0 +1,9 @@
+// @objetivo: string NFD e coluna
+// @etapa: ast
+// @forma: Programa(Recursos,Inicializacao(Bloco),Ciclo(Bloco(Atribuicao(Nome:𐐀,Texto:"hí"))))
+// @posicao: Texto "hí" @8:9
+gwaith mi {}
+minui mi {}
+cor mi {
+    𐐀 = "hí";
+}

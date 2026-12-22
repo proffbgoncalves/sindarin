@@ -1,0 +1,18 @@
+Programa @4:1
+  Recursos @4:1
+  Inicializacao @5:1
+    Bloco @5:10
+  Ciclo @6:1
+    Bloco @6:8
+      Local @7:5
+        Tipo nedia_min @7:5
+          Largura 7 @7:15
+        Nome x @7:18
+        Inteiro 256 @7:22
+      Local @8:5
+        TipoVetor @8:5
+          Tipo nedia @8:6
+          Inteiro 1 @8:13
+        Nome itens @8:16
+        Lista @8:24
+      Interromper @9:5
