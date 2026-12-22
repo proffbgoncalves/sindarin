@@ -1,4 +1,4 @@
-﻿# Sindarin para Arduino Mega 2560 • Etapa 5
+# Sindarin para Arduino Mega 2560 • Etapa 5
 
 Amanda e Arthur • Compiladores • IFF
 
