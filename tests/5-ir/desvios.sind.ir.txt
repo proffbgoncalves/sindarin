@@ -1,0 +1,74 @@
+globais:
+configuracao:
+  executar minui uma_vez  @3:1
+  executar cor repetir  @3:1
+funcao s1(vezes) -> nedia<32>:
+  t1 : nedia<32> = literal 2  @4:32
+  retornar t1  @4:25
+  fim_funcao  @4:1
+minui:
+  retornar  @5:1
+  fim_funcao  @5:1
+cor:
+  Local s2(i) : nedia<32>  @7:12
+  t2 : nedia<32> = literal 0  @7:22
+  guardar s2(i) <- t2  @7:12
+L1_teste:
+  t3 : nedia<32> = ler s2(i)  @7:25
+  t4 : nedia<32> = literal 4  @7:29
+  t5 : maer_peth = < t3 t4  @7:27
+  se_falso t5 ir L2_fim_laco  @7:3
+  t6 : nedia<32> = ler s2(i)  @8:15
+  se_diferente t6 0 ir L5_outro_caso  @9:7
+  ir L3_atualizacao  @9:23
+  ir L4_fim_selecao  @9:7
+L5_outro_caso:
+  se_diferente t6 1 ir L6_outro_caso  @10:7
+  ir L2_fim_laco  @10:23
+  ir L4_fim_selecao  @10:7
+L6_outro_caso:
+  se_diferente t6 2 ir L7_outro_caso  @11:7
+  t7 : nedia<32> = literal 3  @11:27
+  guardar s2(i) <- t7  @11:25
+  ir L4_fim_selecao  @11:7
+L7_outro_caso:
+  t8 : nedia<32> = literal 4  @12:24
+  guardar s2(i) <- t8  @12:22
+L4_fim_selecao:
+L3_atualizacao:
+  t9 : nedia<32> = ler s2(i)  @7:36
+  t10 : nedia<32> = literal 1  @7:40
+  verificar I-RANGE + t9 t10 em nedia<32>  @7:38
+  t11 : nedia<32> = + t9 t10  @7:38
+  guardar s2(i) <- t11  @7:34
+  ir L1_teste  @7:3
+L2_fim_laco:
+  t12 : nedia<32> = chamar s1(vezes)()  @15:13
+  verificar R-COUNT t12  @15:13
+  t13 : uint32 = t12  @15:3
+L8_teste:
+  se_zero t13 ir L9_fim_laco  @15:3
+L13_corpo:
+  ir L11_teste  @16:19
+L11_teste:
+  t14 : maer_peth = literal false  @16:41
+  se_verdadeiro t14 ir L13_corpo  @16:5
+L12_fim_laco:
+  ir L10_decremento  @17:5
+L10_decremento:
+  t13 = - t13 1  @15:3
+  ir L8_teste  @15:3
+L9_fim_laco:
+L14_teste:
+  t15 : maer_peth = literal false  @19:12
+  se_falso t15 ir L15_fim_laco  @19:3
+  ir L14_teste  @19:24
+  ir L14_teste  @19:3
+L15_fim_laco:
+L16_teste:
+  ir L17_fim_laco  @20:24
+L18_atualizacao:
+  ir L16_teste  @20:3
+L17_fim_laco:
+  retornar  @6:1
+  fim_funcao  @6:1

@@ -1,8 +1,8 @@
 SINDARIN PARA ARDUINO MEGA 2560
-Amanda e Arthur • Compiladores • IFF • Entrega cumulativa 4
+Amanda e Arthur • Compiladores • IFF • Entrega cumulativa 5
 
 Resultado de 22/12/2026
-227 de 227 testes passaram. Base da main conferida em ef281d68f4c6c91a887de7b1f3cf315ffe744e13.
+233 de 233 testes passaram. Base da main conferida em ef281d68f4c6c91a887de7b1f3cf315ffe744e13.
 A compilação foi feita em Linux com OpenJDK 21, destino Java 17, Maven 3.9.9 e ANTLR 4.13.2.
 Os 97 testes da base passaram antes da alteração e foram repetidos nesta entrega.
 O histórico das etapas 1 a 3 foi preservado no anexo. Os comandos atuais estão no README.
@@ -73,6 +73,37 @@ Um defeito constante é rejeitado mesmo em ramo dispensado por curto-circuito (2
 Para operandos dinâmicos, guardas registra I-RANGE, I-ZERO, F-RANGE, F-ZERO, B-SHIFT,
 T-RANGE, R-COUNT ou V-INDEX. O suporte de execução que desligará as saídas e emitirá
 ERR na UART pertence à geração de código. Nenhum resultado aqui atesta execução física.
+
+5. REPRESENTAÇÃO INTERMEDIÁRIA • seção 23.5
+
+Representacao.java percorre a AST validada e consulta os vínculos e tipos da análise.
+A saída textual é uma sequência de instruções de três endereços. sN identifica um símbolo,
+tN armazena um resultado e LN identifica um destino. Cada instrução traz @linha:coluna.
+O futuro gerador poderá declarar temporários pelo tipo indicado, consultar os símbolos
+pelo ID, traduzir os rótulos em desvios e emitir verificações antes das operações.
+O começo descreve a inicialização global, a configuração na ordem de gwaith e a execução
+de minui uma vez e cor repetidamente. As demais seções definem as rotinas.
+
+Os seis exemplos abaixo têm saídas em tests/evidencias/ir. A suíte compara a saída completa
+com as referências em tests/5-ir, incluindo posições, tipos, argumentos e rótulos.
+
+• ordem.txt — t18 copia dados antes de mudar() em t19. A chamada combinar recebe os dois
+  temporários e retorna um vetor por valor. Os saltos L3_curto e L4_curto pulam a chamada
+  de leitura quando o primeiro operando decide o resultado. O índice t27 é verificado
+  antes da segunda chamada em t28 e a escrita ocorre por último.
+• desvios.txt — a seleção lê t6 uma única vez. No caso 0, cor_minui vai a L3_atualizacao.
+  No caso 1, methed vai a L2_fim_laco. O caso 2 termina em L4_fim_selecao sem executar
+  o padrão. A pilha de laços direciona a continuação interna a L11_teste e a externa
+  a L10_decremento. A contagem retornada por vezes() é lida uma vez antes do teste.
+• atualizacao.txt — cor_minui chega à chamada avancar() antes de testar a condição.
+• capacidades.txt — a saída é passada por referência e o nível digital por valor.
+• verificacoes.txt — as verificações de divisor e deslocamento antecedem as operações.
+  O limite aritmético da subtração e a contagem não negativa são verificados separadamente.
+• completo-secao25.txt — reúne inicialização, chamadas, vetor, seleção e os quatro laços.
+  O teste do índice antecede a leitura e a continuação chega à atualização de indice.
+
+O arquivo de IR descreve o programa. Sua validação compara instruções e destinos de
+controle. A geração de .ino e a medição de memória na placa permanecem para as próximas etapas.
 
 
 ANEXO HISTÓRICO • ETAPAS ANTERIORES

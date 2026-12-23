@@ -19,7 +19,7 @@ import org.antlr.v4.runtime.Token;
  * ESPERADO declarado no cabeçalho de cada arquivo (linhas "// @chave: valor"):
  *
  *   // @objetivo: o que o teste quer provar
- *   // @etapa:    lexer | parser | ast | semantica                (lexer = só análise léxica)
+ *   // @etapa:    lexer | parser | ast | semantica | ir                (lexer = só análise léxica)
  *   // @esperado: OK | ERRO-LEXICO L:C | ERRO-SINTATICO L:C | ERRO-SEMANTICO L:C
  *   // @tokens:   TIPO1 TIPO2 ...               (opcional; só etapa lexer com esperado OK)
  *
@@ -87,10 +87,22 @@ public final class TesteRunner {
             erros = c.erros();
         }
 
-        if (etapa.equals("semantica") && erros.isEmpty()) {
+        if ((etapa.equals("semantica") || etapa.equals("ir")) && erros.isEmpty()) {
             var raiz = ConstrutorAst.construir(c);
             var analise = new AnalisadorSemantico();
             erros = analise.analisar(raiz);
+            if (etapa.equals("ir") && erros.isEmpty()) {
+                String ir = Representacao.gerar(raiz, analise);
+                Path referencia = arquivo.resolveSibling(arquivo.getFileName() + ".ir.txt");
+                try {
+                    String modelo = Files.readString(referencia).replace("\r\n", "\n");
+                    boolean igual = ir.equals(modelo);
+                    return new Resultado(arquivo, etapa, objetivo, referencia.toString(),
+                            igual ? ir.lines().count() + " linhas idênticas" : ir, igual);
+                } catch (IOException e) {
+                    return new Resultado(arquivo, etapa, objetivo, referencia.toString(), e.toString(), false);
+                }
+            }
             if (erros.isEmpty() && cab.containsKey("valores")) {
                 String tabela = analise.tabela.exibir();
                 boolean certo = Stream.of(cab.get("valores").split(",")).allMatch(v -> tabela.lines()

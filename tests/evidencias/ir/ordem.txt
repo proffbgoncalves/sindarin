@@ -1,0 +1,78 @@
+globais:
+  Global s4(dados) : [nedia<32>; 2]  @4:1
+  t1 : nedia<32> = literal 10  @4:21
+  t2 : nedia<32> = literal 20  @4:25
+  t3 : [nedia<32>; 2] = vetor(t1, t2)  @4:20
+  guardar s4(dados) <- t3  @4:1
+configuracao:
+  executar minui uma_vez  @3:1
+  executar cor repetir  @3:1
+funcao s1(mudar) -> nedia<32>:
+  t4 : nedia<32> = literal 0  @6:9
+  t5 : nedia<32> = literal 99  @6:14
+  guardar s4(dados)[t4] <- t5  @6:12
+  t6 : nedia<32> = literal 1  @7:10
+  retornar t6  @7:3
+  fim_funcao  @5:1
+funcao s2(combinar) -> [nedia<32>; 2]:
+  parametro_valor s5(copia) : [nedia<32>; 2]  @9:26
+  parametro_valor s6(extra) : nedia<32>  @9:44
+  t7 : nedia<32> = literal 1  @10:9
+  t8 : nedia<32> = literal 0  @10:20
+  t9 : nedia<32> = ler s5(copia)[t8]  @10:14
+  t10 : nedia<32> = ler s6(extra)  @10:25
+  verificar I-RANGE + t9 t10 em nedia<32>  @10:23
+  t11 : nedia<32> = + t9 t10  @10:23
+  guardar s5(copia)[t7] <- t11  @10:12
+  t12 : [nedia<32>; 2] = copiar s5(copia)  @11:10
+  retornar t12  @11:3
+  fim_funcao  @9:1
+funcao s3(ler) -> maer_peth:
+  t13 : cen_min = LerSerial  @14:11
+  se_ausente t13 ir L1_senao  @14:3
+  extrair_byte s7(byteLido) <- t13  @14:3
+  t14 : nedia_min<8> = ler s7(byteLido)  @14:39
+  t15 : nedia_min<8> = literal 1  @14:51
+  t16 : maer_peth = == t14 t15  @14:48
+  retornar t16  @14:32
+  ir L2_fim_se  @14:3
+L1_senao:
+L2_fim_se:
+  t17 : maer_peth = literal false  @15:10
+  retornar t17  @15:3
+  fim_funcao  @13:1
+minui:
+  serial 9600  @17:12
+  retornar  @17:1
+  fim_funcao  @17:1
+cor:
+  Local s8(resultado) : [nedia<32>; 2]  @19:3
+  t18 : [nedia<32>; 2] = copiar s4(dados)  @19:35
+  t19 : nedia<32> = chamar s1(mudar)()  @19:42
+  t20 : [nedia<32>; 2] = chamar s2(combinar)(t18, t19)  @19:26
+  guardar s8(resultado) <- t20  @19:3
+  Local s9(teste) : maer_peth  @20:3
+  t21 : maer_peth = literal false  @20:21
+  t22 : maer_peth = t21  @20:28
+  se_falso t21 ir L3_curto  @20:28
+  t23 : maer_peth = chamar s3(ler)()  @20:30
+  t22 = t23  @20:28
+L3_curto:
+  guardar s9(teste) <- t22  @20:3
+  Local s10(outro) : maer_peth  @21:3
+  t24 : maer_peth = literal true  @21:21
+  t25 : maer_peth = t24  @21:26
+  se_verdadeiro t24 ir L4_curto  @21:26
+  t26 : maer_peth = chamar s3(ler)()  @21:31
+  t25 = t26  @21:26
+L4_curto:
+  guardar s10(outro) <- t25  @21:3
+  t27 : nedia<32> = chamar s1(mudar)()  @22:13
+  verificar V-INDEX t27 limite=2  @22:3
+  t28 : nedia<32> = chamar s1(mudar)()  @22:24
+  t29 : nedia<32> = literal 2  @22:34
+  verificar I-RANGE + t28 t29 em nedia<32>  @22:32
+  t30 : nedia<32> = + t28 t29  @22:32
+  guardar s8(resultado)[t27] <- t30  @22:22
+  retornar  @18:1
+  fim_funcao  @18:1

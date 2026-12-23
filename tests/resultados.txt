@@ -1133,5 +1133,35 @@
     objetivo : selecao terminal
     esperado : OK
     observado: OK (50 tokens)
+[PASSOU] tests\5-ir\atualizacao.sind
+    etapa    : ir
+    objetivo : atualizacao
+    esperado : tests\5-ir\atualizacao.sind.ir.txt
+    observado: 33 linhas idênticas
+[PASSOU] tests\5-ir\capacidades.sind
+    etapa    : ir
+    objetivo : capacidades
+    esperado : tests\5-ir\capacidades.sind.ir.txt
+    observado: 24 linhas idênticas
+[PASSOU] tests\5-ir\completo-secao25.sind
+    etapa    : ir
+    objetivo : Programa completo da seção 25 do enunciado (recurso, constante, função, procedimento, vetor, cor_pad, seleção e as 4 repetições)
+    esperado : tests\5-ir\completo-secao25.sind.ir.txt
+    observado: 110 linhas idênticas
+[PASSOU] tests\5-ir\desvios.sind
+    etapa    : ir
+    objetivo : desvios
+    esperado : tests\5-ir\desvios.sind.ir.txt
+    observado: 74 linhas idênticas
+[PASSOU] tests\5-ir\ordem.sind
+    etapa    : ir
+    objetivo : ordem
+    esperado : tests\5-ir\ordem.sind.ir.txt
+    observado: 78 linhas idênticas
+[PASSOU] tests\5-ir\verificacoes.sind
+    etapa    : ir
+    objetivo : verificacoes
+    esperado : tests\5-ir\verificacoes.sind.ir.txt
+    observado: 65 linhas idênticas
 
-RESUMO: 227 de 227 testes passaram.
+RESUMO: 233 de 233 testes passaram.

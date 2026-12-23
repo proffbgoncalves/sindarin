@@ -1,0 +1,110 @@
+globais:
+  Constante s4(limite) : nedia_min<8>  @7:1
+  t1 : nedia_min<8> = literal 3  @7:26
+  guardar s4(limite) <- t1  @7:1
+configuracao:
+  configurar s1(led) ceber_caro D13 inicial=gwath  @5:3
+  executar minui uma_vez  @4:1
+  executar cor repetir  @4:1
+funcao s2(somar) -> nedia_min<8>:
+  parametro_valor s5(primeiro) : nedia_min<8>  @8:22
+  parametro_valor s6(segundo) : nedia_min<8>  @8:42
+  t2 : nedia_min<8> = ler s5(primeiro)  @9:10
+  t3 : nedia_min<8> = ler s6(segundo)  @9:21
+  verificar I-RANGE + t2 t3 em nedia_min<8>  @9:19
+  t4 : nedia_min<8> = + t2 t3  @9:19
+  retornar t4  @9:3
+  fim_funcao  @8:1
+funcao s3(mostrar) -> pen:
+  parametro_valor s7(valor) : nedia_min<8>  @11:18
+  t5 : nedia_min<8> = ler s7(valor)  @12:18
+  ImprimirLinha t5  @12:8
+  retornar  @11:1
+  fim_funcao  @11:1
+minui:
+  serial 9600  @15:3
+  retornar  @14:1
+  fim_funcao  @14:1
+cor:
+  Local s8(valores) : [nedia_min<8>; 3]  @18:3
+  t6 : nedia_min<8> = literal 1  @18:29
+  t7 : nedia_min<8> = literal 2  @18:32
+  t8 : nedia_min<8> = literal 3  @18:35
+  t9 : [nedia_min<8>; 3] = vetor(t6, t7, t8)  @18:28
+  guardar s8(valores) <- t9  @18:3
+  Local s9(indice) : nedia_min<8>  @19:12
+  t10 : nedia_min<8> = literal 0  @19:31
+  guardar s9(indice) <- t10  @19:12
+L1_teste:
+  t11 : nedia_min<8> = ler s9(indice)  @20:5
+  t12 : nedia_min<8> = ler s4(limite)  @20:14
+  t13 : maer_peth = < t11 t12  @20:12
+  se_falso t13 ir L2_fim_laco  @19:3
+  t14 : nedia_min<8> = ler s9(indice)  @22:13
+  t15 : nedia_min<8> = literal 1  @22:23
+  t16 : maer_peth = == t14 t15  @22:20
+  se_falso t16 ir L4_senao  @22:5
+  ir L3_atualizacao  @23:7
+  ir L5_fim_se  @22:5
+L4_senao:
+L5_fim_se:
+  t17 : nedia_min<8> = ler s9(indice)  @25:26
+  verificar V-INDEX t17 limite=3  @25:18
+  t18 : nedia_min<8> = ler s8(valores)[t17]  @25:18
+  chamar s3(mostrar)(t18)  @25:10
+L3_atualizacao:
+  t19 : nedia_min<8> = ler s9(indice)  @21:14
+  t20 : nedia_min<8> = literal 1  @21:23
+  verificar I-RANGE + t19 t20 em nedia_min<8>  @21:21
+  t21 : nedia_min<8> = + t19 t20  @21:21
+  guardar s9(indice) <- t21  @21:12
+  ir L1_teste  @19:3
+L2_fim_laco:
+  Local s10(valor) : nedia_min<8>  @27:3
+  t22 : nedia_min<8> = literal 1  @27:27
+  t23 : nedia_min<8> = literal 1  @27:30
+  t24 : nedia_min<8> = chamar s2(somar)(t22, t23)  @27:21
+  guardar s10(valor) <- t24  @27:3
+  t25 : nedia_min<8> = ler s10(valor)  @28:13
+  se_diferente t25 2 ir L7_outro_caso  @29:5
+  t26 : calad_gwath = literal calad  @30:30
+  EscritaDigital s1(led) t26  @30:12
+  ir L6_fim_selecao  @29:5
+L7_outro_caso:
+  t27 : calad_gwath = literal gwath  @33:30
+  EscritaDigital s1(led) t27  @33:12
+L6_fim_selecao:
+L10_corpo:
+  t28 : nedia_min<8> = ler s10(valor)  @37:13
+  t29 : nedia_min<8> = literal 1  @37:21
+  verificar I-RANGE - t28 t29 em nedia_min<8>  @37:19
+  t30 : nedia_min<8> = - t28 t29  @37:19
+  guardar s10(valor) <- t30  @37:11
+L8_teste:
+  t31 : nedia_min<8> = ler s10(valor)  @38:14
+  t32 : nedia_min<8> = literal 0  @38:22
+  t33 : maer_peth = > t31 t32  @38:20
+  se_verdadeiro t33 ir L10_corpo  @36:3
+L9_fim_laco:
+L11_teste:
+  t34 : maer_peth = literal true  @39:12
+  se_falso t34 ir L12_fim_laco  @39:3
+  t35 : nedia_min<8> = ler s10(valor)  @40:18
+  chamar s3(mostrar)(t35)  @40:10
+  ir L12_fim_laco  @41:5
+  ir L11_teste  @39:3
+L12_fim_laco:
+  t36 : nedia<32> = literal 2  @43:13
+  t37 : uint32 = t36  @43:3
+L13_teste:
+  se_zero t37 ir L14_fim_laco  @43:3
+  t38 : peth = literal "Ola"  @44:20
+  ImprimirLinha t38  @44:10
+L15_decremento:
+  t37 = - t37 1  @43:3
+  ir L13_teste  @43:3
+L14_fim_laco:
+  t39 : aur = literal 1000  @46:16
+  Esperar t39  @46:8
+  retornar  @17:1
+  fim_funcao  @17:1

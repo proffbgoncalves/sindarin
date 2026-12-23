@@ -1,0 +1,65 @@
+globais:
+configuracao:
+  configurar s1(sensor) nen_cen D54  @3:13
+  executar minui uma_vez  @3:1
+  executar cor repetir  @3:1
+minui:
+  retornar  @4:1
+  fim_funcao  @4:1
+cor:
+  Local s2(medida) : nedia_min<16>  @6:3
+  t1 : nedia_min<16> = LerAnalogico s1(sensor)  @6:26
+  guardar s2(medida) <- t1  @6:3
+  Local s3(x) : nedia_min<8>  @7:3
+  t2 : nedia_min<16> = ler s2(medida)  @7:27
+  verificar I-RANGE converter t2 em nedia_min<8>  @7:17
+  t3 : nedia_min<8> = converter t2  @7:17
+  guardar s3(x) <- t3  @7:3
+  Local s4(bits) : nedia_min<8>  @8:3
+  t4 : nedia_min<8> = ler s3(x)  @8:31
+  t5 : nedia_min<8> = ler s3(x)  @8:34
+  verificar B-SHIFT dûn_min t4 t5 em nedia_min<8>  @8:20
+  verificar I-RANGE dûn_min t4 t5 em nedia_min<8>  @8:20
+  t6 : nedia_min<8> = dûn_min t4 t5  @8:20
+  guardar s4(bits) <- t6  @8:3
+  Local s5(quociente) : nedia_min<8>  @9:3
+  t7 : nedia_min<8> = literal 20  @9:25
+  t8 : nedia_min<8> = ler s3(x)  @9:30
+  verificar I-ZERO / t7 t8 em nedia_min<8>  @9:28
+  verificar I-RANGE / t7 t8 em nedia_min<8>  @9:28
+  t9 : nedia_min<8> = / t7 t8  @9:28
+  guardar s5(quociente) <- t9  @9:3
+  Local s6(y) : nen  @10:3
+  t10 : nen = literal 1.0  @10:11
+  t11 : nedia_min<8> = ler s3(x)  @10:21
+  verificar F-RANGE converter t11 em nen  @10:17
+  t12 : nen = converter t11  @10:17
+  verificar F-ZERO / t10 t12 em nen  @10:15
+  verificar F-RANGE / t10 t12 em nen  @10:15
+  t13 : nen = / t10 t12  @10:15
+  guardar s6(y) <- t13  @10:3
+  Local s7(tempo) : aur  @11:3
+  t14 : aur = literal 1000  @11:15
+  t15 : aur<hí> = Relogio  @11:28
+  t16 : aur<hí> = Relogio  @11:33
+  t17 : aur = diferenca_mod_2^32 t15 t16  @11:31
+  verificar T-RANGE - t14 t17 em aur  @11:25
+  t18 : aur = - t14 t17  @11:25
+  guardar s7(tempo) <- t18  @11:3
+  t19 : nedia_min<16> = ler s2(medida)  @12:19
+  verificar I-RANGE converter t19 em nedia<32>  @12:13
+  t20 : nedia<32> = converter t19  @12:13
+  t21 : nedia<32> = literal 1  @12:29
+  verificar I-RANGE - t20 t21 em nedia<32>  @12:27
+  t22 : nedia<32> = - t20 t21  @12:27
+  verificar R-COUNT t22  @12:27
+  t23 : uint32 = t22  @12:3
+L1_teste:
+  se_zero t23 ir L2_fim_laco  @12:3
+  ir L2_fim_laco  @12:36
+L3_decremento:
+  t23 = - t23 1  @12:3
+  ir L1_teste  @12:3
+L2_fim_laco:
+  retornar  @5:1
+  fim_funcao  @5:1

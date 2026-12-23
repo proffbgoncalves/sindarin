@@ -1,0 +1,13 @@
+// @etapa: ir
+// @objetivo: verificacoes
+gwaith mi { nen_cen sensor = ceber_nen(0); }
+minui mi {}
+cor mi {
+  nedia_min<16> medida = cen_nen sensor;
+  nedia_min x = nedia_min(medida);
+  nedia_min bits = dûn_min<8>(x, x);
+  nedia_min quociente = 20 / x;
+  nen y = 1.0 / nen(x);
+  aur tempo = aur(1, 1) - (hí - hí);
+  cor_nedia nedia(medida) - 1 mi { methed; }
+}

@@ -1,0 +1,21 @@
+// @etapa: ir
+// @objetivo: desvios
+gwaith mi {}
+curu nedia vezes() mi { dandol 2; }
+minui mi {}
+cor mi {
+  cor_pad (nedia i = 0; i < 4; i = i + 1) mi {
+    curu_egor i mi {
+      curu_min 0 mi { cor_minui; }
+      curu_min 1 mi { methed; }
+      curu_min 2 mi { i = 3; }
+      egor_mi mi { i = 4; }
+    }
+  }
+  cor_nedia vezes() mi {
+    cor_caro mi { cor_minui; } cor_maer û_maer;
+    cor_minui;
+  }
+  cor_maer û_maer mi { cor_minui; }
+  cor_pad ( ; ; ) mi { methed; }
+}
